@@ -25,7 +25,16 @@ function cardHtml(c, i, n, kicker) {
   const pg = `<div class="pg">${i}/${n}</div>`;
   const top = (label, dark) => `<div class="top">${wm(40, RED)}<span>${esc(label)}</span></div>`;
   if (c.t === 'cover') return `<div class="c dark">${top(kicker)}<h1>${color(c.headline)}</h1>${c.big ? `<div class="big" style="color:${RED}">${esc(c.big)}</div>` : ''}${c.sub ? `<div class="sub">${esc(c.sub)}</div>` : ''}<div class="foot">${esc(c.foot || '실제 운영 계좌 기록 · 과거 결과이며 미래 수익을 보장하지 않습니다')}</div>${pg}</div>`;
-  if (c.t === 'table') return `<div class="c light">${top(c.label || '')}<h2>${esc(c.h)}</h2>${(c.rows || []).map(r => `<div class="row"><span>${esc(r[0])}</span><span>${color(r[1])}</span></div>`).join('')}${c.total ? `<div class="row total"><span>${esc(c.total[0])}</span><span>${color(c.total[1])}</span></div>` : ''}${c.note ? `<div class="foot">${esc(c.note)}</div>` : ''}${pg}</div>`;
+  if (c.t === 'table') {
+    // 줄이 많으면 글씨를 줄이고 2~3단으로 — 목록은 빠짐없이 전부 보여 준다
+    const all = [...(c.rows || []), ...(c.total ? [c.total] : [])];
+    const n = all.length, cols = n <= 12 ? 1 : 2; // 40줄 넘는 목록은 블로그 프로그램이 카드를 나눠 보냄
+    const per = Math.ceil(n / cols), avail = 1350 - 180 - 190 - (c.note ? 70 : 0);
+    const rowH = Math.min(100, Math.floor(avail / per)), fs = Math.max(16, Math.min(42, Math.floor(rowH * (cols === 1 ? 0.42 : 0.5))));
+    const cell = (r, isTotal) => `<div class="row${isTotal ? ' total' : ''}" style="font-size:${fs}px;height:${rowH}px;padding:0;align-items:center;white-space:nowrap"><span>${esc(r[0])}</span><span>${color(r[1])}</span></div>`;
+    const colsHtml = Array.from({ length: cols }, (_, k) => `<div style="flex:1;min-width:0">${all.slice(k * per, (k + 1) * per).map((r, i) => cell(r, c.total && k * per + i === n - 1)).join('')}</div>`).join('');
+    return `<div class="c light">${top(c.label || '')}<h2>${esc(c.h)}</h2><div style="display:flex;gap:${cols > 1 ? 40 : 0}px">${colsHtml}</div>${c.note ? `<div class="foot">${esc(c.note)}</div>` : ''}${pg}</div>`;
+  }
   if (c.t === 'text') return `<div class="c light">${top(c.label || '')}<h2>${esc(c.h)}</h2><div class="p">${color(c.p)}</div>${pg}</div>`;
   return `<div class="c dark" style="justify-content:center;align-items:center;text-align:center">${wm(120, RED)}<div style="font-size:48px;font-weight:800;margin-top:44px;line-height:1.5">차곡차곡 번 돈을,<br>차곡차곡 매일 쌓습니다</div><div style="display:inline-block;background:${RED};color:#fff;font-size:40px;font-weight:800;border-radius:999px;padding:22px 44px;margin-top:50px">프로필 링크에서 더 보기</div><div class="foot" style="position:absolute;bottom:120px;left:84px;right:84px;margin:0;padding:0">과거 결과이며 미래 수익을 보장하지 않습니다. 주식 투자는 원금 손실이 발생할 수 있습니다.</div>${pg}</div>`;
 }
