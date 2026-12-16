@@ -1,7 +1,7 @@
 name: render-cards
 on:
   schedule:
-    - cron: '47 23,0-11 * * *'   # 한국시간 08:47~20:47 매시
+    - cron: '47 23,0-11 * * *'   # 한국시간 08:47~20:47 매시 (공개 전환 뒤 예약 다시 등록)
   workflow_dispatch:
 permissions:
   contents: write
