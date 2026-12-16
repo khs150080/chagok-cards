@@ -1,2 +1,2 @@
 # chagok-cards
-chagok instagram card images
+차곡 인스타그램 카드 이미지 (ig/<id>/<n>.jpg). 블로그 프로그램이 만든 인스타 원고를 매시 47분에 그려서 올린다.

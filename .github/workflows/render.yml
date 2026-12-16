@@ -1,0 +1,24 @@
+name: render-cards
+on:
+  schedule:
+    - cron: '47 23,0-11 * * *'   # 한국시간 08:47~20:47 매시
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: render
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node render/render.mjs
+      - run: |
+          git config user.name "chagok-bot"
+          git config user.email "khs150080@users.noreply.github.com"
+          git add ig
+          git diff --cached --quiet || (git commit -m "카드 이미지 추가" && git push)
