@@ -13,7 +13,7 @@ const CSS = `*{box-sizing:border-box;margin:0}body{font-family:'Noto Sans CJK KR
 .dark{background:#111;color:#fff}.light{background:#fff;color:#111}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:28px;color:#8a8f98;font-weight:700}
 h1{font-size:72px;line-height:1.3;font-weight:900;letter-spacing:-2px;margin-top:90px;word-break:keep-all}
-.big{font-size:150px;font-weight:900;letter-spacing:-4px;margin-top:40px}
+.big{font-size:150px;font-weight:900;letter-spacing:-4px;margin-top:40px;white-space:nowrap}
 .sub{font-size:36px;color:#b8bcc4;margin-top:24px;font-weight:700;word-break:keep-all}
 .row{display:flex;justify-content:space-between;gap:24px;font-size:42px;padding:28px 0;border-bottom:2px solid #e5e7eb;font-weight:700}
 .row span:first-child{color:#555}.row.total span:first-child{color:#111}.row.total{border:0}
@@ -21,10 +21,13 @@ h2{font-size:60px;font-weight:900;margin:50px 0 36px;letter-spacing:-1px;word-br
 .p{font-size:46px;line-height:1.75;font-weight:600;color:#333;word-break:keep-all}
 .foot{margin-top:auto;font-size:24px;color:#8a8f98;line-height:1.6;word-break:keep-all;padding-right:90px}
 .pg{position:absolute;right:84px;bottom:60px;font-size:26px;color:#8a8f98;font-weight:700}`;
+// 큰 금액은 항상 한 줄 — 글자 수가 늘면 글씨를 줄인다 (150px 에서 '+16,513원' ≈ 680px · 카드 안쪽 폭 ≈ 900px)
+const bigSize = t => Math.max(80, Math.min(150, Math.floor(900 / (String(t).length * 0.62))));
+
 function cardHtml(c, i, n, kicker) {
   const pg = `<div class="pg">${i}/${n}</div>`;
   const top = (label, dark) => `<div class="top">${wm(40, RED)}<span>${esc(label)}</span></div>`;
-  if (c.t === 'cover') return `<div class="c dark">${top(kicker)}<h1>${color(c.headline)}</h1>${c.big ? `<div class="big" style="color:${RED}">${esc(c.big)}</div>` : ''}${c.sub ? `<div class="sub">${esc(c.sub)}</div>` : ''}<div class="foot">${esc(c.foot ?? '실제 운영 계좌 기록 · 과거 결과이며 미래 수익을 보장하지 않습니다')}</div>${pg}</div>`;
+  if (c.t === 'cover') return `<div class="c dark">${top(kicker)}<h1>${color(c.headline)}</h1>${c.big ? `<div class="big" style="color:${RED};font-size:${bigSize(c.big)}px">${esc(c.big)}</div>` : ''}${c.sub ? `<div class="sub">${esc(c.sub)}</div>` : ''}<div class="foot">${esc(c.foot ?? '실제 운영 계좌 기록 · 과거 결과이며 미래 수익을 보장하지 않습니다')}</div>${pg}</div>`;
   if (c.t === 'table') {
     // 줄이 많으면 글씨를 줄이고 2~3단으로 — 목록은 빠짐없이 전부 보여 준다
     const all = [...(c.rows || []), ...(c.total ? [c.total] : [])];
