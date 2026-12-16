@@ -24,7 +24,7 @@ h2{font-size:60px;font-weight:900;margin:50px 0 36px;letter-spacing:-1px;word-br
 function cardHtml(c, i, n, kicker) {
   const pg = `<div class="pg">${i}/${n}</div>`;
   const top = (label, dark) => `<div class="top">${wm(40, RED)}<span>${esc(label)}</span></div>`;
-  if (c.t === 'cover') return `<div class="c dark">${top(kicker)}<h1>${color(c.headline)}</h1>${c.big ? `<div class="big" style="color:${RED}">${esc(c.big)}</div>` : ''}${c.sub ? `<div class="sub">${esc(c.sub)}</div>` : ''}<div class="foot">${esc(c.foot || '실제 운영 계좌 기록 · 과거 결과이며 미래 수익을 보장하지 않습니다')}</div>${pg}</div>`;
+  if (c.t === 'cover') return `<div class="c dark">${top(kicker)}<h1>${color(c.headline)}</h1>${c.big ? `<div class="big" style="color:${RED}">${esc(c.big)}</div>` : ''}${c.sub ? `<div class="sub">${esc(c.sub)}</div>` : ''}<div class="foot">${esc(c.foot ?? '실제 운영 계좌 기록 · 과거 결과이며 미래 수익을 보장하지 않습니다')}</div>${pg}</div>`;
   if (c.t === 'table') {
     // 줄이 많으면 글씨를 줄이고 2~3단으로 — 목록은 빠짐없이 전부 보여 준다
     const all = [...(c.rows || []), ...(c.total ? [c.total] : [])];
