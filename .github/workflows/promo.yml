@@ -32,4 +32,4 @@ jobs:
           git config user.name "chagok-bot"
           git config user.email "khs150080@users.noreply.github.com"
           git add promo
-          git diff --cached --quiet || (git commit -m "홍보 영상 최신 결산으로 교체 $DAY" && git pull --no-rebase -q && git push)
+          git diff --cached --quiet || (git commit -m "홍보 영상 최신 결산으로 교체 $DAY" && git pull --no-rebase -q -X ours && git push)

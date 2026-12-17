@@ -27,7 +27,7 @@ window.render=function(t){
  words.forEach(w=>{const k=(t-+w.dataset.t)/0.35;w.style.opacity=cl(k*2);w.style.transform=`translateY(${36*(1-eo(k))}px) scale(${0.85+0.15*spr(k)})`;w.style.setProperty('--k',eo((t-+w.dataset.t-0.15)/0.35))});
  subs.forEach(e=>{const k=(t-+e.dataset.t)/0.4;e.style.opacity=cl(k);e.style.transform=`translateY(${20*(1-eo(k))}px)`});
  // 결과 숫자
- const n=$('#num');if(n){const k=eo((t-3.3)/1.6);n.textContent='+'+Math.round(AMT*k).toLocaleString('ko-KR')+'원';n.style.transform=`scale(${1+0.06*Math.max(0,1-Math.abs(t-5.0)/0.3)})`}
+ const n=$('#num');if(n){n.textContent='+'+AMT.toLocaleString('ko-KR')+'원';n.style.transform=`scale(${1+0.10*Math.max(0,1-Math.abs(t-4.2)/0.35)})`}   // 12/17 형님: 멈춘 화면에서도 0원이 아니라 실제 금액
  const sp=$('#spk');if(sp){let d='';const m=cl((t-0.5)/2.5)*60;for(let i=0;i<=m;i++){const x=i/60*800,y=95-i*1.2-Math.sin(i*.55)*14-(i%7)*1.5;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}sp.setAttribute('d',d)}
  // 차트
  const vis=pts.filter(p=>p[0]<=t);if(vis.length){let d='';vis.forEach((p,i)=>d+=(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1));line.setAttribute('d',d);lineG.setAttribute('d',d);
@@ -76,7 +76,7 @@ window.render=function(t){
  $('#ch').style.transform=`translateY(${y}px) rotate(${r}deg) scale(${s})`;
  const bl=$('#ch .blink');if(bl){const ph=t%3.3;bl.style.transform=ph>3.1&&ph<3.25?'scaleY(.1)':'none'}
 };
-window.EV=()=>{const ev=[];TL.tiers.forEach(L=>{if(L.t>1)ev.push([L.bt,'B']);if(L.st)ev.push([L.st,'S'])});for(let i=0;i<16;i++)ev.push([3.3+i*0.1,'tick']);
+window.EV=()=>{const ev=[];TL.tiers.forEach(L=>{if(L.t>1)ev.push([L.bt,'B']);if(L.st)ev.push([L.st,'S'])});ev.push([4.0,'chime']);
  words.forEach(w=>{if(w.classList.contains('hl'))ev.push([+w.dataset.t,'hl'])});scenes.forEach(e=>{if(!e.classList.contains('capsc'))ev.push([+e.dataset.a,'whoosh'])});ev.push([17.95,'whoosh']);
  $$('.tile').forEach(e=>ev.push([+e.dataset.t,'tile']));$$('.todo').forEach(x=>ev.push([+x.dataset.t,'tile']));$$('.nt').forEach(x=>ev.push([+x.dataset.t,x.classList.contains('s')?'coin':'B']));ev.push([35.6,'whoosh']);ev.push([29.9,'drop']);$$('.tile').forEach((e,i)=>{if(e.dataset.sad==='1')return;const st=29.9+0.3+(i%4)*0.42;for(let t=st;t<35.6;t+=2.2)ev.push([t,'coin'])});ev.push([44.8,'chime']);return ev};
 render(0);
