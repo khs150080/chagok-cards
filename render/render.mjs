@@ -57,7 +57,7 @@ function bsSvg(it, W, H) {
 function bsCard(c, pg, top) {
   const items = (c.items || []).slice(0, 3), H = 232;
   const box = it => { const first = (it.bars || []).slice(-30)[0]?.[0] || '', fs = (it.fills || []).filter(f => f.d >= first), b = fs.filter(f => f.side === 'B').length, s = fs.filter(f => f.side === 'S').length;
-    return `<div style="background:#fff;border-radius:22px;padding:14px 20px 4px;color:#111"><div style="display:flex;justify-content:space-between;align-items:baseline;font-size:30px;font-weight:900"><span>${esc(it.name)}</span><span style="font-size:22px;color:#555;font-weight:800"><b style="color:${UPC}">B</b> 산 ${b}번 · <b style="color:${DNC}">S</b> 판 ${s}번 · 이날 ${it.sells}번 판매</span></div>${bsSvg(it, 872, H)}</div>`; };
+    return `<div style="background:#fff;border-radius:22px;padding:14px 20px 4px;color:#111"><div style="display:flex;justify-content:space-between;align-items:baseline;font-size:30px;font-weight:900"><span>${esc(it.name)}</span><span style="font-size:22px;color:#555;font-weight:800"><b style="color:${DNC}">S</b> 30일간 판 ${s}번 · 이날 ${it.sells}번</span></div>${bsSvg(it, 872, H)}</div>`; };
   return `<div class="c dark" style="padding:70px 64px">${top(c.label || '')}<div style="font-size:48px;font-weight:900;margin:26px 0 6px;letter-spacing:-1px">실제로 <span style="color:${UPC}">산 자리</span> · <span style="color:#4b8bf5">판 자리</span></div><div style="font-size:24px;color:#9aa0a8;font-weight:700;margin-bottom:18px">${esc(c.h || '')}</div><div style="display:flex;flex-direction:column;gap:14px">${items.map(box).join('')}</div><div class="foot" style="margin-top:auto;padding-top:10px;font-size:20px">B 빨강 = 산 자리 · S 파랑 = 판 자리 · 최근 30일 일봉 · 종목은 조건 검색 결과 · 매수 권유 아님</div>${pg}</div>`;
 }
 
