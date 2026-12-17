@@ -8,8 +8,9 @@ updown='오른' if K.strip()[0]=='+' else '내린'
 kk=K.strip().lstrip('+−-')
 L={x['id']:x['t'] for x in json.load(open('../tts/lines.json'))}
 L['l0']=f"{mo}월 {dd}일, 코스피가 {kk}% {updown} 날, 차곡은 {N}칸을 팔아서 {won(AMT)}을 벌었어요. 원리는 딱 네 가지, 꼭 저장해 두세요."
+L['l4n']='돈 넣기 전에, 글 아래 링크에서 모의계좌로 먼저 해 보세요.'
 L['l4p']='돈 넣기 전에, 영상 바로 아래 모의계좌 신청하기를 눌러서 먼저 해 보세요.'
-FIT={'l0':10.1,'l1':7.2,'l2':7.9,'l3':9.6,'lA':8.2,'l4p':7.0}
+FIT={'l0':10.1,'l1':7.2,'l2':7.9,'l3':9.6,'lA':8.2,'l4p':7.0,'l4n':7.0}
 os.makedirs('vo',exist_ok=True)
 async def main():
     for k in FIT: await edge_tts.Communicate(L[k],'ko-KR-SunHiNeural',rate='+8%').save(f'vo/{k}.mp3')

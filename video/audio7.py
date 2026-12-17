@@ -45,7 +45,7 @@ for tm,k in json.load(open(os.environ.get('EVF',f'ev_{VER}.json'))):
 def rd(p): w=wave.open(p); return np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)/32767
 voice=np.zeros(N)
 for i,t0 in enumerate([0.1,10.6,18.0,26.1,35.9,44.5]):
-    nm=['l0','l1','l2','l3','lA',{'rl':'l4r','pr':'l4p'}.get(VER,'l4')][i]; v=rd(os.environ['L0'] if (i==0 and os.environ.get('L0')) else os.path.join(os.environ.get('VO','../vo7'),nm+'.wav')); a=int(t0*SR); b=min(N,a+len(v)); voice[a:b]+=v[:b-a]
+    nm=['l0','l1','l2','l3','lA',{'rl':'l4r','pr':'l4p','nv':'l4n'}.get(VER,'l4')][i]; v=rd(os.environ['L0'] if (i==0 and os.environ.get('L0')) else os.path.join(os.environ.get('VO','../vo7'),nm+'.wav')); a=int(t0*SR); b=min(N,a+len(v)); voice[a:b]+=v[:b-a]
 duck=np.convolve((np.abs(voice)>0.02).astype(float),np.ones(int(.35*SR))/(.35*SR),'same')
 music=music/np.max(np.abs(music))*0.42*(1-0.5*np.clip(duck*3,0,1))
 mix=music+sfx/np.max(np.abs(sfx))*0.5+voice*1.2

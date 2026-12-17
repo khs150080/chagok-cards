@@ -6,7 +6,7 @@ DAY=os.environ.get('DAY','2026-12-16');KOSPI=os.environ.get('KOSPI','+0.59');NSE
 _d=datetime.date.fromisoformat(DAY);WKD='월화수목금토일'[_d.weekday()]
 OUT=os.environ.get('OUT',f'index_{VER}.html')
 TL=json.load(open('tl.json'))
-ENDCHIP={'yt':'모의계좌로 시작','rl':'댓글에 차곡','pr':'아래 버튼 누르기'}[VER]
+ENDCHIP={'yt':'모의계좌로 시작','rl':'댓글에 차곡','pr':'아래 버튼 누르기','nv':'글 아래 링크'}[VER]
 FONT=os.environ.get('FONT',os.path.abspath('node_modules/pretendard/dist/web/static/woff2'))
 C=open('charC.svg').read().replace('width="240" height="240"','width="320" height="320"')
 D='과거 기록 · 미래 수익 보장 아님 · 종목은 조건 검색 결과 · 매수 권유 아님'
@@ -45,6 +45,10 @@ if VER=='yt':
  scene(44.2,51.6,win('CHAGOK','모의계좌',f'''<div class="cta"><div class="t1">조금 오르면 팔고<br>그날 번 돈을 <b>확정</b></div><div class="btn" id="btn">모의계좌로 먼저 해 보세요</div><div class="url">chagoktrade.com · 프로필 링크</div></div>''')
   +f'<div class="cap">{cap([(44.7,["돈","넣기","전에"]),(45.4,["*모의계좌로","먼저"])])}</div><div class="sub" data-t="46.2">차곡이 어떻게 사고파는지 먼저 보세요</div>')
  
+elif VER=='nv':
+ scene(44.2,51.6,win('CHAGOK','모의계좌',f'''<div class="cta"><div class="t1">돈 넣기 전에<br><b>모의계좌로</b> 먼저</div>
+<div class="btn" id="btn">글 아래 링크 → 모의계좌</div><div class="url">chagoktrade.com</div></div>''')
+  +f'<div class="cap">{cap([(44.7,["글","아래","*링크에서"]),(45.4,["*모의계좌","먼저"])])}</div><div class="sub" data-t="46.2">돈 없이 차곡이 어떻게 사고파는지 먼저 보세요</div>')
 elif VER=='pr':
  scene(44.2,51.6,win('CHAGOK','모의계좌',f'''<div class="cta"><div class="t1">돈 넣기 전에<br><b>모의계좌로</b> 먼저</div>
 <div class="btn" id="btn">모의계좌 신청하기</div><div class="arrow" id="arw">▼</div><div class="url">영상 바로 아래 버튼을 눌러 보세요</div></div>''')
