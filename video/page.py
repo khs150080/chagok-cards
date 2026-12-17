@@ -25,7 +25,7 @@ win=lambda title,tag,body,extra='':f'<div class="winwrap"><div class="win back">
 scene(0,10.45,win('CHAGOK · 매매 결산','실제 기록',f'''<div class="res"><div class="dt">{_d.year}년 {_d.month}월 {_d.day}일 ({WKD})</div>
 <div class="kospi">코스피 <b class="{"up" if KOSPI[0]=="+" else "dn"}">{KOSPI}%</b></div><div class="lbl">차곡은 <b style="color:#f6c443">{NSELL}칸</b>을 팔아서</div><div class="big" id="num">+0원</div>
 <div class="note">벌었어요 · 수수료·세금 뺀 값 · {_d.month}/{_d.day} 실제 기록</div><svg class="spark" viewBox="0 0 800 120"><path id="spk" d="" fill="none" stroke="#f0524a" stroke-width="6" stroke-linecap="round"/></svg></div>''')
- +f'<div class="cap">{cap([(0.7,["이날","번","돈,","원리는","*4가지"]),(7.3,["꼭","*저장해","두세요"])])}</div><div class="sub" data-t="7.9">차곡이 어떻게 버는지 40초면 끝</div>')
+ +f'<div class="cap">{cap([(0.7,["이날","번","돈,","원리는","*4가지"]),(7.3,["꼭","*저장해","두세요"])])}</div><div class="sub" data-t="7.9">차곡이 어떻게 버는지 1분이면 끝</div>')
 # 1-2 차트 (같은 창, 자막만 바뀜)
 scene(10.4,25.95,win('CHAGOK · 칸별 매매','예시 움직임',f'''<div class="chead"><div><div class="tk">예시 종목</div><div class="ph" id="phase">떨어지는 중</div></div><div class="earn"><span>번 돈</span><b id="tot">0원</b></div></div>
 <svg id="chart" viewBox="0 0 960 600"></svg><div class="cfoot">칸당 10만 원어치(10주) · 수수료·세금 전 · 차곡 규칙(×0.98 사기 · ×1.02 팔기)으로 계산한 예시</div>'''))
