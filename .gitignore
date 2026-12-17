@@ -5,3 +5,5 @@ video/*.html
 video/ev.json
 video/a.wav
 video/tl.json
+video/ev_nv.json
+video/a_nv.wav
