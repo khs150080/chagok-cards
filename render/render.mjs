@@ -24,6 +24,43 @@ h2{font-size:60px;font-weight:900;margin:50px 0 36px;letter-spacing:-1px;word-br
 // 큰 금액은 항상 한 줄 — 글자 수가 늘면 글씨를 줄인다 (150px 에서 '+16,513원' ≈ 680px · 카드 안쪽 폭 ≈ 900px)
 const bigSize = t => Math.max(80, Math.min(150, Math.floor(900 / (String(t).length * 0.62))));
 
+// ★ 12/17 산 자리(B) · 판 자리(S) 차트 카드 — 고객용 화면 차트와 같은 색 (캔들 빨강/파랑 · 이동평균 5 초록 · 20 빨강)
+const UPC = '#e8423a', DNC = '#1f63d6';
+const num = v => Math.round(v).toLocaleString('ko-KR');
+const nice3 = v => { const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.abs(v) || 1)) - 2)); return Math.round(v / p) * p; };
+function bsSvg(it, W, H) {
+  const all = it.bars || [], ma = n => all.map((_, j) => j + 1 >= n ? all.slice(j + 1 - n, j + 1).reduce((t, b) => t + b[4], 0) / n : null);
+  const m5 = ma(5), m20 = ma(20), off = Math.max(0, all.length - 30), bars = all.slice(off), n = bars.length;
+  if (!n) return `<div style="height:${H}px;display:flex;align-items:center;justify-content:center;color:#888;font-size:24px">차트 자료 없음</div>`;
+  const first = bars[0][0], fills = (it.fills || []).filter(f => f.d >= first);
+  const axisW = 118, top = 14, bot = 30, padL = 6, right = W - axisW, step = (right - padL) / n, X = i => padL + (i + 0.5) * step;
+  const ps = [...bars.flatMap(b => [b[2], b[3]]), ...fills.map(f => f.price)], hi = Math.max(...ps), lo = Math.min(...ps), pad = (hi - lo) * 0.12 || hi * 0.02;
+  const pT = hi + pad, pB = lo - pad, Y = v => top + (pT - v) / (pT - pB) * (H - top - bot), bw = Math.max(2, step * 0.62);
+  const idx = new Map(bars.map((b, i) => [b[0], i]));
+  const line = arr => arr.slice(off).map((v, i) => v == null ? '' : `${arr[off + i - 1] == null || i === 0 ? 'M' : 'L'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  let g = '';
+  for (let k = 0; k < 4; k++) { const v = pB + (pT - pB) * (k + 0.5) / 4; g += `<line x1="${padL}" x2="${right}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef0f3"/><text x="${right + 8}" y="${Y(v) + 7}" font-size="20" fill="#8a8f98">${num(nice3(v))}</text>`; }
+  g += `<text x="${padL}" y="${H - 6}" font-size="19" fill="#8a8f98">${first.slice(4, 6)}.${first.slice(6, 8)}</text><text x="${right}" y="${H - 6}" font-size="19" fill="#8a8f98" text-anchor="end">${bars[n - 1][0].slice(4, 6)}.${bars[n - 1][0].slice(6, 8)}</text>`;
+  g += `<path d="${line(m20)}" fill="none" stroke="#e8423a" stroke-width="2" opacity=".75"/><path d="${line(m5)}" fill="none" stroke="#3fae49" stroke-width="2" opacity=".85"/>`;
+  bars.forEach((b, i) => { const c = b[4] >= b[1] ? UPC : DNC; g += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(b[2])}" y2="${Y(b[3])}" stroke="${c}" stroke-width="1.6"/><rect x="${X(i) - bw / 2}" y="${Math.min(Y(b[1]), Y(b[4]))}" width="${bw}" height="${Math.max(2, Math.abs(Y(b[1]) - Y(b[4])))}" fill="${c}"/>`; });
+  const last = bars[n - 1][4], lc = last >= (bars[n - 2] || bars[n - 1])[4] ? UPC : DNC;
+  g += `<line x1="${padL}" x2="${right}" y1="${Y(last)}" y2="${Y(last)}" stroke="${lc}" stroke-dasharray="3 4"/><rect x="${right + 2}" y="${Y(last) - 15}" width="${axisW - 4}" height="30" rx="5" fill="${lc}"/><text x="${right + axisW / 2}" y="${Y(last) + 7}" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">${num(last)}</text>`;
+  const grp = new Map(); for (const f of fills) { const i = idx.get(f.d); if (i == null) continue; const k = i + f.side; grp.set(k, [...(grp.get(k) || []), { ...f, i }]); }
+  for (const ms of grp.values()) {
+    const m0 = ms[0], x = X(m0.i), buy = m0.side === 'B', c = buy ? UPC : DNC, edge = buy ? Math.min(...ms.map(m => m.price)) : Math.max(...ms.map(m => m.price));
+    const y = Y(edge), lab = ms.length > 1 ? m0.side + ms.length : m0.side, bw2 = lab.length > 1 ? 34 : 24, by = buy ? y + 10 : y - 34;
+    g += ms.map(m => `<circle cx="${x}" cy="${Y(m.price)}" r="4" fill="${c}" stroke="#fff" stroke-width="1.5"/>`).join('');
+    g += `<line x1="${x}" x2="${x}" y1="${buy ? y + 4 : y - 4}" y2="${buy ? by : by + 24}" stroke="${c}" stroke-width="1.6"/><rect x="${x - bw2 / 2}" y="${by}" width="${bw2}" height="24" rx="5" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${x}" y="${by + 18}" font-size="16" font-weight="900" fill="${c}" text-anchor="middle">${lab}</text>`;
+  }
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+function bsCard(c, pg, top) {
+  const items = (c.items || []).slice(0, 3), H = 232;
+  const box = it => { const first = (it.bars || []).slice(-30)[0]?.[0] || '', fs = (it.fills || []).filter(f => f.d >= first), b = fs.filter(f => f.side === 'B').length, s = fs.filter(f => f.side === 'S').length;
+    return `<div style="background:#fff;border-radius:22px;padding:14px 20px 4px;color:#111"><div style="display:flex;justify-content:space-between;align-items:baseline;font-size:30px;font-weight:900"><span>${esc(it.name)}</span><span style="font-size:22px;color:#555;font-weight:800"><b style="color:${UPC}">B</b> 산 ${b}번 · <b style="color:${DNC}">S</b> 판 ${s}번 · 이날 ${it.sells}번 판매</span></div>${bsSvg(it, 872, H)}</div>`; };
+  return `<div class="c dark" style="padding:70px 64px">${top(c.label || '')}<div style="font-size:48px;font-weight:900;margin:26px 0 6px;letter-spacing:-1px">실제로 <span style="color:${UPC}">산 자리</span> · <span style="color:#4b8bf5">판 자리</span></div><div style="font-size:24px;color:#9aa0a8;font-weight:700;margin-bottom:18px">${esc(c.h || '')}</div><div style="display:flex;flex-direction:column;gap:14px">${items.map(box).join('')}</div><div class="foot" style="margin-top:auto;padding-top:10px;font-size:20px">B 빨강 = 산 자리 · S 파랑 = 판 자리 · 최근 30일 일봉 · 종목은 조건 검색 결과 · 매수 권유 아님</div>${pg}</div>`;
+}
+
 function cardHtml(c, i, n, kicker) {
   const pg = `<div class="pg">${i}/${n}</div>`;
   const top = (label, dark) => `<div class="top">${wm(40, RED)}<span>${esc(label)}</span></div>`;
@@ -38,6 +75,7 @@ function cardHtml(c, i, n, kicker) {
     const colsHtml = Array.from({ length: cols }, (_, k) => `<div style="flex:1;min-width:0">${all.slice(k * per, (k + 1) * per).map((r, i) => cell(r, c.total && k * per + i === n - 1)).join('')}</div>`).join('');
     return `<div class="c light">${top(c.label || '')}<h2>${esc(c.h)}</h2><div style="display:flex;gap:${cols > 1 ? 40 : 0}px">${colsHtml}</div>${c.note ? `<div class="foot">${esc(c.note)}</div>` : ''}${pg}</div>`;
   }
+  if (c.t === 'bs') return bsCard(c, pg, top);
   if (c.t === 'text') return `<div class="c light">${top(c.label || '')}<h2>${esc(c.h)}</h2><div class="p">${color(c.p)}</div>${pg}</div>`;
   return `<div class="c dark" style="justify-content:center;align-items:center;text-align:center">${wm(120, RED)}<div style="font-size:48px;font-weight:800;margin-top:44px;line-height:1.5">차곡차곡 번 돈을,<br>차곡차곡 매일 쌓습니다</div><div style="display:inline-block;background:${RED};color:#fff;font-size:40px;font-weight:800;border-radius:999px;padding:22px 44px;margin-top:50px">프로필 링크에서 더 보기</div><div class="foot" style="position:absolute;bottom:120px;left:84px;right:84px;margin:0;padding:0">과거 결과이며 미래 수익을 보장하지 않습니다. 주식 투자는 원금 손실이 발생할 수 있습니다.</div>${pg}</div>`;
 }
@@ -61,4 +99,4 @@ for (const it of items) {
   made++;
 }
 await browser.close();
-console.log('chagok-cards render v1 · 새로 그린 원고', made, '건 / 대기', items.length, '건');
+console.log('chagok-cards render v2(bs) · 새로 그린 원고', made, '건 / 대기', items.length, '건');
