@@ -1,5 +1,6 @@
 set -e
 cd "$(dirname "$0")"
+mkdir -p ../promo
 python tts.py
 python tl.py >/dev/null
 OUT=index_pr.html python page.py pr
