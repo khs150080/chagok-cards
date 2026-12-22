@@ -4,10 +4,13 @@ import os, json, subprocess, asyncio, wave
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); VID = os.path.join(HERE, '..', 'video')
 EP = os.environ.get('EP', 'ep01'); TTS = os.environ.get('TTS', 'edge'); WORK = os.environ.get('WORK', os.path.join(HERE, 'work_' + EP))
-OUTDIR = os.environ.get('OUTDIR', os.path.join(HERE, '..', 'shorts'))
+OUTDIR = os.environ.get('OUTDIR', os.path.join(HERE, '..', 'reels' if os.environ.get('VER') == 'rl' else 'shorts'))
 os.makedirs(WORK, exist_ok=True); os.makedirs(OUTDIR, exist_ok=True)
 SP = json.load(open(os.path.join(HERE, EP + '.json')))
 SR = 44100
+VER = os.environ.get('VER', 'yt')   # yt=유튜브(프로필 링크·구독) · rl=인스타 릴스(마지막 장면만 '댓글에 차곡')
+if VER == 'rl':
+    SP['scenes'][-1].update(say='댓글에 차곡이라고 남겨 주시면, 모의계좌 하는 방법을 보내 드려요!', chip='댓글에 차곡')
 D = '종목 추천 안 해요 · 리딩방 아니에요 · 수익 보장 아님'
 
 # 1) 목소리
@@ -73,7 +76,10 @@ for i, s in enumerate(SP['scenes']):
     elif ty == 'cta':
         body = '''<div class="cta" style="padding:44px 54px"><div class="t1" style="font-size:68px"><b>모의계좌로</b><br>먼저 해 보세요</div><div class="btn" id="btn" style="margin-top:40px;padding:34px">프로필 링크 → 모의계좌</div><div class="url" style="margin-top:20px">chagoktrade.com</div>
 <div style="display:flex;gap:28px;justify-content:center;margin-top:34px"><div style="background:#fff;color:#111;border-radius:999px;padding:26px 52px;font-size:50px;font-weight:900">🔔 구독</div><div style="background:#26292e;color:#fff;border:3px solid #ff5a50;border-radius:999px;padding:26px 52px;font-size:50px;font-weight:900">👍 좋아요</div></div></div>'''
-        h = win('CHAGOK', '모의계좌', body) + cap(a + 0.3, ['*프로필', '*링크에서']) + f'<div class="sub" data-t="{a+0.9:.2f}">구독 · 좋아요 눌러 주세요</div>'
+        if VER == 'rl':
+            body = f'''<div class="cta"><div class="t1">모의계좌로<br>먼저 <b>해 보세요</b></div><div class="cmt"><div class="cav"></div><div class="cin"><span id="typed" data-t="{a+1.0:.2f}"></span><i class="caret"></i></div><div class="csend">게시</div></div><div class="url">댓글에 <b style="color:#ff5a50">차곡</b> 남기면 방법을 보내 드려요</div></div>'''
+            h = win('CHAGOK', '댓글 이벤트', body) + cap(a + 0.3, ['댓글에', '*차곡']) + f'<div class="sub" data-t="{a+0.9:.2f}">모의계좌 하는 방법을 알려 드릴게요</div>'
+        else: h = win('CHAGOK', '모의계좌', body) + cap(a + 0.3, ['*프로필', '*링크에서']) + f'<div class="sub" data-t="{a+0.9:.2f}">구독 · 좋아요 눌러 주세요</div>'
         PROG.append([a, ST, s['chip']]); EV.append([a + 0.4, 'chime'])
     S.append(f'<div class="scene" data-a="{a}" data-b="{b if i < len(T)-1 else END}">{h}</div>')
     if s.get('react'): S.append(f'<div class="bub" data-a="{a+0.9:.2f}" data-b="{(b if i < len(T)-1 else END)-0.1:.2f}">{s["react"]}</div>'); EV.append([a + 0.9, 'pop'])
@@ -87,7 +93,7 @@ PG = os.path.join(WORK, 'page.html'); open(PG, 'w').write(html)
 TH = SP['thumb']
 th = f'''<html><head><meta charset="utf-8"><style>{css}{open(os.path.join(HERE, 'thumb.css')).read()}</style></head><body><div id="tv"><div class="bgglow"></div><div class="tb">CHAGOK</div><div class="tt">{TH["t"]}</div><div class="ts">{TH["s"]}</div><div class="te">{TH["e"]}</div><div class="tc">{C}</div></div></body></html>'''
 open(os.path.join(WORK, 'thumb.html'), 'w').write(th)
-subprocess.check_call(['node', os.path.join(HERE, 'sthumb.cjs'), os.path.join(WORK, 'thumb.html'), os.path.join(OUTDIR, f'chagok_{EP}.jpg')], stdin=subprocess.DEVNULL, env=dict(os.environ, NODE_PATH=os.path.join(VID, 'node_modules')))
+if VER == 'yt': subprocess.check_call(['node', os.path.join(HERE, 'sthumb.cjs'), os.path.join(WORK, 'thumb.html'), os.path.join(OUTDIR, f'chagok_{EP}.jpg')], stdin=subprocess.DEVNULL, env=dict(os.environ, NODE_PATH=os.path.join(VID, 'node_modules')))
 print('길이', END, '초 · 장면', len(T), '· 목소리', [round(x, 2) for x in vo])
 if os.environ.get('ONLY_PAGE'): raise SystemExit
 
@@ -138,6 +144,6 @@ mix = np.tanh(mix * 1.1) / np.tanh(1.1); mix = mix / np.max(np.abs(mix)) * 0.95
 AW = os.path.join(WORK, 'a.wav'); w = wave.open(AW, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes()); w.close()
 
 # 6) 합치기
-MP4 = os.path.join(OUTDIR, f'chagok_{EP}.mp4')
+MP4 = os.path.join(OUTDIR, f'chagok_{EP}.mp4' if VER == 'yt' else f'chagok_reel_{EP}.mp4')
 subprocess.check_call(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-framerate', '30', '-i', f'{FR}/%05d.jpg', '-i', AW, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', MP4])
 print('완성', MP4)

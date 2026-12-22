@@ -3,15 +3,17 @@ on:
   workflow_dispatch:
     inputs:
       ep: { description: 'ep01 또는 띄어쓰기로 여러 편', required: true }
+      ver: { description: 'yt · rl(인스타 릴스) · both', required: false, default: 'both' }
 permissions:
   contents: write
 concurrency: short
 jobs:
   short:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     env:
       EP: ${{ inputs.ep }}
+      V: ${{ inputs.ver }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,9 +23,9 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-color-emoji
       - run: cd video && npm i --no-save playwright@1.49.1 pretendard@1.3.9 && npx playwright install --with-deps chromium
       - run: pip install -q -U numpy edge-tts
-      - run: for e in $EP; do EP=$e python shorts_src/make_short.py || exit 1; done
+      - run: for e in $EP; do for v in $([ "$V" = both ] && echo yt rl || echo $V); do EP=$e VER=$v python shorts_src/make_short.py || exit 1; done; done
       - run: |
           git config user.name "chagok-bot"
           git config user.email "khs150080@users.noreply.github.com"
-          git add shorts
+          git add shorts reels
           git diff --cached --quiet || (git commit -m "유튜브 쇼츠 $EP" && git pull --no-rebase -q -X ours && git push)

@@ -17,6 +17,7 @@ window.render=function(t){
  for(const j of JUMPS){const k=(t-j-0.85)/0.55;if(k>=0&&k<1){y-=Math.sin(k*Math.PI)*60;s=1+0.08*Math.sin(k*Math.PI);r+=Math.sin(k*Math.PI*2)*8}}
  $('#ch').style.transform=`translateY(${y}px) rotate(${r}deg) scale(${s})`;
  const bl=$('#ch .blink');if(bl){const ph=t%3.1;bl.style.transform=ph>2.9&&ph<3.05?'scaleY(.1)':'none'}
+ const ty=$('#typed');if(ty)ty.textContent='차곡'.slice(0,Math.floor(cl((t-+ty.dataset.t)/0.6)*2+0.0001));
  const btn=$('#btn');if(btn)btn.style.transform=`scale(${1+0.04*Math.max(0,Math.sin(t*4))})`;
 };
 render(0);
