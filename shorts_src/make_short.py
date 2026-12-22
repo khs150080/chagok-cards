@@ -145,5 +145,5 @@ AW = os.path.join(WORK, 'a.wav'); w = wave.open(AW, 'wb'); w.setnchannels(1); w.
 
 # 6) 합치기
 MP4 = os.path.join(OUTDIR, f'chagok_{EP}.mp4' if VER == 'yt' else f'chagok_reel_{EP}.mp4')
-subprocess.check_call(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-framerate', '30', '-i', f'{FR}/%05d.jpg', '-i', AW, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', MP4])
+subprocess.check_call(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-framerate', '30', '-i', f'{FR}/%05d.jpg', '-i', AW, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-g', '30', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', MP4])
 print('완성', MP4)

@@ -20,11 +20,11 @@ const tiers=TL.tiers.map((L,i)=>{const c=TC[i%5];const ln=el('line',{y1:Y(L.bp),
  return {L,c,ln,lab,s,pr,money,conf}});
 const ban=el('g',{opacity:0});ban.innerHTML='<rect x="390" y="462" width="580" height="98" rx="20" fill="#f6c443"/><text x="680" y="504" text-anchor="middle" font-size="31" font-weight="800" fill="#3a2600">처음 산 값까지 안 왔는데</text><text x="680" y="544" text-anchor="middle" font-size="36" font-weight="900" fill="#3a2600">번 돈 +'+TL.tiers.reduce((a,L)=>a+(L.amt||0),0).toLocaleString('ko-KR')+'원</text>';
 const pts=TL.pts,words=$$('.w'),subs=$$('.sub'),scenes=$$('.scene');
-function sceneStyle(e,t){const a=+e.dataset.a,b=+e.dataset.b;let o=0,s=1,y=0,bl=0;if(t>=a&&t<=b){const k=(t-a)/0.55;o=cl(k*1.6);s=0.9+0.1*spr(k);y=60*(1-eo(k));const q=(b-t)/0.35;if(q<1){o*=cl(q);s*=1+0.04*(1-q);bl=8*(1-q)}}
+function sceneStyle(e,t){const a=+e.dataset.a,b=+e.dataset.b;let o=0,s=1,y=0,bl=0;if(t>=a&&t<=b){const k=a===0?1:(t-a)/0.55;o=cl(k*1.6);s=0.9+0.1*spr(k);y=60*(1-eo(k));const q=(b-t)/0.35;if(q<1){o*=cl(q);s*=1+0.04*(1-q);bl=8*(1-q)}}
  e.style.opacity=o;e.style.transform=`translateY(${y}px) scale(${s})`;e.style.filter=bl?`blur(${bl}px)`:'none'}
 window.render=function(t){
  scenes.forEach(e=>sceneStyle(e,t));
- words.forEach(w=>{const k=(t-+w.dataset.t)/0.35;w.style.opacity=cl(k*2);w.style.transform=`translateY(${36*(1-eo(k))}px) scale(${0.85+0.15*spr(k)})`;w.style.setProperty('--k',eo((t-+w.dataset.t-0.15)/0.35))});
+ words.forEach(w=>{const k=(+w.dataset.t<2)?1:(t-+w.dataset.t)/0.35;w.style.opacity=cl(k*2);w.style.transform=`translateY(${36*(1-eo(k))}px) scale(${0.85+0.15*spr(k)})`;w.style.setProperty('--k',eo((t-+w.dataset.t-0.15)/0.35))});
  subs.forEach(e=>{const k=(t-+e.dataset.t)/0.4;e.style.opacity=cl(k);e.style.transform=`translateY(${20*(1-eo(k))}px)`});
  // 결과 숫자
  const n=$('#num');if(n){n.textContent='+'+AMT.toLocaleString('ko-KR')+'원';n.style.transform=`scale(${1+0.10*Math.max(0,1-Math.abs(t-4.2)/0.35)})`}   // 12/17 형님: 멈춘 화면에서도 0원이 아니라 실제 금액
