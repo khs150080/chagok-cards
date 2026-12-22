@@ -46,11 +46,11 @@ win = lambda title, tag, body: f'<div class="winwrap"><div class="win back"></di
 NQ = sum(1 for s in SP['scenes'] if s['type'] == 'q')
 S = []; PROG = []; EV = []
 for i, s in enumerate(SP['scenes']):
-    a, b = T[i]; ty = s['type']; EV.append([a, 'whoosh'])
+    a, b = T[i]; ty = s['type']; ST = f'{NQ:02d}' if NQ else f'{i+1:02d}'; EV.append([a, 'whoosh'])
     if ty == 'intro':
         body = f'<div class="ib"><div class="t1">{s["t1"]}</div><div class="ism" data-t="{a+0.6:.2f}">{s["small"]}</div></div>'
         h = win('CHAGOK · ' + SP['title'] if s['tag'] != '차곡이' else 'CHAGOK', s['tag'], body) + cap(a + 0.3, s['cap']) + f'<div class="sub" data-t="{a+0.9:.2f}">{s["sub"]}</div>'
-        PROG.append([a, '00' if i == 0 else f'{NQ:02d}', s['chip']])
+        PROG.append([a, ('00' if i == 0 else ST) if NQ else ST, s['chip']])
         if s.get('jump'): EV.append([a + 0.3, 'chime'])
     elif ty == 'q':
         n = s['n']; dots = ''.join(f'<i class="{"on" if k < n else ""}"></i>' for k in range(NQ))
@@ -59,24 +59,35 @@ for i, s in enumerate(SP['scenes']):
         h += cap(a + 0.5, s.get('cap', ['✋', '*접었다?']))
         PROG.append([a, f'{n:02d}', '문제 ' + str(n)]); EV.append([a + 0.25, 'tile'])
     elif ty == 'score':
-        rows = ''.join(f'<div class="srow" data-t="{a+0.8+k*0.9:.2f}"><span>{r[0]}</span><b style="color:{r[2]}">{r[1]}</b></div>' for k, r in enumerate(s['rows']))
-        for k in range(len(s['rows'])): EV.append([a + 0.8 + k * 0.9, 'tile'])
-        h = win('CHAGOK · ' + SP['title'], s['tag'], f'<div class="sb"><div class="sh">접은 손가락 개수</div>{rows}</div>') + cap(a + 0.3, s['cap']) + f'<div class="sub" data-t="{a+0.9:.2f}">{s["sub"]}</div>'
-        PROG.append([a, f'{NQ:02d}', s['chip']]); EV.append([a, 'chime'])
+        ROWGAP = min(0.9, (b - a - 1.6) / max(1, len(s['rows']) - 1))
+        rows = ''.join(f'<div class="srow {s.get("cls","")}" data-t="{a+0.5+k*ROWGAP:.2f}"><span>{r[0]}</span><b style="color:{r[2]}">{r[1]}</b></div>' for k, r in enumerate(s['rows']))
+        for k in range(len(s['rows'])): EV.append([a + 0.5 + k * ROWGAP, 'tile'])
+        h = win('CHAGOK · ' + SP['title'], s['tag'], f'<div class="sb"><div class="sh">{s.get("head","접은 손가락 개수")}</div>{rows}</div>') + cap(a + 0.3, s['cap']) + f'<div class="sub" data-t="{a+0.9:.2f}">{s["sub"]}</div>'
+        PROG.append([a, ST, s['chip']]); EV.append([a, 'chime'])
+    elif ty == 'vs':
+        n = len(s['rows']); G = min(1.1, (b - a - 1.6) / max(1, n - 1))
+        rows = ''.join(f'<div class="vrow" data-t="{a+0.5+k*G:.2f}"><span>{r[0]}</span><b>{r[1]}</b></div>' for k, r in enumerate(s['rows']))
+        for k in range(n): EV.append([a + 0.5 + k * G, 'tile'])
+        h = win('CHAGOK · ' + SP['title'], s['tag'], f'<div class="vb"><div class="vh"><span>{s["left"]}</span><b>{s["right"]}</b></div>{rows}</div>') + cap(a + 0.3, s['cap']) + f'<div class="sub" data-t="{a+0.9:.2f}">{s["sub"]}</div>'
+        PROG.append([a, ST, s['chip']])
     elif ty == 'cta':
         body = '''<div class="cta" style="padding:44px 54px"><div class="t1" style="font-size:68px"><b>모의계좌로</b><br>먼저 해 보세요</div><div class="btn" id="btn" style="margin-top:40px;padding:34px">프로필 링크 → 모의계좌</div><div class="url" style="margin-top:20px">chagoktrade.com</div>
 <div style="display:flex;gap:28px;justify-content:center;margin-top:34px"><div style="background:#fff;color:#111;border-radius:999px;padding:26px 52px;font-size:50px;font-weight:900">🔔 구독</div><div style="background:#26292e;color:#fff;border:3px solid #ff5a50;border-radius:999px;padding:26px 52px;font-size:50px;font-weight:900">👍 좋아요</div></div></div>'''
         h = win('CHAGOK', '모의계좌', body) + cap(a + 0.3, ['*프로필', '*링크에서']) + f'<div class="sub" data-t="{a+0.9:.2f}">구독 · 좋아요 눌러 주세요</div>'
-        PROG.append([a, f'{NQ:02d}', s['chip']]); EV.append([a + 0.4, 'chime'])
+        PROG.append([a, ST, s['chip']]); EV.append([a + 0.4, 'chime'])
     S.append(f'<div class="scene" data-a="{a}" data-b="{b if i < len(T)-1 else END}">{h}</div>')
     if s.get('react'): S.append(f'<div class="bub" data-a="{a+0.9:.2f}" data-b="{(b if i < len(T)-1 else END)-0.1:.2f}">{s["react"]}</div>'); EV.append([a + 0.9, 'pop'])
 html = f'''<html><head><meta charset="utf-8"><style>{css}</style></head><body><div id="v">
 <div class="bgglow"></div><div class="brand"><b>CHAGOK</b><span>차곡 · {SP["title"]}</span></div>
 {''.join(S)}
-<div class="pg"><div class="chip" id="chip"></div><div class="num"><em id="pnum">00</em> / {SP.get("chipN","10")}</div><div class="pbar"><i id="pfill"></i></div></div>
+<div class="pg"><div class="chip" id="chip"></div><div class="num"><em id="pnum">00</em> / {NQ or len(T)}</div><div class="pbar"><i id="pfill"></i></div></div>
 <div id="ch">{C}</div><div id="nm">차곡이</div><div class="disc">{D}</div><div class="grain"></div></div>
 <script>const END={END};const PROG={json.dumps(PROG, ensure_ascii=False)};const JUMPS={json.dumps([T[i][0] for i in range(len(T))])};</script><script>{open(os.path.join(HERE, 'sengine.js')).read()}</script></body></html>'''
 PG = os.path.join(WORK, 'page.html'); open(PG, 'w').write(html)
+TH = SP['thumb']
+th = f'''<html><head><meta charset="utf-8"><style>{css}{open(os.path.join(HERE, 'thumb.css')).read()}</style></head><body><div id="tv"><div class="bgglow"></div><div class="tb">CHAGOK</div><div class="tt">{TH["t"]}</div><div class="ts">{TH["s"]}</div><div class="te">{TH["e"]}</div><div class="tc">{C}</div></div></body></html>'''
+open(os.path.join(WORK, 'thumb.html'), 'w').write(th)
+subprocess.check_call(['node', os.path.join(HERE, 'sthumb.cjs'), os.path.join(WORK, 'thumb.html'), os.path.join(OUTDIR, f'chagok_{EP}.jpg')], stdin=subprocess.DEVNULL, env=dict(os.environ, NODE_PATH=os.path.join(VID, 'node_modules')))
 print('길이', END, '초 · 장면', len(T), '· 목소리', [round(x, 2) for x in vo])
 if os.environ.get('ONLY_PAGE'): raise SystemExit
 

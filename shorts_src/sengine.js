@@ -7,7 +7,7 @@ window.render=function(t){
  scenes.forEach(e=>sceneStyle(e,t));
  words.forEach(w=>{const k=+w.closest('.scene').dataset.a===0?1:(t-+w.dataset.t)/0.35;w.style.opacity=cl(k*2);w.style.transform=`translateY(${36*(1-eo(k))}px) scale(${0.85+0.15*spr(k)})`;w.style.setProperty('--k',eo((t-+w.dataset.t-0.15)/0.35))});
  subs.forEach(e=>{const k=(t-+e.dataset.t)/0.4;e.style.opacity=cl(k);e.style.transform=`translateY(${20*(1-eo(k))}px)`});
- $$('.ism,.srow').forEach(e=>{const k=(t-+e.dataset.t)/0.4;e.style.opacity=cl(k*2);e.style.transform=`translateX(${-40*(1-eo(k))}px) scale(${0.9+0.1*spr(k)})`});
+ $$('.ism,.srow,.vrow').forEach(e=>{const k=(t-+e.dataset.t)/0.4;e.style.opacity=cl(k*2);e.style.transform=`translateX(${-40*(1-eo(k))}px) scale(${0.9+0.1*spr(k)})`});
  $$('.qbar i').forEach(e=>{const a=+e.dataset.a,b=+e.dataset.b;e.style.width=(100*(1-cl((t-a)/(b-a))))+'%'});
  $$('.qn').forEach(e=>{const a=+e.closest('.scene').dataset.a;const k=(t-a)/0.5;e.style.transform=`scale(${0.5+0.5*spr(k)}) rotate(${(1-eo(k))*-12}deg)`});
  bubs.forEach(e=>{const a=+e.dataset.a,b=+e.dataset.b;let o=0,s=0;if(t>=a&&t<=b){const k=(t-a)/0.35;o=cl(k*3);s=spr(k);const q=(b-t)/0.2;if(q<1){o*=cl(q);s*=cl(q)}}
