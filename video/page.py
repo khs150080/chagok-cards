@@ -6,7 +6,7 @@ DAY=os.environ.get('DAY','2026-12-16');KOSPI=os.environ.get('KOSPI','+0.59');NSE
 _d=datetime.date.fromisoformat(DAY);WKD='월화수목금토일'[_d.weekday()]
 OUT=os.environ.get('OUT',f'index_{VER}.html')
 TL=json.load(open('tl.json'))
-ENDCHIP={'yt':'모의계좌로 시작','rl':'댓글에 차곡','pr':'아래 버튼 누르기','nv':'글 아래 링크'}[VER]
+ENDCHIP={'yt':'구독 · 좋아요','rl':'댓글에 차곡','pr':'아래 버튼 누르기','nv':'글 아래 링크'}[VER]
 FONT=os.environ.get('FONT',os.path.abspath('node_modules/pretendard/dist/web/static/woff2'))
 C=open('charC.svg').read().replace('width="240" height="240"','width="320" height="320"')
 D='과거 기록 · 미래 수익 보장 아님 · 종목은 조건 검색 결과 · 매수 권유 아님'
@@ -42,9 +42,9 @@ scene(35.6,44.25,win('CHAGOK · 자동 매매','예시',f'''<div class="auto"><d
 <div class="rest" data-t="38.2">나머지는 <b>차곡이 알아서</b></div><div class="feed"><div class='nt b' data-t='38.90'><i>B</i><span>2차 샀어요</span><b>9,800원</b><em>09:12</em></div><div class='nt b' data-t='39.85'><i>B</i><span>3차 샀어요</span><b>9,600원</b><em>10:47</em></div><div class='nt s' data-t='40.80'><i>S</i><span>3차 팔았어요</span><b>+1,900원</b><em>13:05</em></div><div class='nt s' data-t='41.75'><i>S</i><span>2차 팔았어요</span><b>+2,000원</b><em>14:21</em></div><div class='nt b' data-t='42.70'><i>B</i><span>2차 샀어요</span><b>9,800원</b><em>15:18</em></div></div></div>''')
  +f'<div class="cap">{cap([(36.2,["종목","고르고","*1차만"]),(37.2,["나머지는","*자동"])])}</div><div class="sub" data-t="38.6">사고파는 건 차곡이 알아서<br>하루 종일 화면 볼 필요 없어요</div>')
 if VER=='yt':
- scene(44.2,51.6,win('CHAGOK','모의계좌',f'''<div class="cta"><div class="t1">조금 오르면 팔고<br>그날 번 돈을 <b>확정</b></div><div class="btn" id="btn">모의계좌로 먼저 해 보세요</div><div class="url">chagoktrade.com · 프로필 링크</div></div>''')
-  +f'<div class="cap">{cap([(44.7,["돈","넣기","전에"]),(45.4,["*모의계좌로","먼저"])])}</div><div class="sub" data-t="46.2">차곡이 어떻게 사고파는지 먼저 보세요</div>')
- 
+ scene(44.2,51.6,win('CHAGOK','모의계좌',f'''<div class="cta" style="padding:44px 54px"><div class="t1" style="font-size:68px">돈 넣기 전에<br><b>모의계좌로</b> 먼저</div><div class="btn" id="btn" style="margin-top:40px;padding:34px">프로필 링크 → 모의계좌</div><div class="url" style="margin-top:20px">chagoktrade.com</div>
+<div style="display:flex;gap:28px;justify-content:center;margin-top:34px"><div style="background:#fff;color:#111;border-radius:999px;padding:26px 52px;font-size:50px;font-weight:900">🔔 구독</div><div style="background:#26292e;color:#fff;border:3px solid #ff5a50;border-radius:999px;padding:26px 52px;font-size:50px;font-weight:900">👍 좋아요</div></div></div>''')
+  +f'<div class="cap">{cap([(44.7,["*프로필","*링크에서"]),(45.4,["*모의계좌","먼저"])])}</div><div class="sub" data-t="46.2">구독 · 좋아요 눌러 주세요</div>')
 elif VER=='nv':
  scene(44.2,51.6,win('CHAGOK','모의계좌',f'''<div class="cta"><div class="t1">돈 넣기 전에<br><b>모의계좌로</b> 먼저</div>
 <div class="btn" id="btn">글 아래 링크 → 모의계좌</div><div class="url">chagoktrade.com</div></div>''')
