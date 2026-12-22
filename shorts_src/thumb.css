@@ -1,7 +1,8 @@
-html,body{width:1280px;height:720px}
-#tv{width:1280px;height:720px;position:relative;overflow:hidden;color:#fff;font-family:P,'Noto Sans KR',sans-serif;background:radial-gradient(#1d2025 2px,transparent 2.2px) 0 0/24px 24px,#08090b}
-.tb{position:absolute;left:64px;top:44px;color:#f0524a;font-size:52px;font-weight:900;letter-spacing:1px}
-.tt{position:absolute;left:64px;top:140px;font-size:142px;font-weight:900;line-height:1.16;letter-spacing:-6px;white-space:nowrap}.tt b{color:#ff5a50}
-.ts{position:absolute;left:64px;bottom:62px;background:#fff;color:#111;font-size:58px;font-weight:900;border-radius:34px;padding:18px 36px;letter-spacing:-2px}
-.te{position:absolute;right:70px;top:50px;font-size:170px;line-height:1}
-.tc{position:absolute;right:40px;bottom:10px;filter:drop-shadow(0 0 30px rgba(240,82,74,.6))}.tc svg{width:400px;height:400px}
+/* 유튜브는 세로 9:16 으로 자르고, 카톡·SNS 는 가운데를 가로로 자른다 → 제목·차곡이는 전부 가운데 띠(690~1230)에 둔다 */
+html,body{width:1080px;height:1920px}
+#tv{width:1080px;height:1920px;position:relative;overflow:hidden;color:#fff;font-family:P,'Noto Sans KR',sans-serif;background:radial-gradient(#1d2025 2px,transparent 2.2px) 0 0/24px 24px,#08090b}
+.tb{position:absolute;left:0;right:0;text-align:center;top:190px;color:#f0524a;font-size:84px;font-weight:900;letter-spacing:2px}
+.te{position:absolute;left:0;right:0;text-align:center;top:350px;font-size:260px;line-height:1}
+.tt{position:absolute;left:52px;top:800px;font-size:134px;font-weight:900;line-height:1.18;letter-spacing:-6px;white-space:nowrap}.tt b{color:#ff5a50}
+.tc{position:absolute;right:14px;top:790px;filter:drop-shadow(0 0 30px rgba(240,82,74,.6))}.tc svg{width:340px;height:340px}
+.ts{position:absolute;left:50%;transform:translateX(-50%);top:1330px;background:#fff;color:#111;font-size:76px;font-weight:900;border-radius:44px;padding:24px 50px;letter-spacing:-2px;white-space:nowrap}
