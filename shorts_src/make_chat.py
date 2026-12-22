@@ -14,7 +14,13 @@ if TTS == 'edge':
     import edge_tts
     async def go():
         for i, m in enumerate(M):
-            v, p = VO[m['v']]; await edge_tts.Communicate(m.get('say') or clean(m['t']), v, rate=m.get('rate', '+28%'), pitch=p).save(f'{WORK}/c{i}.mp3')
+            v, p = VO[m['v']]
+            for k in range(6):   # 목소리 서버가 가끔 끊김 → 다시 시도, 3번 실패하면 남자 기본 목소리로
+                try: await edge_tts.Communicate(m.get('say') or clean(m['t']), v, rate=m.get('rate', '+28%'), pitch=p).save(f'{WORK}/c{i}.mp3'); break
+                except Exception as e:
+                    print('목소리 재시도', i, v, str(e)[:80]); await asyncio.sleep(2 + 2 * k)
+                    if k == 2 and m['v'] != 'f': v, p = 'ko-KR-InJoonNeural', '+25Hz'
+                    if k == 5: raise
     asyncio.run(go())
     for i in range(len(M)):   # 앞뒤 무음 잘라 빠르게 이어 붙임
         subprocess.check_call(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', f'{WORK}/c{i}.mp3', '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ar', str(SR), '-ac', '1', f'{WORK}/c{i}.wav']); D.append(dur(f'{WORK}/c{i}.wav'))

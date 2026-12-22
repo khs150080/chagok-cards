@@ -20,7 +20,11 @@ if TTS == 'edge':
     import edge_tts
     async def tts():
         for i, s in enumerate(SP['scenes']):
-            await edge_tts.Communicate(s['say'], 'ko-KR-SunHiNeural', rate=os.environ.get('RATE', '+18%')).save(f'{WORK}/v{i}.mp3')
+            for k in range(6):
+                try: await edge_tts.Communicate(s['say'], 'ko-KR-SunHiNeural', rate=os.environ.get('RATE', '+18%')).save(f'{WORK}/v{i}.mp3'); break
+                except Exception:
+                    if k == 5: raise
+                    await asyncio.sleep(2 + 2 * k)
     asyncio.run(tts())
     for i, s in enumerate(SP['scenes']):
         subprocess.check_call(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', f'{WORK}/v{i}.mp3', '-ar', str(SR), '-ac', '1', f'{WORK}/v{i}.wav'])
