@@ -1,11 +1,11 @@
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3),spr=x=>{x=cl(x);return 1-Math.exp(-6*x)*Math.cos(9*x)};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const scenes=$$('.scene'),words=$$('.w'),subs=$$('.sub'),bubs=$$('.bub');
-function sceneStyle(e,t){const a=+e.dataset.a,b=+e.dataset.b;let o=0,s=1,y=0,bl=0;if(t>=a&&t<=b){const k=(t-a)/0.45;o=cl(k*1.6);s=0.9+0.1*spr(k);y=60*(1-eo(k));const q=(b-t)/0.3;if(q<1){o*=cl(q);s*=1+0.04*(1-q);bl=8*(1-q)}}
+function sceneStyle(e,t){const a=+e.dataset.a,b=+e.dataset.b;let o=0,s=1,y=0,bl=0;if(t>=a&&t<=b){const k=a===0?1:(t-a)/0.45;o=cl(k*1.6);s=0.9+0.1*spr(k);y=60*(1-eo(k));const q=(b-t)/0.3;if(q<1){o*=cl(q);s*=1+0.04*(1-q);bl=8*(1-q)}}
  e.style.opacity=o;e.style.transform=`translateY(${y}px) scale(${s})`;e.style.filter=bl?`blur(${bl}px)`:'none'}
 window.render=function(t){
  scenes.forEach(e=>sceneStyle(e,t));
- words.forEach(w=>{const k=(t-+w.dataset.t)/0.35;w.style.opacity=cl(k*2);w.style.transform=`translateY(${36*(1-eo(k))}px) scale(${0.85+0.15*spr(k)})`;w.style.setProperty('--k',eo((t-+w.dataset.t-0.15)/0.35))});
+ words.forEach(w=>{const k=+w.closest('.scene').dataset.a===0?1:(t-+w.dataset.t)/0.35;w.style.opacity=cl(k*2);w.style.transform=`translateY(${36*(1-eo(k))}px) scale(${0.85+0.15*spr(k)})`;w.style.setProperty('--k',eo((t-+w.dataset.t-0.15)/0.35))});
  subs.forEach(e=>{const k=(t-+e.dataset.t)/0.4;e.style.opacity=cl(k);e.style.transform=`translateY(${20*(1-eo(k))}px)`});
  $$('.ism,.srow').forEach(e=>{const k=(t-+e.dataset.t)/0.4;e.style.opacity=cl(k*2);e.style.transform=`translateX(${-40*(1-eo(k))}px) scale(${0.9+0.1*spr(k)})`});
  $$('.qbar i').forEach(e=>{const a=+e.dataset.a,b=+e.dataset.b;e.style.width=(100*(1-cl((t-a)/(b-a))))+'%'});

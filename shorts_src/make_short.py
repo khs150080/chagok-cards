@@ -8,7 +8,7 @@ OUTDIR = os.environ.get('OUTDIR', os.path.join(HERE, '..', 'shorts'))
 os.makedirs(WORK, exist_ok=True); os.makedirs(OUTDIR, exist_ok=True)
 SP = json.load(open(os.path.join(HERE, EP + '.json')))
 SR = 44100
-D = '과거 기록 · 미래 수익 보장 아님 · 매수 권유 아님'
+D = '종목 추천 안 해요 · 리딩방 아니에요 · 수익 보장 아님'
 
 # 1) 목소리
 def dur(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
