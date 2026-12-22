@@ -149,6 +149,6 @@ AW = os.path.join(WORK, 'a.wav'); w = wave.open(AW, 'wb'); w.setnchannels(1); w.
 
 # 6) 합치기
 MP4 = os.path.join(OUTDIR, f'chagok_{EP}.mp4' if VER == 'yt' else f'chagok_reel_{EP}.mp4')
-SPEED = float(os.environ.get('SPEED', '1.5'))   # 12/22 형님: 전체 1.5배 빠르게
+SPEED = float(os.environ.get('SPEED', '1.3'))   # 12/23 형님: 1.5배는 빠르다는 의견 → 1.3배
 subprocess.check_call(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-framerate', '30', '-i', f'{FR}/%05d.jpg', '-i', AW, '-filter_complex', f'[0:v]setpts=PTS/{SPEED},fps=30[v];[1:a]atempo={SPEED}[a]', '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-g', '30', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', MP4])
 print('완성', MP4)

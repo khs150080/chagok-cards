@@ -16,7 +16,7 @@ if TTS == 'edge':
         for i, m in enumerate(M):
             v, p = VO[m['v']]
             for k in range(6):   # 목소리 서버가 가끔 끊김 → 다시 시도, 3번 실패하면 남자 기본 목소리로
-                try: await edge_tts.Communicate(m.get('say') or clean(m['t']), v, rate=m.get('rate', '+20%'), pitch=p).save(f'{WORK}/c{i}.mp3'); break
+                try: await edge_tts.Communicate(m.get('say') or clean(m['t']), v, rate=m.get('rate', '+8%'), pitch=p).save(f'{WORK}/c{i}.mp3'); break
                 except Exception as e:
                     print('목소리 재시도', i, v, str(e)[:80]); await asyncio.sleep(2 + 2 * k)
                     if k == 2 and m['v'] != 'f': v, p = 'ko-KR-InJoonNeural', '+25Hz'
@@ -27,7 +27,7 @@ if TTS == 'edge':
 else: D = [max(.6, len(m.get('say') or clean(m['t'])) * .115) for m in M]
 T = []; t = 0.0
 for i, m in enumerate(M):   # 읽을 시간 확보(짧은 대사도 글자 수만큼) · 마지막 한마디 앞에는 잠깐 뜸
-    t += m.get('wait', 0.15 if i else 0) + (0.35 if i == len(M) - 1 else 0); T.append(round(t, 3)); t += max(D[i], 0.5 + 0.06 * len(clean(m['t'])))
+    t += m.get('wait', 0.15 if i else 0) + (0.35 if i == len(M) - 1 else 0); T.append(round(t, 3)); t += max(D[i], 0.5 + 0.07 * len(clean(m['t'])))
 END = round(t + max(SP.get('tail', 1.2), 1.0), 2)
 FONT = os.path.join(VID, 'node_modules/pretendard/dist/web/static/woff2')
 C = open(os.path.join(VID, 'charC.svg')).read().replace('width="240" height="240"', 'width="330" height="330"')
