@@ -17,7 +17,7 @@ if TTS == 'edge':
     import edge_tts
     async def tts():
         for i, s in enumerate(SP['scenes']):
-            await edge_tts.Communicate(s['say'], 'ko-KR-SunHiNeural', rate='+8%').save(f'{WORK}/v{i}.mp3')
+            await edge_tts.Communicate(s['say'], 'ko-KR-SunHiNeural', rate=os.environ.get('RATE', '+18%')).save(f'{WORK}/v{i}.mp3')
     asyncio.run(tts())
     for i, s in enumerate(SP['scenes']):
         subprocess.check_call(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', f'{WORK}/v{i}.mp3', '-ar', str(SR), '-ac', '1', f'{WORK}/v{i}.wav'])
@@ -28,7 +28,7 @@ else:
 # 2) 장면 시간 (목소리 길이 + 여유)
 T = []; t = 0.0
 for i, s in enumerate(SP['scenes']):
-    d = max(s.get('min', 2.6), vo[i] + (0.35 if s['type'] == 'q' else 0.7))
+    d = max(s.get('min', 2.6), vo[i] + (0.25 if s['type'] == 'q' else 0.5))
     T.append((round(t, 2), round(t + d, 2))); t += d
 END = round(t + 0.4, 2)
 if END > 59.5: print('경고: 길이', END)
@@ -77,12 +77,12 @@ html = f'''<html><head><meta charset="utf-8"><style>{css}</style></head><body><d
 <div id="ch">{C}</div><div id="nm">차곡이</div><div class="disc">{D}</div><div class="grain"></div></div>
 <script>const END={END};const PROG={json.dumps(PROG, ensure_ascii=False)};const JUMPS={json.dumps([T[i][0] for i in range(len(T))])};</script><script>{open(os.path.join(HERE, 'sengine.js')).read()}</script></body></html>'''
 PG = os.path.join(WORK, 'page.html'); open(PG, 'w').write(html)
-print('길이', END, '초 · 장면', len(T))
+print('길이', END, '초 · 장면', len(T), '· 목소리', [round(x, 2) for x in vo])
 if os.environ.get('ONLY_PAGE'): raise SystemExit
 
 # 4) 프레임
 FR = os.path.join(WORK, 'fr')
-subprocess.check_call(['node', os.path.join(HERE, 'sshot.cjs'), PG, FR, str(END)], stdin=subprocess.DEVNULL, cwd=VID)
+subprocess.check_call(['node', os.path.join(HERE, 'sshot.cjs'), PG, FR, str(END)], stdin=subprocess.DEVNULL, cwd=VID, env=dict(os.environ, NODE_PATH=os.path.join(VID, 'node_modules')))
 
 # 5) 소리: 배경음 + 효과음 + 목소리
 N = int(SR * END); out = np.zeros(N); rng = np.random.default_rng(1)
