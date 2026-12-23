@@ -1,0 +1,16 @@
+name: voice
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q edge-tts && python shorts_src/anim/tts.py
+      - run: |
+          git config user.name "chagok-bot"
+          git config user.email "khs150080@users.noreply.github.com"
+          git add shorts_src/anim/voice
+          git diff --cached --quiet || (git commit -m "쇼츠 애니 목소리" && git pull --no-rebase -q && git push)
