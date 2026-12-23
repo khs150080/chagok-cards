@@ -37,17 +37,17 @@ for i, m in enumerate(M[:-1] if M[-1]['who'] == '차곡이' else M):
     me = m['who'] == '나'; sysm = m['who'] == '-'
     rows += f'<div class="m {"me" if me else "sys" if sysm else ""}" data-t="{T[i]}">' + ('' if me or sysm else f'<i class="av" style="background:{m.get("c", "#5b6472")}">{m.get("e", m["who"][0])}</i>') + f'<div>{"" if me or sysm else "<span>" + m["who"] + "</span>"}<b>{m["t"]}</b></div></div>'
 last = M[-1] if M[-1]['who'] == '차곡이' else None
-cta = '댓글에 <b>차곡</b> 남기면 모의계좌 방법을 보내 드려요' if VER == 'rl' else '👍 웃겼으면 구독 · 종목 추천은 안 해요'
+cta = '댓글에 <b>차곡</b> → 연습 계좌 주소를 쪽지로 보내요' if VER == 'rl' else '👍 웃겼으면 구독 · 종목 추천은 안 해요'
 html = f'''<html><head><meta charset="utf-8"><style>{css}</style></head><body><div id="v"><div class="bgglow"></div>
 <div class="hd2">{SP["head"]}</div>
 <div class="room"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>{SP["room"]}</span></div><div class="ms" id="ms"><div id="in">{rows}</div></div></div>
 <div id="ch2">{C}</div>{f'<div class="say" data-t="{T[-1]}">{last["t"]}</div>' if last else ''}
-<div class="cta2" id="cta2">{cta}</div><div class="cr">CHAGOK</div><div class="grain"></div></div>
+<div class="cta2" id="cta2">{cta}</div><div class="cr">CHAGOK <span>홍보 · 웃자고 만든 가상 대화</span></div><div class="grain"></div></div>
 <script>const END={END},TL={json.dumps(T)},LAST={T[-1]};</script><script>{open(os.path.join(HERE, 'chat.js')).read()}</script></body></html>'''
 PG = os.path.join(WORK, 'page.html'); open(PG, 'w').write(html); print(EP, '길이', END, '· 대사', [round(x, 2) for x in D])
 env = dict(os.environ, NODE_PATH=os.path.join(VID, 'node_modules'))
 if VER == 'yt' and not os.environ.get('NOTHUMB'):   # 썸네일 = 첫 대화가 다 보이는 순간
-    subprocess.check_call(['node', os.path.join(HERE, 'sshot.cjs'), PG, WORK + '/th', '0', str(T[min(2, len(T) - 1)] + 0.5)], stdin=subprocess.DEVNULL, env=env)
+    subprocess.check_call(['node', os.path.join(HERE, 'sshot.cjs'), PG, WORK + '/th', '0', str(T[min(SP.get('th', 2), len(T) - 1)] + 0.5)], stdin=subprocess.DEVNULL, env=env)
     f = [x for x in os.listdir(WORK + '/th') if x.startswith('k_')][0]; os.replace(f'{WORK}/th/{f}', os.path.join(OUT, f'chagok_{EP}.jpg'))
 if os.environ.get('ONLY_PAGE'): raise SystemExit
 FR = os.path.join(WORK, 'fr'); subprocess.check_call(['rm', '-rf', FR]); subprocess.check_call(['node', os.path.join(HERE, 'sshot.cjs'), PG, FR, str(END)], stdin=subprocess.DEVNULL, env=env)

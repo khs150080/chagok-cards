@@ -10,8 +10,8 @@ SP = json.load(open(os.path.join(HERE, EP + '.json')))
 SR = 44100
 VER = os.environ.get('VER', 'yt')   # yt=유튜브(프로필 링크·구독) · rl=인스타 릴스(마지막 장면만 '댓글에 차곡')
 if VER == 'rl':
-    SP['scenes'][-1].update(say='댓글에 차곡이라고 남겨 주시면, 모의계좌 하는 방법을 보내 드려요!', chip='댓글에 차곡')
-D = '종목 추천 안 해요 · 리딩방 아니에요 · 수익 보장 아님'
+    SP['scenes'][-1].update(say='진짜 돈 없는 연습 계좌는 프로필 링크에 있어요. 댓글에 차곡이라고 쓰시면, 주소만 자동으로 한 통 보내요.', chip='댓글에 차곡')
+D = '차곡 홍보 영상 · 원금 손실이 날 수 있어요 · 종목 추천 안 해요'
 
 # 1) 목소리
 def dur(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
@@ -78,11 +78,11 @@ for i, s in enumerate(SP['scenes']):
         h = win('CHAGOK · ' + SP['title'], s['tag'], f'<div class="vb"><div class="vh"><span>{s["left"]}</span><b>{s["right"]}</b></div>{rows}</div>') + cap(a + 0.3, s['cap']) + f'<div class="sub" data-t="{a+0.9:.2f}">{s["sub"]}</div>'
         PROG.append([a, ST, s['chip']])
     elif ty == 'cta':
-        body = '''<div class="cta" style="padding:44px 54px"><div class="t1" style="font-size:68px"><b>모의계좌로</b><br>먼저 해 보세요</div><div class="btn" id="btn" style="margin-top:40px;padding:34px">프로필 링크 → 모의계좌</div><div class="url" style="margin-top:20px">chagoktrade.com</div>
+        body = '''<div class="cta" style="padding:44px 54px"><div class="t1" style="font-size:68px"><b>연습 계좌로</b><br>먼저 해 보세요</div><div class="btn" id="btn" style="margin-top:40px;padding:34px">프로필 링크 → 연습 계좌</div><div class="url" style="margin-top:20px">진짜 돈이 안 들어가는 모의계좌예요</div>
 <div style="display:flex;gap:28px;justify-content:center;margin-top:34px"><div style="background:#fff;color:#111;border-radius:999px;padding:26px 52px;font-size:50px;font-weight:900">🔔 구독</div><div style="background:#26292e;color:#fff;border:3px solid #ff5a50;border-radius:999px;padding:26px 52px;font-size:50px;font-weight:900">👍 좋아요</div></div></div>'''
         if VER == 'rl':
-            body = f'''<div class="cta"><div class="t1">모의계좌로<br>먼저 <b>해 보세요</b></div><div class="cmt"><div class="cav"></div><div class="cin"><span id="typed" data-t="{a+1.0:.2f}"></span><i class="caret"></i></div><div class="csend">게시</div></div><div class="url">댓글에 <b style="color:#ff5a50">차곡</b> 남기면 방법을 보내 드려요</div></div>'''
-            h = win('CHAGOK', '댓글 이벤트', body) + cap(a + 0.3, ['댓글에', '*차곡']) + f'<div class="sub" data-t="{a+0.9:.2f}">모의계좌 하는 방법을 알려 드릴게요</div>'
+            body = f'''<div class="cta"><div class="t1">진짜 돈 없는<br><b>연습 계좌</b></div><div class="cmt"><div class="cav"></div><div class="cin"><span id="typed" data-t="{a+1.0:.2f}"></span><i class="caret"></i></div><div class="csend">게시</div></div><div class="url">댓글에 <b style="color:#ff5a50">차곡</b> → 홈페이지 주소만 자동 쪽지 1통<br>프로필 링크에도 있어요</div></div>'''
+            h = win('CHAGOK', '홍보', body) + cap(a + 0.3, ['댓글에', '*차곡']) + f'<div class="sub" data-t="{a+0.9:.2f}">쪽지로 단톡방 초대 · 입금 요청 안 해요</div>'
         else: h = win('CHAGOK', '모의계좌', body) + cap(a + 0.3, ['*프로필', '*링크에서']) + f'<div class="sub" data-t="{a+0.9:.2f}">구독 · 좋아요 눌러 주세요</div>'
         PROG.append([a, ST, s['chip']]); EV.append([a + 0.4, 'chime'])
     S.append(f'<div class="scene" data-a="{a}" data-b="{b if i < len(T)-1 else END}">{h}</div>')

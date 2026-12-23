@@ -7,6 +7,8 @@
 .m span{display:block;font-size:32px;color:#9aa0a8;margin-bottom:6px}.m b{display:inline-block;max-width:760px;background:#2b2f37;color:#fff;font-size:60px;font-weight:900;line-height:1.25;letter-spacing:-2px;border-radius:12px 34px 34px 34px;padding:18px 30px}
 .m.me b{background:#ffd83d;color:#111;border-radius:34px 12px 34px 34px}.m.sys b{background:none;color:#8b919a;font-size:42px;padding:2px 0}
 #ch2{position:absolute;left:30px;top:1318px;width:330px;height:330px;filter:drop-shadow(0 0 30px rgba(240,82,74,.55))}
-.say{position:absolute;left:370px;top:1350px;max-width:600px;background:#fff;color:#111;font-size:66px;font-weight:900;line-height:1.2;letter-spacing:-3px;border-radius:44px;padding:28px 38px;opacity:0;transform-origin:left bottom;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.say{position:absolute;left:370px;top:1350px;max-width:680px;background:#fff;color:#111;font-size:60px;font-weight:900;line-height:1.2;letter-spacing:-3px;border-radius:44px;padding:28px 38px;opacity:0;transform-origin:left bottom;box-shadow:0 14px 40px rgba(0,0,0,.5)}
 .cta2{position:absolute;left:0;right:0;top:1668px;text-align:center;font-size:42px;font-weight:800;color:#ffd83d;opacity:0}.cta2 b{color:#ff5a50}
 .cr{position:absolute;left:0;right:0;top:84px;text-align:center;color:#f0524a;font-weight:900;font-size:38px;letter-spacing:2px}
+
+.cr span{color:#aab0b8;font-size:34px;letter-spacing:-1px;margin-left:10px}
