@@ -1,7 +1,7 @@
 # 차곡이 애니메이션 쇼츠  ·  NAME=dad|floor python make_anim.py   (CHECK=0,1.5,… 이면 그 순간 그림만)
 import os, json, subprocess, wave
 import numpy as np
-H = os.path.dirname(os.path.abspath(__file__)); VID = os.path.join(H, '..', '..', 'video'); NAME = os.environ['NAME']; W = os.path.join(H, 'work_' + NAME); os.makedirs(W, exist_ok=True); SR = 44100
+H = os.path.dirname(os.path.abspath(__file__)); VID = os.path.join(H, '..', '..', 'video'); NAME = os.environ['NAME']; W = os.path.join(H, 'work_' + NAME + ('_rl' if os.environ.get('VER') == 'rl' else '')); os.makedirs(W, exist_ok=True); SR = 44100
 P = {'dad': 'b', 'floor': 'c'}[NAME]; V = {k: v for k, v in json.load(open(H + '/voice.json')).items() if k[0] == P}; D = {}
 for k in V:
     f = f'{H}/voice/{k}.mp3'
@@ -26,7 +26,7 @@ else:
 F = os.path.join(VID, 'node_modules/pretendard/dist/web/static/woff2')
 G = lambda i, *c: f'<linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1">' + ''.join(f'<stop offset="{o}" stop-color="{x}"/>' for o, x in c) + '</linearGradient>'
 defs = G('day', (0, '#4db4f2'), (.7, '#c6ecff')) + G('sun', (0, '#3a2a63'), (.35, '#b2476b'), (.62, '#ff9a5a'), (.75, '#ffd08a')) + G('nite', (0, '#2b6fd8'), (1, '#9ad4ff')) + G('stp', (0, '#4a62a6'), (.35, '#2c3c78')) + G('stg', (0, '#141c38'), (.12, '#1a2448'), (1, '#0c1226')) + '<radialGradient id="gb"><stop offset="0" stop-color="#7cc0ff" stop-opacity=".38"/><stop offset="1" stop-color="#7cc0ff" stop-opacity="0"/></radialGradient><filter id="old"><feColorMatrix values=".48 .42 .14 0 .02 .30 .55 .14 0 .02 .28 .42 .32 0 .02 0 0 0 1 0"/></filter><filter id="sil"><feColorMatrix values=".66 0 0 0 .02 0 .46 0 0 .02 0 0 .56 0 .05 0 0 0 1 0"/></filter>'
-html = f'''<!doctype html><meta charset="utf-8"><style>@font-face{{font-family:P;src:url(file://{F}/Pretendard-Black.woff2);font-weight:900}}@font-face{{font-family:P;src:url(file://{F}/Pretendard-Bold.woff2);font-weight:700}}body{{margin:0}}svg{{display:block}}text{{font-family:P,"Noto Color Emoji",sans-serif;white-space:pre}}</style><body><div style="font-family:P;font-weight:900;position:absolute;opacity:0">가<b style="font-weight:700">나</b></div><svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs>{defs}</defs><g id="s"></g></svg><script>const T={json.dumps(T)},D={json.dumps(D)},END={END};</script><script>{open(H + '/lib.js').read()}{open(f'{H}/{NAME}.js').read()}render(0)</script>'''
+html = f'''<!doctype html><meta charset="utf-8"><style>@font-face{{font-family:P;src:url(file://{F}/Pretendard-Black.woff2);font-weight:900}}@font-face{{font-family:P;src:url(file://{F}/Pretendard-Bold.woff2);font-weight:700}}body{{margin:0}}svg{{display:block}}text{{font-family:P,"Noto Color Emoji",sans-serif;white-space:pre}}</style><body><div style="font-family:P;font-weight:900;position:absolute;opacity:0">가<b style="font-weight:700">나</b></div><svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs>{defs}</defs><g id="s"></g></svg><script>const T={json.dumps(T)},D={json.dumps(D)},END={END},VER={json.dumps(os.environ.get('VER','yt'))};</script><script>{open(H + '/lib.js').read()}{open(f'{H}/{NAME}.js').read()}render(0)</script>'''
 PG = W + '/page.html'; open(PG, 'w').write(html); print(NAME, '길이', round(END, 2), {k: round(v, 2) for k, v in T.items() if isinstance(v, float)})
 env = dict(os.environ, NODE_PATH=VID + '/node_modules'); ck = os.environ.get('CHECK')
 if ck: subprocess.check_call(['node', H + '/../sshot.cjs', PG, W + '/s', '0', ck], env=env); raise SystemExit

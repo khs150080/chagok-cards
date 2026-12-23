@@ -67,7 +67,7 @@ function draw(t){
   R+=sil;r=cam(R,1.04,540,1100);
   const k1=eo(sg(t,b8,b8+.4)),k2=eo(sg(t,b8+D.b8*.52,b8+D.b8*.52+.4));
   r+=tx(540,390+(1-k1)*30,'주식은 차곡이가',92,'#fff',`opacity="${k1}"`)+tx(540,520+(1-k2)*30,'아빠는 아이랑',112,'#ffd54a',`opacity="${k2}"`);
-  const k3=spr(sg(t,b8+D.b8,b8+D.b8+.6));if(k3>0)r+=g(`translate(540 700) scale(${k3})`,rc(-300,-58,600,116,'#e8423a',58)+tx(0,22,'차곡 · 주식 자동매매',58));
+  const k3=spr(sg(t,b8+D.b8,b8+D.b8+.6));if(k3>0)r+=g(`translate(540 700) scale(${k3})`,rc(-370,-58,740,116,'#e8423a',58)+tx(0,22,(VER==='rl'?"댓글에 '차곡' 남겨 주세요":'차곡 · 주식 자동매매'),58));
   const w0=1-eo(sg(u,0,.4));return r+(w0>0?rc(0,0,1080,1920,'#ffe9b0',0,`opacity="${w0}"`):'')+top_()}
 }
 const bg=()=>rc(0,0,1080,1920,'#1c2438');
