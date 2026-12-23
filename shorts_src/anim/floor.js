@@ -18,7 +18,7 @@ function draw(t){const ev=T.E;let r=rc(0,0,1080,1920,'url(#nite)');for(let i=0;i
  const s=lp(1.95,1.5,cl((n-3)/4));
  r+=chagok(540,1590,s,{t,n:Math.max(n,0)+1,pop:kb<1&&lastB>lastS?ei(kb):null,sx:1+sq*.12,sy:1-sq*.12,face:dn?'worry':t-lastS<1?'joy':t>=c9?'joy':'smile',wob:dn?cl((n-3)/5)*1.5:0,ly:-.7,rot:dn?Math.sin(t*4)*cl((n-3)/5)*4:0});
  // 팔린 칸 → 동전
- for(const e of ev)if(e[1]==='s'){const k=(t-e[0])/1.0;if(k>0&&k<1){const x=690+eo(k)*200,y=1500-Math.sin(cl(k*1.1)*Math.PI)*240;r+=g(`translate(${x} ${y}) scale(${1-.1*k})`,k<.35?el(0,0,120,28,'#ff5a4e')+el(0,-12,120,28,'#ff7a6e'):el(0,0,58,58,'#ffd54a')+el(0,0,45,45,'#ffb800')+tx(0,16,'+2%',38,'#5a3b00'),1-ei(k))}}
+ for(const e of ev)if(e[1]==='s'&&e[0]<c9){const k=(t-e[0])/1.0;if(k>0&&k<1){const x=690+eo(k)*200,y=1500-Math.sin(cl(k*1.1)*Math.PI)*240;r+=g(`translate(${x} ${y}) scale(${1-.1*k})`,k<.35?el(0,0,120,28,'#ff5a4e')+el(0,-12,120,28,'#ff7a6e'):el(0,0,58,58,'#ffd54a')+el(0,0,45,45,'#ffb800')+tx(0,16,'+2%',38,'#5a3b00'),1-ei(k))}}
  const cnt=(T.fast&&t>=c7&&t<c8);
  r+=g('translate(170 1330)',rc(-120,-50,240,100,'#000',30,'opacity=".4"')+tx(0,17,`가진 칸 ${n}`,48,'#ffd54a'));
  if(cnt){const h=(t-c7)*5;r+=g('translate(900 1340)',el(0,0,74,74,'#fff')+ph(`M0 0 L${34*Math.sin(h/6)} ${-34*Math.cos(h/6)}`,'none',st('#1d2330',10))+ph(`M0 0 L${52*Math.sin(h*2)} ${-52*Math.cos(h*2)}`,'none',st('#ff5a4e',7)))}
