@@ -2,7 +2,7 @@
 import os, json, subprocess, wave
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); VID = os.path.join(H, '..', '..', 'video'); NAME = os.environ['NAME']; W = os.path.join(H, 'work_' + NAME + ('_rl' if os.environ.get('VER') == 'rl' else '')); os.makedirs(W, exist_ok=True); SR = 44100
-P = {'dad': 'b', 'floor': 'c'}[NAME]; V = {k: v for k, v in json.load(open(H + '/voice.json')).items() if k[0] == P}; D = {}
+P = {'dad': 'b', 'floor': 'c', 'vs': 'e'}[NAME]; V = {k: v for k, v in json.load(open(H + '/voice.json')).items() if k[0] == P}; D = {}
 for k in V:
     f = f'{H}/voice/{k}.mp3'
     if os.path.exists(f):
@@ -13,6 +13,27 @@ T = {}
 if NAME == 'dad':
     T['b0'] = .1; T['b1'] = T['b0'] + D['b0'] + .1; T['b2'] = T['b1'] + D['b1'] + .25; T['b3'] = T['b2'] + D['b2'] + 1.6; T['b4'] = T['b3'] + D['b3'] + .2; T['tr'] = T['b4'] + D['b4'] + .5; T['ba'] = T['tr'] + .35; T['n1'] = T['ba'] + D['ba'] + .35
     T['bb'] = T['n1'] + 1.0; T['swp'] = T['bb'] + D['bb'] + .1; T['m1'] = T['swp'] + 1.5; T['bc'] = T['m1'] + .3; ml = max(2.3, (D['bc'] + .5) / 2); T['m2'] = T['m1'] + ml; T['m3'] = T['m2'] + ml; T['bd'] = T['m3'] + .4; T['s6'] = T['m3'] + max(2.6, D['bd'] + 1.0); T['b8'] = T['s6'] + .4; END = T['b8'] + D['b8'] + 2.0
+elif NAME == 'vs':
+    # 위(평단가) vs 아래(차곡): 같은 값 · 같은 매수. 산 값 ×0.98 에 다음 칸, 산 값 ×1.02 에 그 칸만 매도 (칸마다 10주)
+    t = .15
+    for k, gap in [('e1', .5), ('e2', .45), ('e3', .5), ('e4', .7), ('e5', .6), ('e6', 2.0)]: T[k] = round(t, 3); t += D[k] + gap
+    END = t; L = [10000]
+    for _ in range(4): L.append(round(L[-1] * .98))
+    AV = sum(L) / 5; top = L[3] * 1.02 + 1.5; assert top < AV
+    K = [[0, 10000], [T['e1'] + .9, 9802], [T['e2'] - .25, L[2] - 1], [T['e2'] + 1.5, L[2] * 1.02 + 1], [T['e2'] + 1.9, 9760], [T['e3'] + .5, L[4] - 1]]
+    assert K[3][1] < sum(L[:3]) / 3
+    seq = [L[4] * 1.02 + 2, L[4] - 2, top, L[4] - 1, L[4] * 1.02 + 4, L[4] - 2, top, L[4] - 1, top, L[4] - 2, L[4] * 1.02 + 3, L[4] - 1, top, L[4] - 2, top, 9420]
+    a = K[-1][0]; tot = sum(abs(q - p) for p, q in zip([K[-1][1]] + seq, seq)); left = T['e6'] + .3 - a; p = K[-1][1]
+    for q in seq: a += left * abs(q - p) / tot; K.append([round(a, 3), q]); p = q
+    PT = []; hold = {}; E = []; dt = 1 / 60; i = 0; x = 0
+    while x <= K[-1][0]:
+        while i < len(K) - 2 and x >= K[i + 1][0]: i += 1
+        (ta, pa), (tb, pb) = K[i], K[i + 1]; u = min(1, (x - ta) / (tb - ta)); v = pa + (pb - pa) * u + np.sin(np.pi * u) * 11 * np.sin(x * 23 + 1.3 * np.sin(x * 9)); v = min(v, AV - 4 if len(E) >= 5 else 1e9); PT.append(round(float(v), 1))
+        for n in range(5):
+            if n not in hold and v <= L[n] and (n == 0 or n - 1 in hold): hold[n] = 1; E.append([round(x, 3), 'b', n, 0])
+            elif n in hold and v >= L[n] * 1.02: del hold[n]; E.append([round(x, 3), 's', n, round(L[n] * .02 * 10)])
+        x += dt
+    T.update(K=K, E=E, PT=PT, L=L); print('판 횟수', sum(e[1] == 's' for e in E), '번 돈', sum(e[3] for e in E), '평단가', AV, '남은 칸', [n + 1 for n in hold]); print(E)
 else:
     t = .1
     for k, gap in [('c1', .3), ('c2', .45), ('c3', .4), ('c4', .45), ('c5', .5), ('c6', .5), ('c7', .5), ('c8', .5), ('c9', 1.8)]: T[k] = round(t, 3); t += D[k] + gap
@@ -57,6 +78,12 @@ if NAME == 'dad':
     PX = [0, 1, 2, 1, 2, 1, 0, 1, 0, 1, 2, 3, 2, 1, 2, 1, 0]
     for i in range(1, int((T['s6'] - T['m1']) * 2.3) + 1): add(sfx, tone(520 if PX[i % 16] > PX[(i - 1) % 16] else 1047, .2, .06, .3), T['m1'] + i / 2.3, .16)
     song(T['s6'], END, 76, [[60, 64, 67, 71], [57, 60, 64, 67], [65, 69, 72, 76], [67, 71, 74, 79]], [0, 1, 2, 3, 4, 3, 2, 1], .42, .8, .12)
+elif NAME == 'vs':
+    song(0, END, 112, [[60, 64, 67], [57, 60, 64], [65, 69, 72], [67, 71, 74]], [0, 2, 1, 2, 3, 2, 1, 2], .3, .16, .2); ns = 0
+    for e in T['E']:
+        if e[1] == 'b': add(sfx, tone(nt(64 - e[2]), .2, .07, .4), e[0], .35)
+        else: f = nt(83 + [0, 2, 4, 5, 7, 9, 11, 12][ns % 8]); ns += 1; add(sfx, tone(f, .4, .12, .3), e[0], .3); add(sfx, tone(f * 1.335, .5, .16, .3), e[0] + .07, .32); add(sfx, tone(2600, .1, .02, .5), e[0] + .55, .3)
+    add(sfx, sweep(330, 180, .5, .25), T['K'][3][0] + .12, .5); [add(sfx, tone(f, .6, .22, .2), T['e6'] + i * .08, .3) for i, f in enumerate((523, 659, 784, 1047))]
 else:
     song(0, END, 116, [[60, 64, 67], [57, 60, 64], [65, 69, 72], [67, 71, 74]], [0, 2, 1, 2, 3, 2, 1, 2], .32, .16, .2)
     for k in T['K'][1:]: add(sfx, sweep(420, 620, .16, .08), k[0] - T['dj'], .3); add(sfx, tone(190, .12, .04), k[0], .5)
