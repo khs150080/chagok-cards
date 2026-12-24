@@ -18,18 +18,19 @@ elif NAME == 'vs':
     t = .15
     for k, gap in [('e1', .5), ('e2', .45), ('e3', .5), ('e4', .7), ('e5', .6), ('e6', 2.0)]: T[k] = round(t, 3); t += D[k] + gap
     END = t; L = [10000]
-    for _ in range(4): L.append(round(L[-1] * .98))
-    AV = sum(L) / 5; top = L[3] * 1.02 + 1.5; assert top < AV
-    K = [[0, 10000], [T['e1'] + .9, 9802], [T['e2'] - .25, L[2] - 1], [T['e2'] + 1.5, L[2] * 1.02 + 1], [T['e2'] + 1.9, 9760], [T['e3'] + .5, L[4] - 1]]
-    assert K[3][1] < sum(L[:3]) / 3
-    seq = [L[4] * 1.02 + 2, L[4] - 2, top, L[4] - 1, L[4] * 1.02 + 4, L[4] - 2, top, L[4] - 1, top, L[4] - 2, L[4] * 1.02 + 3, L[4] - 1, top, L[4] - 2, top, 9420]
-    a = K[-1][0]; tot = sum(abs(q - p) for p, q in zip([K[-1][1]] + seq, seq)); left = T['e6'] + .3 - a; p = K[-1][1]
-    for q in seq: a += left * abs(q - p) / tot; K.append([round(a, 3), q]); p = q
+    for _ in range(5): L.append(round(L[-1] * .98))
+    AV = sum(L) / 6; up5, up6, lo, lo5 = L[4] * 1.02 + 2, L[5] * 1.02 + 2, L[5] - 2, L[4] - 3; assert up5 < AV - 80 and L[3] * 1.02 + 2 < sum(L[:4]) / 4 - 80
+    KK = [(0, 10000), (T['e1'] + .8, L[1] - 1), (T['e1'] + 1.6, L[2] - 1), (T['e2'] - .2, L[3] - 1), (T['e2'] + 1.5, L[3] * 1.02 + 2), (T['e2'] + 2.6, L[4] - 1), (T['e3'] + .25, lo)]
+    seq = [up6, lo, up5, lo, up6, lo, up5, lo, up5, lo, up6, lo, up5, lo, up5, 9200]
+    a, p = KK[-1]; tot = sum(abs(q - r) for r, q in zip([p] + seq, seq)); left = T['e6'] + .3 - a
+    for q in seq: a += left * abs(q - p) / tot; KK.append((a, q)); p = q
+    K = [[0, 10000]]
+    for a, q in KK[1:]: K += [[round(a - .05, 3), q], [round(a, 3), q]]
     PT = []; hold = {}; E = []; dt = 1 / 60; i = 0; x = 0
     while x <= K[-1][0]:
         while i < len(K) - 2 and x >= K[i + 1][0]: i += 1
-        (ta, pa), (tb, pb) = K[i], K[i + 1]; u = min(1, (x - ta) / (tb - ta)); v = pa + (pb - pa) * u + np.sin(np.pi * u) * 11 * np.sin(x * 23 + 1.3 * np.sin(x * 9)); v = min(v, AV - 4 if len(E) >= 5 else 1e9); PT.append(round(float(v), 1))
-        for n in range(5):
+        (ta, pa), (tb, pb) = K[i], K[i + 1]; u = min(1, (x - ta) / (tb - ta)); v = pa + (pb - pa) * u + np.sin(np.pi * u) * (0 if pa == pb else 9) * np.sin(x * 23 + 1.3 * np.sin(x * 9)); PT.append(round(float(v), 1))
+        for n in range(6):
             if n not in hold and v <= L[n] and (n == 0 or n - 1 in hold): hold[n] = 1; E.append([round(x, 3), 'b', n, 0])
             elif n in hold and v >= L[n] * 1.02: del hold[n]; E.append([round(x, 3), 's', n, round(L[n] * .02 * 10)])
         x += dt
@@ -83,7 +84,7 @@ elif NAME == 'vs':
     for e in T['E']:
         if e[1] == 'b': add(sfx, tone(nt(64 - e[2]), .2, .07, .4), e[0], .35)
         else: f = nt(83 + [0, 2, 4, 5, 7, 9, 11, 12][ns % 8]); ns += 1; add(sfx, tone(f, .4, .12, .3), e[0], .3); add(sfx, tone(f * 1.335, .5, .16, .3), e[0] + .07, .32); add(sfx, tone(2600, .1, .02, .5), e[0] + .55, .3)
-    add(sfx, sweep(330, 180, .5, .25), T['K'][3][0] + .12, .5); [add(sfx, tone(f, .6, .22, .2), T['e6'] + i * .08, .3) for i, f in enumerate((523, 659, 784, 1047))]
+    add(sfx, sweep(330, 180, .5, .25), T['e2'] + 1.6, .5); [add(sfx, tone(f, .6, .22, .2), T['e6'] + i * .08, .3) for i, f in enumerate((523, 659, 784, 1047))]
 else:
     song(0, END, 116, [[60, 64, 67], [57, 60, 64], [65, 69, 72], [67, 71, 74]], [0, 2, 1, 2, 3, 2, 1, 2], .32, .16, .2)
     for k in T['K'][1:]: add(sfx, sweep(420, 620, .16, .08), k[0] - T['dj'], .3); add(sfx, tone(190, .12, .04), k[0], .5)
