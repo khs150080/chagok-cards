@@ -1,0 +1,1 @@
+cd /home/claude/chagok-cards/shorts_src/long; CHECK=$1 python3 make_long.py | head -1; cd work_long/s; n=0; rm -f /tmp/L*.jpg; ls | split -l 12 - /tmp/lst_; for f in /tmp/lst_*; do montage $(cat $f) -resize 640x -tile 3x -geometry +5+5 /tmp/L$n.jpg; n=$((n+1)); done; rm /tmp/lst_*; ls /tmp/L*.jpg
