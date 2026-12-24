@@ -2,14 +2,15 @@
 import os, json, re, subprocess, wave
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); AN = H + '/../anim'; VID = H + '/../../video'; W = H + '/work_long'; os.makedirs(W, exist_ok=True); SR = 44100
-SC = [['g01','g02','g03'],['g04','g05','g06','g36'],['g09','g10','g37','g38','g11','g39','g40','g41'],['g13','g14','g15','g16'],['g17','g18','g19','g20'],['g21','g22','g23','g24'],['g25','bb','g26','bd'],['g33','g34','g35'],['g27','g28'],['g29','g30'],['g31','g32']]
-GAP = {'g01':.35,'g03':.5,'g37':.5,'g38':.3,'g39':.25,'g40':.35,'g41':1.3,'g10':.2,'g11':.5,'g16':.7,'g17':.35,'g18':.4,'g19':.9,'g20':1.5,'g24':.9,'g25':.7,'bd':.8,'g30':1.8,'g32':3.2}
+SC = [['g01','g02','g03'],['g04','g05','g36'],['g09','g10','g37','g38','g11','g39','g40','g41'],['g13','g14','g15','g16'],['g17','g18','g19','g20'],['g21','g22','g23','g24'],['g25','bb','g26','bd'],['g33','g34','g35'],['g27','g28'],['g29','g30'],['g31','g32']]
+GAP = {'g05':.8,'g01':.35,'g03':.5,'g37':.5,'g38':.3,'g39':.25,'g40':.4,'g41':1.3,'g10':.2,'g11':.5,'g16':.7,'g17':.35,'g18':.4,'g19':.9,'g20':1.5,'g24':.9,'g25':.7,'bd':.8,'g30':1.8,'g32':3.2}
+VM = {'g11':'h11','g40':'h40','g41':'h41','g13':'h13','bb':'hbb','bd':'hbd','g32':'h32'}   # 12/24 형님: 여자 내레이션만
 D = {}; T = {}; S = []; t = .25
 for sc in SC:
     S.append(round(t - (.25 if not S else .35), 3))
     for k in sc:
         o = f'{W}/{k}.wav'
-        if not os.path.exists(o): subprocess.check_call(['ffmpeg','-nostdin','-loglevel','error','-y','-i',f'{AN}/voice/{k}.mp3','-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse','-ar',str(SR),'-ac','1',o])
+        if not os.path.exists(o): subprocess.check_call(['ffmpeg','-nostdin','-loglevel','error','-y','-i',f'{AN}/voice/{VM.get(k,k)}.mp3','-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse','-ar',str(SR),'-ac','1',o])
         w = wave.open(o); D[k] = round(w.getnframes() / SR, 3); T[k] = round(t, 3); t += D[k] + GAP.get(k, .42)
     t += .35
 END = round(t, 2)
@@ -62,8 +63,6 @@ boom(B('g01')-.4, 1.2); add(sfx, sweep(900, 180, 2.6, 1.6), .5, .12)
 for i in range(24): coin(T['g02']+D['g02']*.5+i*.13+.42, i, .16)
 boom(T['g03'], .7)
 for i in range(10): add(sfx, sweep(260, 120, .2, .08), T['g04']+1.5+i*.34, .5); coin(T['g05']+.2+i*.2, i, .22)
-z0, z1 = T['g06']+.6, B('g06')-.3
-for i in range(47): coin(z0+(z1-z0)*i/47, i, .1)
 boom(T['g36']+D['g36']*.72, .9)
 for x in (0,.88,1.75,2.6,3.42): add(sfx, tone(nt(64-x*2), .2, .07, .4), T['g09']+x, .35)
 [boom(T['g37']+D['g37']*q, .6) for q in (.42,.66,.95)]

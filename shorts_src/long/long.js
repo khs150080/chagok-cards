@@ -24,11 +24,10 @@ function s1(t){const u=t-SS[0],k=eio(sg(t,.3,B_('g01')-.4)),n=k*80,i0=Math.floor
 
 /* 2 기록 */
 function s2(t){let r=bgd();const P=CRASH,x=i=>205+i*168,mid=600;const a=A('g04');
- if(t<A('g06')-.05){r+=title(t,'g04','2026년 7월 31일 ~ 12월 24일','코스피가 5% 넘게 빠진 날 10번');
+ if(t<A('g36')-.05){r+=title(t,'g04','2026년 7월 31일 ~ 12월 24일','코스피가 5% 넘게 빠진 날 10번');
   const kk=t>=A('g05')-.1;r+=ph(`M110 ${mid} H1810`,'none',st('#4a5a90',5));P.forEach((p,i)=>{const k=eo((t-a-1.5-i*.34)/.35);if(k<=0)return;const h=-p[1]*26*k;r+=rc(x(i)-46,mid,92,h,BLUE,10)+tx(x(i),mid+h+48,p[1].toFixed(1).replace('-','−')+'%',38,'#a9d3ff',`opacity="${k}"`)+tx(x(i),908,p[0],36,'#8d9ac4');
    const q=spr((t-A('g05')-.15-i*.2)/.4);if(kk&&q>0){const hh=Math.max(10,p[2]/392120*230)*Math.max(0,q);r+=rc(x(i)-46,mid-hh,92,hh,GOLD,10)+tx(x(i),mid-hh-18,pm(p[2]),33,GOLD)}});
   if(kk)r+=g(`translate(1790 330)`,'')+sc(330,330,up(t,'g05',.4),pill(0,0,'위 = 그날 번 돈(원)',34,'#3a3310',GOLD))+sc(330,840,1,'');return r}
- if(t<A('g36')-.05){r+=title(t,'g06','코스피가 내린 날 전부','47번 중에 47번');const n=Math.floor(sg(t,A('g06')+.6,B_('g06')-.3)*47);for(let i=0;i<47;i++){const c=i%12,w=Math.floor(i/12),X=355+c*110+(w===3?55:0),Y=400+w*120;r+=el(X,Y,40,40,'#24305e')+(i<n?coinB(X,Y,spr((sg(t,A('g06')+.6,B_('g06')-.3)*47-i)/6)*1):'')}return r+tx(960,905,'실현한 돈(판 주식에서 번 돈) 기준 · 실제 계좌 합계',34,'#8d9ac4')}
  {const k=up(t,'g36',.5),h=A('g36')+D.g36*.7;r+=sc(960,300,k,tx(0,0,'어떻게 매일 번 돈이 들어왔을까?',96));r+=sc(960,560,up(t,'g36',.45,D.g36*.72),rc(-480,-150,960,300,RED,70)+tx(0,-50,'가장 큰 비밀은',58,'#ffd9d5')+tx(0,90,'파는 방법!',140,GOLD));return r+chagok(960,900-Math.abs(Math.sin(t*4))*20,1.3,{t,n:3,face:t>h+1?'joy':'smile'})}}
 
 /* 3 평단가 — 떨어짐 → 새벽 핸드폰 → 본전 오자마자 매도 (12/24 형님) */
@@ -73,7 +72,7 @@ function night(t,a){const u=t-a,z=1+u*.012,ph_=1+.05*Math.sin(t*7);let r=rc(0,0,
 /* 4 독립차수 */
 const STP=[10000,9800,9604,9412],SXx=i=>150+i*330,SYy=i=>430+i*105;
 function s4(t){let r=rc(0,0,1920,1080,'url(#nite)');const cd=(x,y,s)=>g(`translate(${x} ${y}) scale(${s})`,el(0,0,90,42,'#fff')+el(-60,14,60,32,'#fff')+el(64,14,66,34,'#fff')+el(10,-28,54,44,'#fff'),.85);r+=cd(300+t*4%200,330,.8)+cd(1650-t*5%200,360,1);
- if(t<A('g14')-.1){const j=Math.abs(Math.sin((t-A('g13'))*6))*50;return r+rc(0,860,1920,220,'#7fbf6a')+chagok(960,880-j,3,{t,n:4,face:'talk'})+bub(1130,470,1450,330,['저는','다르게 해요!'],up(t,'g13',.4)>0?(t-A('g13'))/.35:0,{f:RED,c:'#fff',z:84})}
+ if(t<A('g14')-.1){const j=Math.abs(Math.sin((t-A('g13'))*6))*50;return r+rc(0,860,1920,220,'#7fbf6a')+chagok(960,880-j,3,{t,n:4,face:'joy'})+bub(1130,470,1450,330,['저는','다르게 해요!'],up(t,'g13',.4)>0?(t-A('g13'))/.35:0,{f:RED,c:'#fff',z:84})}
  const a=A('g14'),b=A('g15'),c=A('g16');
  // 값 이동: 칸 번호 (0~3)
  const KT=[[a+1.3,0],[a+D.g14*.42,1],[a+D.g14*.52,2],[a+D.g14*.62,3],[b+D.g15*.12,2.02],[b+D.g15*.36,3],[b+D.g15*.74,2],[c+D.g16*.3,3],[c+D.g16*.62,2]];let i=0;while(i<KT.length-1&&t>=KT[i+1][0])i++;
@@ -114,7 +113,7 @@ function s6(t){let r=bgd('#2a2350','#0a0e20');if(t<A('g22')-.1)return r+sc(960,4
 /* 7 자동 */
 function pan(x,w,s,i){return `<clipPath id="pn${i}"><rect x="${x}" y="240" width="${w}" height="640" rx="44"/></clipPath><g clip-path="url(#pn${i})">${s}</g>`+rc(x,240,w,640,'none',44,st('#fff',8))}
 function desk7(t){const x0=1000,u=t-A('bb');let r=rc(980,240,860,640,'#121a2b');const PP=[0,1,2,1,2,1,0,1,0,1,2,3,2,1,2,1],pr=Math.max(0,u*2.2),i0=Math.floor(pr),X=i=>1490-(pr-i)*88,Y=i=>380+PP[((i%16)+16)%16]*95;r+=rc(1010,280,540,430,'#0b1120',26,st('#3b4966',7));let d='';for(let i=Math.max(0,i0-6);i<=i0;i++)d+=(d?' L':'M')+X(i)+' '+Y(i);const q=pr-i0,ey=lp(Y(i0),Y(i0+1),eio(q));d+=` L1490 ${ey}`;r+='<clipPath id="s7c"><rect x="1016" y="286" width="528" height="418" rx="22"/></clipPath><g clip-path="url(#s7c)">'+ph(d,'none',st(GOLD,11))+el(1490,ey,15,15,'#fff');for(let i=Math.max(1,i0-6);i<=i0;i++){const buy=PP[i%16]>PP[(i-1)%16];r+=sc(X(i),Y(i)+(buy?44:-44),spr((pr-i)*1.6),rc(-38,-25,76,50,buy?RED:'#2f7de1',14)+tx(0,14,buy?'삼':'팖',38))}r+='</g>';
- return r+chagok(1695,740,1.45,{t,n:2+PP[i0%16],lx:-1,ly:-.3,face:t<B_('bb')?'talk':'smile'})+pill(1410,810,'차곡이 자동매매 중',46,RED)}
+ return r+chagok(1695,740,1.45,{t,n:2+PP[i0%16],lx:-1,ly:-.3,face:'smile'})+pill(1410,810,'차곡이 자동매매 중',46,RED)}
 function s7(t){let r=bgd('#24407e','#0b1128');const go=t>=A('bb')-.05;
  if(!go){const h=eio(sg(t,A('g25')+.2,A('g25')+D.g25*.55));r+=pan(410,1100,g('translate(540 -395) scale(.8)',rc(-600,0,2400,2200,mix('#33425f','#1c2438',h))+rc(-600,1500,2400,700,'#6b4c3a')+D7.room(t,{day:h*.9,clk:1.5+h*6})+D7.chair('#20283a','#161c29')+D7.dadSit(t,480,{face:'flat',glass:'',id:'z'})+D7.desk()+D7.laptop(480,t)),1);
   r+=tx(960,170,'사람이 하루 종일 할 수 있을까?',92,'#fff');if(t>A('g25')+D.g25*.68)r+=sc(960,560,spr((t-A('g25')-D.g25*.7)/.45),rc(-420,-130,840,260,RED,70)+tx(0,50,'그래서, 자동!',150,GOLD));return r}
@@ -155,13 +154,13 @@ function s10(t){let r=bgd('#1b2a5c','#0a0f24');const n=REC.length,k=eio(sg(t,A('
 
 /* 11 끝 */
 function s11(t){let r=rc(0,0,1920,1080,'#e4e9f3')+rc(960,0,960,1080,'#17224a');if(t<A('g32')-.05){const k2=up(t,'g31',.4,D.g31*.55);r+=tx(480,210,'평단가 올 때까지',72,'#5a6580')+tx(480,330,'기다린다?',130,'#24365f')+man('dad',480,930,1.02,{t:3.2,face:'sad',tilt:10+Math.sin(t*1.6)*3})+tx(1440,210,'칸마다 따로',72,'#ffb3ac',`opacity="${cl(k2)}"`)+sc(1440,300,k2,tx(0,34,'번다?',150,GOLD))+chagok(1440,960-Math.abs(Math.sin(t*5))*34,2.5,{t,n:4,face:'joy'});for(let i=0;i<8;i++){const z=((t*.7+i*.19)%1);if(k2>0)r+=coinB(1130+(i*173)%640,880-Math.sin(z*3.14)*420,.9,Math.cos(z*12+i))}return r}
- r=bgd('#8a2a2a','#1a0d18');const j=Math.abs(Math.sin((t-A('g32'))*5))*26;r+=tx(960,190,'모의계좌로 먼저 구경하기',110,'#fff')+sc(960,330,up(t,'g32',.45,.4),pill(0,0,'chagoktrade.com · 링크는 설명란',58,'#fff',RED))+chagok(960,880-j,2,{t,n:5,face:t<B_('g32')?'talk':'joy'});for(let i=0;i<14;i++){const s=i%2?1:-1,q=Math.floor(i/2);r+=flatC(960+s*(330+(q%3)*110),850-Math.floor(q/3)*18,1.1)}return r}
+ r=bgd('#8a2a2a','#1a0d18');const j=Math.abs(Math.sin((t-A('g32'))*5))*26;r+=tx(960,190,'모의계좌로 먼저 구경하기',110,'#fff')+sc(960,330,up(t,'g32',.45,.4),pill(0,0,'chagoktrade.com · 링크는 설명란',58,'#fff',RED))+chagok(960,880-j,2,{t,n:5,face:'joy'});for(let i=0;i<14;i++){const s=i%2?1:-1,q=Math.floor(i/2);r+=flatC(960+s*(330+(q%3)*110),850-Math.floor(q/3)*18,1.1)}return r}
 
 const SCN=[s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11];
 function draw(t){let i=0;while(i<SS.length-1&&t>=SS[i+1])i++;let r=SCN[i](t);
  // 장면 넘김: 빨간 띠
  for(const s of SS.slice(1)){const k=(t-s+.22)/.5;if(k>0&&k<1){const x=lp(-2600,2200,k);r+=g(`translate(${x} 0) skewX(-14)`,rc(0,-40,1700,1160,RED)+rc(1700,-40,90,1160,GOLD)+rc(-90,-40,90,1160,GOLD))}}
  const lt=(i===2&&!(t>=A('g38')-.15&&t<A('g39')-.2))||i===10&&t<A('g32');r+=g('translate(150 62)',rc(-116,-36,232,72,'#e8423a',36)+tx(0,16,'차곡이는?',44));
- for(const [k,s] of SUB){if(t>=T[k]-.05&&t<T[k]+D[k]+.3){const ls=s.split('|');const w=D[k]/ls.length;const li=Math.min(ls.length-1,Math.max(0,Math.floor((t-T[k])/w))),tt=ls[li],W=[...tt].reduce((a,c)=>a+(/[가-힣]/.test(c)?.9:c===' '?.26:/[%−…]/.test(c)?.95:.58),0)*52+80;r+=rc(960-W/2,946,W,92,'#000',24,'opacity=".72"')+tx(960,1009,tt,52,k==='g13'||k==='g32'||k==='bb'?'#ff9b92':k==='g11'||k==='g40'||k==='bd'?'#ffe9a6':'#fff')}}
+ for(const [k,s] of SUB){if(t>=T[k]-.05&&t<T[k]+D[k]+.3){const ls=s.split('|');const w=D[k]/ls.length;const li=Math.min(ls.length-1,Math.max(0,Math.floor((t-T[k])/w))),tt=ls[li],W=[...tt].reduce((a,c)=>a+(/[가-힣]/.test(c)?.9:c===' '?.26:/[%−…]/.test(c)?.95:.58),0)*52+80;r+=rc(960-W/2,946,W,92,'#000',24,'opacity=".72"')+tx(960,1009,tt,52,'#fff')}}
  const pg=t/END;r+=rc(0,1070,1920,10,'#000',0,'opacity=".4"')+rc(0,1070,1920*pg,10,RED);
  if(t>END-.6)r+=rc(0,0,1920,1080,'#000',0,`opacity="${(t-END+.6)/.6}"`);return r}
