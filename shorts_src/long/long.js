@@ -18,7 +18,7 @@ function s1(t){const u=t-SS[0],k=eio(sg(t,.3,B_('g01')-.4)),n=k*80,i0=Math.floor
  r+=g(`translate(${lp(960,800,m)} 0)`,pill(0,82,'2026년 11월 6일 · 실제 기록',36,'#2a3768')+tx(0,lp(640,420,0)*0+190,'코스피',66,'#cdd8ff'));
  r+=tx(lp(960,520,m),lp(560,720,m),`${v<-.005?'−':''}${Math.abs(v).toFixed(2)}%`,lp(250,170,m),BLUE,out('#0a0e20',26));
  if(go){const q=spr((t-A('g02')-.3)/.5),c=eo(sg(t,A('g02')+D.g02*.5,B_('g02')));r+=sc(1440,560,q,rc(-400,-360,800,700,NAVY,60,st(RED,8))+tx(0,-250,'차곡이가 판 주식에서 번 돈',50,'#ffb3ac')+tx(0,-110,pm(360774*c)+'원',118,GOLD));
-  if(q>0){let nn=Math.floor(c*24);for(let i=0;i<nn;i++)r+=flatC(1330+(i%4)*104,836-Math.floor(i/4)*17);for(let i=0;i<24;i++){const z=(t-A('g02')-D.g02*.5-i*.13)/.5;if(z>0&&z<1)r+=coinB(1330+(i%4)*104,lp(540,830-Math.floor(i/4)*17,ei(z)),.95,Math.cos(z*9))}r+=chagok(1140,850-Math.abs(Math.sin(t*5))*18,1.25,{t,n:3,face:c>.1?'joy':'smile',lx:.6})}}
+  if(q>0){let nn=Math.floor(c*24);for(let i=0;i<nn;i++)r+=flatC(1350+(i%4)*104,836-Math.floor(i/4)*17);for(let i=0;i<24;i++){const z=(t-A('g02')-D.g02*.5-i*.13)/.5;if(z>0&&z<1)r+=coinB(1350+(i%4)*104,lp(540,830-Math.floor(i/4)*17,ei(z)),.95,Math.cos(z*9))}r+=chagok(1160,850-Math.abs(Math.sin(t*5))*18,1.25,{t,n:3,face:c>.1?'joy':'smile',lx:.6})}}
  if(t>A('g03')){const q=fd(t,'g03');r+=rc(0,0,1920,1080,'#0a0e20',0,`opacity="${q*.82}"`)+sc(960,560,up(t,'g03',.5),tx(0,0,'이날만',130)+tx(0,170,'그런 게 아니에요',150,GOLD))}
  return r}
 
@@ -70,7 +70,7 @@ function s4(t){let r=rc(0,0,1920,1080,'url(#nite)');const cd=(x,y,s)=>g(`transla
  return r+g(`translate(960 ${(1-kz)*20})`,tx(0,92,hk[0],54,'#fff',out('#14306e',12))+tx(0,206,hk[1],t<c?92:124,'#ffe14a',out('#14306e',18)),kz)}
 
 /* 5 시합 */
-function s5(t){let r=rc(0,0,1920,1080,'url(#nite)');const a=A('g17')+D.g17*.45,b=A('g20')-.9,vt=sg(t,a,b)*VS.PE;
+function s5(t){let r=rc(0,0,1920,1080,'url(#nite)');const a=A('g17')+D.g17*.45,b=A('g20')-.9,vt=Math.min(VS.PE+1.5,Math.max(0,(t-a)/(b-a))*VS.PE);
  const l=VS.topP(vt),q=VS.botP(vt);r+=g('translate(-21 -82) scale(.93)',l)+g('translate(937 -664) scale(.93)',q);
  const v=spr((t-A('g17')-.1)/.4)*(1+.05*Math.sin(t*5));r+=g(`translate(960 755) scale(${v*.85}) rotate(-7)`,rc(-90,-52,180,104,'#ffe14a',30,st('#14306e',9))+tx(0,28,'VS',80,'#14306e'));
  const hk=t<A('g18')?'똑같은 주식, 똑같은 값에 샀다':t<A('g19')?'왼쪽은 기다리고, 오른쪽은 칸마다 판다':t<A('g20')?'평단가는 안 왔는데, 동전은 쌓인다':'0원  대  25,571원';r+=tx(960,170,hk,t<A('g20')?84:130,'#ffe14a',out('#14306e',18));

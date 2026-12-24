@@ -1,0 +1,5 @@
+import re,subprocess,os
+H=os.path.dirname(os.path.abspath(__file__));p=open(H+'/work_long/page.html').read()
+js='''window.render=()=>{S.innerHTML=rc(0,0,1920,1080,'#0a0f24')+rc(0,0,1000,1080,'#14255c')+ph('M40 200 L180 300 L240 250 L400 470 L470 400 L640 700 L710 630 L900 930','none',st('#4aa3ff',26))+tx(470,300,'폭락한 날',130,'#fff',out('#0a0f24',26))+tx(430,620,'−6%',330,'#4aa3ff',out('#0a0f24',40))+ph('M1040 -20 L960 1100','none',st('#ffd54a',18))+tx(1440,240,'차곡이는',120,'#fff',out('#0a0f24',26))+tx(1440,470,'+36만원',220,'#ffd54a',out('#0a0f24',36))+[0,1,2,3,4,5].map(i=>[...Array(4+i%3*2)].map((_,j)=>flatC(1130+i*130,1010-j*22,1.25)).join('')).join('')+chagok(1440,960,2,{t:.5,n:3,face:'joy'})+tx(430,960,'2026.11.6 실제 기록',54,'#cdd8ff',out('#0a0f24',14))};'''
+open(H+'/work_long/thumb.html','w').write(p.replace('render(0)</script>',js+'render(0)</script>'))
+subprocess.check_call(['node',H+'/film2.cjs',H+'/work_long/thumb.html',H+'/work_long/th','0','0','1'],env=dict(os.environ,NODE_PATH=H+'/../../video/node_modules'))

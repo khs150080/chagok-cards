@@ -1,0 +1,3 @@
+cd /home/claude/chagok-cards/shorts_src/long; export NODE_PATH=$PWD/../../video/node_modules; N=$(python3 -c "import json;print(round(json.load(open('work_long/tl.json'))['END']*30))"); H=$((N/2))
+node film2.cjs $PWD/work_long/page.html $PWD/work_long/p1.mp4 0 $H & node film2.cjs $PWD/work_long/page.html $PWD/work_long/p2.mp4 $H $N & wait
+printf "file p1.mp4\nfile p2.mp4\n" > work_long/l.txt; ffmpeg -y -loglevel error -f concat -safe 0 -i work_long/l.txt -c copy work_long/v.mp4 && ffmpeg -y -loglevel error -i work_long/v.mp4 -i work_long/a.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart work_long/long.mp4 && echo DONE
