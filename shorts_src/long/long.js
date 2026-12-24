@@ -28,27 +28,47 @@ function s2(t){let r=bgd();const P=CRASH,x=i=>205+i*168,mid=600;const a=A('g04')
   const kk=t>=A('g05')-.1;r+=ph(`M110 ${mid} H1810`,'none',st('#4a5a90',5));P.forEach((p,i)=>{const k=eo((t-a-1.5-i*.34)/.35);if(k<=0)return;const h=-p[1]*26*k;r+=rc(x(i)-46,mid,92,h,BLUE,10)+tx(x(i),mid+h+48,p[1].toFixed(1).replace('-','−')+'%',38,'#a9d3ff',`opacity="${k}"`)+tx(x(i),908,p[0],36,'#8d9ac4');
    const q=spr((t-A('g05')-.15-i*.2)/.4);if(kk&&q>0){const hh=Math.max(10,p[2]/392120*230)*Math.max(0,q);r+=rc(x(i)-46,mid-hh,92,hh,GOLD,10)+tx(x(i),mid-hh-18,pm(p[2]),33,GOLD)}});
   if(kk)r+=g(`translate(1790 330)`,'')+sc(330,330,up(t,'g05',.4),pill(0,0,'위 = 그날 번 돈(원)',34,'#3a3310',GOLD))+sc(330,840,1,'');return r}
- if(t<A('g07')-.05){r+=title(t,'g06','코스피가 내린 날 전부','47번 중에 47번');const n=Math.floor(sg(t,A('g06')+.6,B_('g06')-.3)*47);for(let i=0;i<47;i++){const c=i%12,w=Math.floor(i/12),X=355+c*110+(w===3?55:0),Y=400+w*120;r+=el(X,Y,40,40,'#24305e')+(i<n?coinB(X,Y,spr((sg(t,A('g06')+.6,B_('g06')-.3)*47-i)/6)*1):'')}return r+tx(960,905,'실현한 돈(판 주식에서 번 돈) 기준 · 실제 계좌 합계',34,'#8d9ac4')}
- if(t<A('g36')-.05){r+=title(t,'g07','솔직하게','12월 4일 (코스피 −5.01%)');const q1=up(t,'g07',.4,.6),q2=up(t,'g07',.4,D.g07*.62);r+=sc(520,560,q1,rc(-380,-220,760,440,NAVY,50,st(GOLD,7))+tx(0,-110,'판 주식에서 번 돈',54,'#ffe9a6')+tx(0,50,'+118,415원',120,GOLD)+tx(0,150,'팔아서 확정한 돈',42,'#cdd8ff'))+sc(1400,560,q2,rc(-380,-220,760,440,NAVY,50,st(BLUE,7))+tx(0,-110,'계좌 전체',54,'#bfe0ff')+tx(0,50,'−2,146,327원',112,BLUE)+tx(0,150,'아직 못 판 주식 값이 내려감',42,'#cdd8ff'));return r+tx(960,880,'그날 하루 변화 · 실제 계좌 합계',34,'#8d9ac4')}
+ if(t<A('g36')-.05){r+=title(t,'g06','코스피가 내린 날 전부','47번 중에 47번');const n=Math.floor(sg(t,A('g06')+.6,B_('g06')-.3)*47);for(let i=0;i<47;i++){const c=i%12,w=Math.floor(i/12),X=355+c*110+(w===3?55:0),Y=400+w*120;r+=el(X,Y,40,40,'#24305e')+(i<n?coinB(X,Y,spr((sg(t,A('g06')+.6,B_('g06')-.3)*47-i)/6)*1):'')}return r+tx(960,905,'실현한 돈(판 주식에서 번 돈) 기준 · 실제 계좌 합계',34,'#8d9ac4')}
  {const k=up(t,'g36',.5),h=A('g36')+D.g36*.7;r+=sc(960,300,k,tx(0,0,'어떻게 매일 번 돈이 들어왔을까?',96));r+=sc(960,560,up(t,'g36',.45,D.g36*.72),rc(-480,-150,960,300,RED,70)+tx(0,-50,'가장 큰 비밀은',58,'#ffd9d5')+tx(0,90,'파는 방법!',140,GOLD));return r+chagok(960,900-Math.abs(Math.sin(t*4))*20,1.3,{t,n:3,face:t>h+1?'joy':'smile'})}}
 
-/* 3 평단가 */
-const AP=[10000,9800,9604,9412,9224],AT=[.15,.95,1.75,2.55,3.35];
-function s3(t){let r=rc(0,0,1920,1080,'#dfe6f3')+rc(0,860,1920,220,'#c7d0e2');const u=Math.max(0,t-A('g09')),X0=120,X1=1290,cy=290,H=430,Y=p=>cy+(10040-p)/860*H;
- r+=rc(70,240,1290,560,'#fff',40,st('#b9c3d8',6));
- const span=B_('g12')-A('g09')+.4,px=v=>X0+110+(X1-X0-110)*v/span,pr=v=>{if(v<4)return Math.max(9200,10000-776*Math.min(1,v/3.4)+Math.sin(v*9)*18);const w=v-4;return 9330+110*Math.sin(w*1.05-.9)*Math.exp(-w*.02)+Math.sin(w*4.7)*26-w*3};
- let d='';for(let v=0;v<=u;v+=.05)d+=(d?'L':'M')+px(v).toFixed(1)+' '+Y(pr(v)).toFixed(1);
- const tt=[0,.88,1.75,2.6,3.42],n=tt.filter(z=>u>=z).length,avg=m=>AP.slice(0,m).reduce((a,b)=>a+b,0)/m;let av='',lx=px(0);for(let i=0;i<n;i++){const yy=Y(avg(i+1));av+=(i?`H${px(tt[i])} V${yy}`:`M${px(0)} ${yy}`)}
- const ay=Y(avg(n));r+=ph(av+`H${px(Math.max(0,u))}`,'none',st('#ff7a1a',8))+ph(`M${px(u)} ${ay} H${X1+20}`,'none','stroke="#ff7a1a" stroke-width="7" stroke-dasharray="20 14" opacity=".7"')+ph(d,'none',st('#4f659a',10));
- for(let i=0;i<n;i++)r+=sc(px(tt[i]),Y(pr(tt[i])),spr((u-tt[i])/.35),el(0,0,20,20,'#fff')+el(0,0,14,14,'#4f659a'));
+/* 3 평단가 — 떨어짐 → 새벽 핸드폰 → 본전 오자마자 매도 (12/24 형님) */
+const AP=[10000,9800,9604,9412,9224],AV5=AP.reduce((a,b)=>a+b,0)/5;
+function s3(t){const nA=A('g38')-.15,nB=A('g39')-.2,gt=t<nA?t:t<nB?nA:t-(nB-nA),sh=x=>x-(nB-nA),a=A('g09');
+ // 값 길: [시각, 값]
+ const KP=[[a,10000],[a+.88,9800],[a+1.75,9604],[a+2.6,9412],[a+3.42,9224],[A('g10')+D.g10*.5,9330],[A('g37')+D.g37*.42,9110],[A('g37')+D.g37*.66,8640],[A('g37')+D.g37*.95,8150],[nA,8060],[sh(A('g39')+.5),8090],[sh(B_('g39')+.1),9590],[sh(A('g40')+.35),AV5],[sh(B_('g40')-.2),AV5+8],[sh(B_('g41')),10460],[sh(B_('g41'))+1.5,10520]];
+ const pr=x=>{let i=0;while(i<KP.length-2&&x>=KP[i+1][0])i++;const k=cl((x-KP[i][0])/(KP[i+1][0]-KP[i][0]));return lp(KP[i][1],KP[i+1][1],k)+Math.sin(k*3.14)*(Math.sin(x*9)*34+Math.sin(x*21)*14)};
+ if(t>=nA&&t<nB)return night(t,nA);
+ let r=rc(0,0,1920,1080,'#dfe6f3')+rc(0,860,1920,220,'#c7d0e2');const X0=230,X1=1310,cy=280,H=500,Y=p=>cy+(10600-p)/2800*H,px=x=>X0+(X1-X0)*(x-a)/(KP[KP.length-1][0]-a);
+ r+=rc(70,240,1290,600,'#fff',40,st('#b9c3d8',6));const n=AP.filter((_,i)=>gt>=KP[i][0]).length||1,avg=m=>AP.slice(0,m).reduce((q,b)=>q+b,0)/m,v=pr(gt),sold=t>=A('g40')+D.g40*.42,ay=Y(avg(n));
+ let av='';for(let i=0;i<n;i++){const yy=Y(avg(i+1));av+=i?`H${px(KP[i][0])} V${yy}`:`M${X0} ${yy}`}
+ const pc=(v/avg(n)-1)*100;
+ // 평단가와 값 사이 = 퍼런 손실
+ let d='',ar='';const g0=KP[Math.max(0,n-1)][0];for(let x=a;x<=gt;x+=.05){d+=(d?'L':'M')+px(x).toFixed(1)+' '+Y(pr(x)).toFixed(1);if(n===5&&x>=g0)ar+=(ar?'L':'M')+px(x).toFixed(1)+' '+Y(Math.min(pr(x),AV5)).toFixed(1)}
+ if(ar)r+=ph(ar+`L${px(gt)} ${ay} L${px(g0)} ${ay}Z`,'#2f7de1','opacity=".28"');
+ r+=ph(av+`H${px(gt)}`,'none',st('#ff7a1a',8))+(sold?'':ph(`M${px(gt)} ${ay} H${X1+20}`,'none','stroke="#ff7a1a" stroke-width="7" stroke-dasharray="20 14" opacity=".7"'))+ph(d,'none',st('#4f659a',10));
+ for(let i=0;i<n;i++)r+=sc(px(KP[i][0]),Y(AP[i]),spr((gt-KP[i][0])/.35),el(0,0,20,20,'#fff')+el(0,0,14,14,'#4f659a'));
  r+=g(`translate(145 ${ay})`,rc(-68,-46,136,92,'#ff7a1a',20)+tx(0,-8,'평단가',38)+tx(0,32,won(avg(n)),36));
- const wt=t>=A('g10'),day=Math.max(1,Math.round(1+29*eio(sg(t,A('g12')+.8,A('g12')+D.g12*.68)))),slp=t>A('g12')+D.g12*.45;
- r+=man('dad',1650,950,1.2,{t:slp?3.2:t,face:t>=A('g11')&&t<B_('g11')?'talk':wt?'sad':'flat',lx:-1,aL:t>A('g11')&&t<B_('g11')+.2?[-150,-330+Math.sin(t*14)*10]:null===0?0:undefined,tilt:slp?9+Math.sin(t*1.6)*3:0});
- r+=bub(1560,440,1290,345,['조금만 더!','조금만 더!'],t<A('g12')?(t-A('g11'))/.35:0,{z:68});
- if(t>A('g12')-.05){r+=sc(1190,395,.72*up(t,'g12',.4),rc(-150,-120,300,250,'#fff',30,st('#b9c3d8',6))+rc(-150,-120,300,70,RED,30)+rc(-150,-80,300,30,RED)+tx(0,84,`${day}일`,110,'#1d2330'))}
- if(slp)for(let i=0;i<3;i++){const z=(t*.5+i/3)%1;r+=tx(1750+z*80,420-z*130,'z',50+z*50,'#6b7690',`opacity="${Math.sin(z*3.14)}"`)}
- if(t>A('g12')+D.g12*.7)r+=sc(715,690,spr((t-A('g12')-D.g12*.74)/.45),rc(-330,-85,660,170,'#5a6580',50)+tx(0,32,'번 돈 0원',100));
- const hk=t<A('g10')?['보통은 이렇게','떨어지면 더 사서 평단가를 낮춘다']:t<A('g12')?['그리고','평단가가 올 때까지 기다린다']:['그런데','안 온다'];return r+tx(960,92,hk[0],50,'#5a6580')+tx(960,196,hk[1],88,'#16203f')}
+ const hx=px(gt),hy=Y(v);r+=el(hx,hy,15,15,'#16203f');
+ if(!sold){const m=Math.max(0,-pc),zz=lp(54,128,cl(m/15)),bx=cl(hx+(hx>1000?-190:230),420,1140),by=cl(hy+(m>2?70:80),330,770);if(gt>a+1)r+=g(`translate(${bx} ${by}) scale(${1+.04*Math.sin(t*9)*cl(m/8)})`,tx(0,zz*.36,`${pc<-.05?'−':''}${m.toFixed(1)}%`,zz,m<.4?'#6b7690':'#1f6fe0',out('#fff',16)))}
+ else{const sx=px(sh(A('g40')+D.g40*.42));r+=sc(sx,ay,spr((t-A('g40')-D.g40*.42)/.3),el(0,0,30,30,RED)+tx(0,12,'팖',34))+ (t>A('g41')+.6?sc(cl(hx-200,0,1090),Math.max(300,hy-50),1,tx(0,0,'팔고 나니 오르네…',42,'#c0392b',out('#fff',10))):'')}
+ const day=Math.round(t<nA?lp(1,46,sg(t,A('g10'),nA)):lp(88,97,sg(t,nB,B_('g39'))));r+=sc(180,735,.62*up(t,'g10',.4),rc(-150,-120,300,250,'#fff',30,st('#b9c3d8',8))+rc(-150,-120,300,70,RED,30)+rc(-150,-80,300,30,RED)+tx(0,84,`${day}일`,110,'#1d2330'));
+ const dk=t<nA?cl(-pc/15):t<A('g41')?1:.8,run=t>=A('g40')-.05&&t<A('g41')+.3;
+ r+=man('dad',1650+(run?Math.sin(t*40)*5:0),950-(run?Math.abs(Math.sin(t*9))*34:0),1.2,{t,dark:dk,face:run?(t<B_('g40')?'talk':'joy'):t>=A('g41')+D.g41*.5?'sad':pc<-1?'sad':'flat',lx:-1,aL:run?[-120,-420+Math.sin(t*20)*20]:[-34,-210],aR:run?[120,-420+Math.cos(t*20)*20]:[30,-196]});
+ if(!run&&t<A('g41'))r+=g('translate(1648 700) rotate(-6)',rc(-34,-56,68,112,'#1d2330',12)+rc(-28,-48,56,92,pc<-1?'#2f7de1':'#8fb4e8',6));
+ r+=bub(1560,430,1230,340,['본전이다!','다 팔아!!'],run?(t-A('g40'))/.3:0,{z:74,f:RED,c:'#fff'});
+ if(run&&t>A('g40')+D.g40*.42){const k=spr((t-A('g40')-D.g40*.42)/.3);r+=sc(720,600,k,g('rotate(-7)',rc(-330,-95,660,190,RED,40,st('#fff',10))+tx(0,40,'전량 매도!!',118)))}
+ if(t>A('g41')+D.g41*.62)r+=sc(640,650,spr((t-A('g41')-D.g41*.72)/.4),rc(-330,-85,660,170,'#5a6580',50)+tx(0,32,'번 돈 0원',100));
+ const hk=t<A('g10')?['보통은 이렇게','떨어지면 더 사서 평단가를 낮춘다']:t<A('g37')?['그리고','평단가가 올 때까지 기다린다']:t<nA?['그런데','더 떨어진다']:t<A('g40')-.05?['그러다','본전 근처까지 오면?']:t<A('g41')?['오자마자','냅다 판다']:['몇 달 마음고생하고','번 돈은 0원'];return r+tx(960,92,hk[0],50,'#5a6580')+tx(960,196,hk[1],88,'#16203f')}
+function night(t,a){const u=t-a,z=1+u*.012,ph_=1+.05*Math.sin(t*7);let r=rc(0,0,1920,1080,'#0a1024');r+=rc(120,120,420,330,'#1c2c5c',20,st('#3a4a80',14))+el(420,220,46,46,'#fff3c4')+el(400,208,40,40,'#1c2c5c')+[[180,180],[260,320],[330,170],[480,370],[210,400]].map(p=>el(p[0],p[1],4,4,'#fff',`opacity="${.5+.5*Math.sin(t*3+p[0])}"`)).join('')+rc(322,120,14,330,'#3a4a80');
+ const mn=Math.floor(u*9)%60;r+=rc(640,150,300,130,'#111827',24,st('#334155',6))+tx(790,240,`3:${String(12+mn%48).padStart(2,'0')}`,84,'#ff5a4e');
+ r+='<radialGradient id="phg"><stop offset="0" stop-color="#4aa3ff" stop-opacity=".55"/><stop offset="1" stop-color="#4aa3ff" stop-opacity="0"/></radialGradient>'+el(1100,680,760,560,'url(#phg)',`opacity="${ph_*.95}"`);
+ // 이불 + 얼굴
+ const q=t>=A('g11')&&t<B_('g11');r+=g(`translate(1370 ${600+Math.sin(t*1.7)*6}) scale(${z})`,rc(-330,-210,660,460,'#d5dcec',90,'opacity=".9"')+g('scale(2.75)',head('dad',{t:t%3,dark:1,face:q?'talk':'sad',lx:-1.1,ly:.8})));r+=ph('M760 1080 Q900 850 1370 900 Q1800 860 1960 1080Z','#33508f')+ph('M760 1080 Q900 850 1370 900 Q1800 860 1960 1080','none',st('#4a69ad',10));
+ // 핸드폰
+ const v=-15.2-Math.sin(u*1.4)*1.3-u*.15;let d='';for(let i=0;i<=40;i++){const x=-150+i*7.5,y=-150+i*5.6+Math.sin(i*.9+u*2)*16;d+=(i?'L':'M')+x+' '+y.toFixed(1)}
+ r+=g(`translate(640 ${650+Math.sin(t*2.1)*5}) rotate(-5)`,rc(-215,-340,430,680,'#0b0f1a',56,st('#5a6580',9))+rc(-192,-312,384,624,'#eef4ff',36)+ph(d+' L150 130 L-150 130Z','#2f7de1','opacity=".22"')+ph(d,'none',st('#1f6fe0',10))+tx(0,-232,'내 주식',44,'#5a6580')+tx(0,232,`−${Math.abs(v).toFixed(1)}%`,94*ph_**.4,'#1f6fe0'))+el(884,770,44,60,'#f3c6a0','transform="rotate(-18 884 770)"')+el(888,868,42,54,'#eab992','transform="rotate(-14 888 868)"');
+ r+=bub(1190,520,1130,330,['조금만 더…','조금만 더…!'],t>A('g11')?(t-A('g11'))/.35:0,{z:62});
+ return r+tx(1430,118,'새벽 3시에도',54,'#9fb0dc')+tx(1430,222,'핸드폰만 본다',104,'#fff',out('#0a1024',12))}
 
 /* 4 독립차수 */
 const STP=[10000,9800,9604,9412],SXx=i=>150+i*330,SYy=i=>430+i*105;
@@ -73,6 +93,7 @@ function s4(t){let r=rc(0,0,1920,1080,'url(#nite)');const cd=(x,y,s)=>g(`transla
 function s5(t){let r=rc(0,0,1920,1080,'url(#nite)');const a=A('g17')+D.g17*.45,b=A('g20')-.9,vt=Math.min(VS.PE+1.5,Math.max(0,(t-a)/(b-a))*VS.PE);
  const l=VS.topP(vt),q=VS.botP(vt);r+=g('translate(-21 -82) scale(.93)',l)+g('translate(937 -664) scale(.93)',q);
  const v=spr((t-A('g17')-.1)/.4)*(1+.05*Math.sin(t*5));r+=g(`translate(960 755) scale(${v*.85}) rotate(-7)`,rc(-90,-52,180,104,'#ffe14a',30,st('#14306e',9))+tx(0,28,'VS',80,'#14306e'));
+ {const m=VS.loss(vt);if(m<-.3)r+=g(`translate(810 345) scale(${1+.04*Math.sin(t*9)})`,tx(0,0,`−${Math.abs(m).toFixed(1)}%`,76,'#1f6fe0',out('#fff',14)))}
  const hk=t<A('g18')?'똑같은 주식, 똑같은 값에 샀다':t<A('g19')?'왼쪽은 기다리고, 오른쪽은 칸마다 판다':t<A('g20')?'평단가는 안 왔는데, 동전은 쌓인다':'0원  대  25,571원';r+=tx(960,170,hk,t<A('g20')?84:130,'#ffe14a',out('#14306e',18));
  if(t>A('g20')){const k=up(t,'g20',.5,.9);for(let i=0;i<26;i++){const z=((t-A('g20')-.9)*.55+i*.137)%1;if(t>A('g20')+.9)r+=coinB(1000+(i*97)%860,-60+z*1200,.8,Math.cos(z*14+i))}}
  return r+tx(960,868,'설명용 예시 · 칸마다 10주 · 번 돈은 판 칸만 더한 값(수수료 빼기 전) · 못 판 칸은 아직 들고 있어요',32,'#fff','style="font-weight:700"')}
@@ -140,7 +161,7 @@ const SCN=[s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11];
 function draw(t){let i=0;while(i<SS.length-1&&t>=SS[i+1])i++;let r=SCN[i](t);
  // 장면 넘김: 빨간 띠
  for(const s of SS.slice(1)){const k=(t-s+.22)/.5;if(k>0&&k<1){const x=lp(-2600,2200,k);r+=g(`translate(${x} 0) skewX(-14)`,rc(0,-40,1700,1160,RED)+rc(1700,-40,90,1160,GOLD)+rc(-90,-40,90,1160,GOLD))}}
- const lt=i===2||i===10&&t<A('g32');r+=g('translate(0 0)',L_(44,58,'<tspan fill="#ff5a4e">CHAGOK</tspan>',40)+L_(236,56,'홍보 · 원금 손실이 날 수 있어요',26,lt?'#5a6580':'#c5cdea','style="font-weight:700;text-anchor:start"'));
- for(const [k,s] of SUB){if(t>=T[k]-.05&&t<T[k]+D[k]+.3){const ls=s.split('|');const w=D[k]/ls.length;const li=Math.min(ls.length-1,Math.max(0,Math.floor((t-T[k])/w))),tt=ls[li],W=[...tt].reduce((a,c)=>a+(/[가-힣]/.test(c)?.9:c===' '?.26:.55),0)*52+80;r+=rc(960-W/2,946,W,92,'#000',24,'opacity=".72"')+tx(960,1009,tt,52,k==='g13'||k==='g32'||k==='bb'?'#ff9b92':k==='g11'||k==='bd'?'#ffe9a6':'#fff')}}
+ const lt=(i===2&&!(t>=A('g38')-.15&&t<A('g39')-.2))||i===10&&t<A('g32');r+=g('translate(150 62)',rc(-116,-36,232,72,'#e8423a',36)+tx(0,16,'차곡이는?',44));
+ for(const [k,s] of SUB){if(t>=T[k]-.05&&t<T[k]+D[k]+.3){const ls=s.split('|');const w=D[k]/ls.length;const li=Math.min(ls.length-1,Math.max(0,Math.floor((t-T[k])/w))),tt=ls[li],W=[...tt].reduce((a,c)=>a+(/[가-힣]/.test(c)?.9:c===' '?.26:/[%−…]/.test(c)?.95:.58),0)*52+80;r+=rc(960-W/2,946,W,92,'#000',24,'opacity=".72"')+tx(960,1009,tt,52,k==='g13'||k==='g32'||k==='bb'?'#ff9b92':k==='g11'||k==='g40'||k==='bd'?'#ffe9a6':'#fff')}}
  const pg=t/END;r+=rc(0,1070,1920,10,'#000',0,'opacity=".4"')+rc(0,1070,1920*pg,10,RED);
  if(t>END-.6)r+=rc(0,0,1920,1080,'#000',0,`opacity="${(t-END+.6)/.6}"`);return r}

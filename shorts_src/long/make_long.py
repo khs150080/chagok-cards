@@ -2,8 +2,8 @@
 import os, json, re, subprocess, wave
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); AN = H + '/../anim'; VID = H + '/../../video'; W = H + '/work_long'; os.makedirs(W, exist_ok=True); SR = 44100
-SC = [['g01','g02','g03'],['g04','g05','g06','g07','g36'],['g09','g10','g11','g12'],['g13','g14','g15','g16'],['g17','g18','g19','g20'],['g21','g22','g23','g24'],['g25','bb','g26','bd'],['g33','g34','g35'],['g27','g28'],['g29','g30'],['g31','g32']]
-GAP = {'g01':.35,'g03':.5,'g07':.6,'g10':.2,'g11':.4,'g16':.7,'g17':.35,'g18':.4,'g19':.9,'g20':1.5,'g24':.9,'g25':.7,'bd':.8,'g30':1.8,'g32':3.2}
+SC = [['g01','g02','g03'],['g04','g05','g06','g36'],['g09','g10','g37','g38','g11','g39','g40','g41'],['g13','g14','g15','g16'],['g17','g18','g19','g20'],['g21','g22','g23','g24'],['g25','bb','g26','bd'],['g33','g34','g35'],['g27','g28'],['g29','g30'],['g31','g32']]
+GAP = {'g01':.35,'g03':.5,'g37':.5,'g38':.3,'g39':.25,'g40':.35,'g41':1.3,'g10':.2,'g11':.5,'g16':.7,'g17':.35,'g18':.4,'g19':.9,'g20':1.5,'g24':.9,'g25':.7,'bd':.8,'g30':1.8,'g32':3.2}
 D = {}; T = {}; S = []; t = .25
 for sc in SC:
     S.append(round(t - (.25 if not S else .35), 3))
@@ -23,7 +23,7 @@ lib = open(AN + '/lib.js').read()
 # 바탕 큰 번짐은 그라데이션으로 (필터는 느림)
 lj = open(H + '/long.js').read().replace('''`<ellipse cx="960" cy="420" rx="1250" ry="760" fill="${a}" filter="url(#bl)"/>`''', '''`<radialGradient id="bgr"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient><ellipse cx="960" cy="440" rx="1300" ry="800" fill="url(#bgr)"/>`''')
 html = f'''<!doctype html><meta charset="utf-8"><style>@font-face{{font-family:P;src:url(file://{F}/Pretendard-Black.woff2);font-weight:900}}@font-face{{font-family:P;src:url(file://{F}/Pretendard-Bold.woff2);font-weight:700}}body{{margin:0;overflow:hidden}}svg{{display:block}}text{{font-family:P,"Noto Color Emoji",sans-serif;white-space:pre}}</style><body><div style="font-family:P;font-weight:900;position:absolute;opacity:0">가<b style="font-weight:700">나</b></div><svg width="1920" height="1080" viewBox="0 0 1920 1080"><defs>{defs}</defs><g id="s"></g></svg><script>const T={json.dumps(T)},D={json.dumps(D)},SS={json.dumps(S)},END={END},CRASH={json.dumps(R['crash'])},REC={json.dumps(R['rec'])},SUB={json.dumps(SUB, ensure_ascii=False)},VER='yt';</script><script>{lib}
-const VS=(T=>{{{vs};return {{topP,botP,PE,EV}}}})({TV});const D7=(()=>{{{dj};return {{room,desk,laptop,dadSit,chair,swing,play,lunch}}}})();
+const VS=(T=>{{{vs};const loss=t=>{{const n=FB.filter(a=>t>=a).length||1,av=L.slice(0,n).reduce((a,b)=>a+b,0)/n;return (pr(t)/av-1)*100}};return {{topP,botP,PE,EV,loss}}}})({TV});const D7=(()=>{{{dj};return {{room,desk,laptop,dadSit,chair,swing,play,lunch}}}})();
 {lj}
 render(0)</script>'''
 PG = W + '/page.html'; open(PG, 'w').write(html); print('길이', END, 'S', S)
@@ -52,8 +52,8 @@ def coin(t, n=0, g=.3): f = nt(83 + [0,2,4,5,7,9,11,12][n%8]); add(sfx, tone(f,.
 def boom(t, g=1): add(sfx, sweep(150, 40, .7, .22), t, 1.3*g)
 UP = [[60,64,67,71],[57,60,64,67],[65,69,72,76],[67,71,74,77]]; SAD = [[57,60,64],[53,57,60],[60,64,67],[55,59,62]]; TEN = [[45,52,57],[45,51,57],[43,50,55],[44,51,56]]
 song(0, B('g01')+.1, 132, TEN, [0,1,2,1,0,1,2,1], .42, .18, .3); song(T['g02'], S[1], 118, UP, [0,2,1,3,4,3,1,2], .3, .2, .2)
-song(S[1], T['g07'], 118, UP, [0,2,1,3,4,3,1,2], .3, .2, .2); song(T['g07'], S[2], 84, SAD, [0,1,2,1,0,1,2,1], .32, .5, .1, False)
-song(S[2], S[3], 78, SAD, [0,1,2,1,0,1,2,1], .34, .5, .1, False); song(S[3], S[5]-.2, 120, UP, [0,2,1,3,4,3,1,2], .3, .18, .2)
+song(S[1], S[2], 118, UP, [0,2,1,3,4,3,1,2], .3, .2, .2)
+song(S[2], T['g39']-.2, 78, SAD, [0,1,2,1,0,1,2,1], .34, .5, .1, False); song(T['g39']-.2, T['g40']+D['g40']*.42, 150, TEN, [0,1,2,1,0,1,2,1], .36, .16, .3); song(T['g41']+.2, S[3], 78, SAD, [0,1,2,1,0,1,2,1], .34, .5, .1, False); song(S[3], S[5]-.2, 120, UP, [0,2,1,3,4,3,1,2], .3, .18, .2)
 song(S[5], T['g23']+D['g23']*.52, 126, TEN, [0,1,2,1,0,1,2,1], .36, .2, .3); song(T['g23']+D['g23']*.52, S[6], 120, UP, [0,2,1,3,4,3,1,2], .32, .18, .2)
 song(S[6], T['bb']-.1, 84, SAD, [0,1,2,1,0,1,2,1], .3, .5, .1, False); song(T['bb'], S[8]-.1, 116, UP, [0,2,1,3,4,3,1,2], .32, .2, .2)
 song(S[8], S[9], 84, SAD, [0,1,2,1,0,1,2,1], .32, .5, .1, False); song(S[9], END, 122, UP, [0,2,1,3,4,3,1,2], .32, .2, .2)
@@ -66,7 +66,10 @@ z0, z1 = T['g06']+.6, B('g06')-.3
 for i in range(47): coin(z0+(z1-z0)*i/47, i, .1)
 boom(T['g36']+D['g36']*.72, .9)
 for x in (0,.88,1.75,2.6,3.42): add(sfx, tone(nt(64-x*2), .2, .07, .4), T['g09']+x, .35)
-add(sfx, sweep(330, 160, .8, .35), T['g12']+.4, .5); boom(T['g12']+D['g12']*.74, .6)
+[boom(T['g37']+D['g37']*q, .6) for q in (.42,.66,.95)]
+[add(sfx, tone(2300, .04, .008), T['g38']+i*.5, .3) for i in range(int((T['g39']-T['g38'])/.5))]
+add(sfx, sweep(200, 900, D['g39'], 3), T['g39'], .3); boom(T['g40']+D['g40']*.42, 1.4); [add(sfx, tone(f, .5, .16, .4), T['g40']+D['g40']*.42+i*.05, .4) for i, f in enumerate((1760,2093,2637))]
+add(sfx, sweep(330, 140, .9, .4), T['g41']+D['g41']*.72, .6); boom(T['g41']+D['g41']*.72, .6)
 a, b, c = T['g14'], T['g15'], T['g16']
 for x in (a+1.3, a+D['g14']*.42, a+D['g14']*.52, a+D['g14']*.62, b+D['g15']*.36, c+D['g16']*.3): add(sfx, tone(nt(67), .2, .07, .4), x, .35)
 for x in (b+D['g15']*.74, c+D['g16']*.62): coin(x, 4, .4); coin(x+1.2, 7, .3)

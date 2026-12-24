@@ -29,7 +29,7 @@ function head(who,o={}){const S='#f3c6a0',D='#e2a77d',t=o.t||0,lx=(o.lx||0)*8,ly
   if(o.glass==='chart'){const u=t*70%120,ln=ph('M-60 -10 L-40 -16 L-22 2 L-4 -6 L14 12 L34 4 L52 20 L74 12 L92 26 L112 18 L132 34','none',st('#4aa3ff',5));
    r+=[-36,36].map((x,i)=>`<clipPath id="gl${i}${o.id||''}"><rect x="${x-29}" y="-24" width="58" height="46" rx="18"/></clipPath>`+rc(x-29,-24,58,46,'#0e2447',18)+`<g clip-path="url(#gl${i}${o.id||''})">`+g(`translate(${x-20-u*.45} ${-8+4*Math.sin(t*3)}) scale(.62)`,ln)+'</g>').join('')}
   else r+=eyes(36,0,8);
-  r+=[-36,36].map(x=>rc(x-31,-26,62,50,'none',20,st('#15171c',7))).join('')+ph('M-5 -4 h10','none',st('#15171c',7))+ph('M-6 22 q6 9 12 0','none',st(D,6))+mouth(46,24)}
+  if(o.dark)r+=[-36,36].map(x=>el(x,25,30,15,'#6a4b7d',`opacity="${.75*o.dark}"`)+el(x,17,24,8,'#4b3560',`opacity="${.6*o.dark}"`)+ph(`M${x-17} -8 l8 4 M${x+17} -8 l-8 4`,'none',st('#e0483f',2.5))).join('')+[-46,-30,-14,2,18,34].map((x,i)=>el(x,58+i%2*7,2.4,2.4,'#5a4636')).join('');r+=[-36,36].map(x=>rc(x-31,-26,62,50,'none',20,st('#15171c',7))).join('')+ph('M-5 -4 h10','none',st('#15171c',7))+ph('M-6 22 q6 9 12 0','none',st(D,6))+mouth(46,24)}
  else{r+=el(-70,10,13,17,D)+el(70,10,13,17,D)+el(0,0,72,70,S)+ph('M-75 4 C-86 -92 -30 -96 0 -94 C40 -98 86 -84 75 4 C68 -14 62 -26 56 -30 C30 -20 -30 -20 -56 -30 C-64 -22 -70 -12 -75 4Z','#3a2a22')+ph('M-6 -92 q4 -20 18 -20','none',st('#3a2a22',8))+el(-42,24,12,8,'#ff9d86','opacity=".7"')+el(42,24,12,8,'#ff9d86','opacity=".7"')+eyes(28,6,9)+mouth(32,17)}
  return r}
 // 서 있는 사람: (x,y)=발 가운데
