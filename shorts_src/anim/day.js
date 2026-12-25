@@ -1,5 +1,5 @@
 // 11/6 하루 돌려보기: 실제 매도 기록(T.S = [영상시각, 종목번호, 금액, 하루초]) · 종목 35칸에서 동전이 튀어나온다
-const {j1,j2,j3,j4,j5,j6,j7,S:SL,NM,GO,FIN,MAP}=T,won=n=>Math.round(n).toLocaleString('en-US'),GOLD='#ffd54a',RED='#e8423a',BLUE='#5aa7ff';
+const {j1,j2,j3,j4,j5,j6,S:SL,NM,GO,FIN,MAP}=T,won=n=>Math.round(n).toLocaleString('en-US'),GOLD='#ffd54a',RED='#e8423a',BLUE='#5aa7ff';
 const coin=(x,y,s=1,sx=1)=>g(`translate(${x} ${y}) scale(${s*sx} ${s})`,el(0,0,40,40,'#e79a00')+el(0,-3,40,40,'#ffd54a')+el(0,-3,30,30,'#ffbf1f')+tx(0,10,'원',34,'#7a4d00'));
 const flat=(x,y,o)=>g(`translate(${x} ${y})`,el(0,7,40,11,o?'#b87600':'#eda900')+rc(-40,0,80,7,o?'#b87600':'#eda900')+el(0,0,40,11,'#ffd54a')+el(0,0,29,7,'#ffc02e'));
 const CW=165,CH=100,CX=i=>45+(i>=48?1.5*165:0)+(i%6)*CW+CW/2,CY=i=>476+Math.floor(i/6)*CH+CH/2;
@@ -33,6 +33,8 @@ function draw(t){const c=clock(t),run=t>=GO,done=SL.filter(s=>s[0]<=t),sum=done.
   (hk?rc(60,470,960,360,'#fff',56,`stroke="${GOLD}" stroke-width="12"`)+tx(540,560,'그날 차곡이가 번 돈',58,'#5a2a2a')+g(`translate(540 740) scale(${1+.03*Math.sin(t*6)})`,tx(0,0,`+${won(TOT)}원`,152,RED))+tx(540,802,'판 주식에서 번 돈 · 못 판 주식은 뺌',34,'#6b7690'):bub(560,850,540,650,['9시부터','돌려 볼게요!'],(t-j2-.05)/.3,{z:84}))
   +[0,1,2,3,4,5,6,7].map(i=>{const q=Math.floor(i/2),x=540+(i%2?1:-1)*(355+(q%2)*105),n=9-q*2;let k='';for(let m=0;m<n;m++)k+=g(`translate(${x} ${1500+Math.floor(q/2)*60-m*24}) scale(1.2 1.7)`,el(0,7,40,11,'#c98500')+rc(-40,0,80,7,'#c98500')+el(0,0,40,11,'#ffd54a')+el(0,0,29,7,'#ffc02e'));return k}).join('')
   +chagok(540,1560-(hk?Math.abs(Math.sin(t*5))*22:0),3.9,{t,n:4,face:hk?'joy':'smile',lx:Math.sin(t*2)}));}
- if(t>=j7-.05){r+=rc(0,470,1080,920,'#0a1433',0,`opacity="${.78*eo((t-j7)/.4)}"`)+chagok(540,1330,3.6,{t,n:5,face:'joy'})+bub(560,770,540,590,['못 판 칸은 기다리고,','여러분은 뭐 하셨어요?'],(t-j7-.2)/.35,{z:66})}
+ const EC=j6+D.j6*.42;if(t>=EC){const k=eo((t-EC)/.35);r+=rc(0,430,1080,1330,'#0a1433',0,`opacity="${.93*k}"`);for(let i=0;i<14;i++){const z=(t*.5+i*.137)%1;r+=coin(60+(i*173)%960,440+z*1250,.8*(z<.05?z*20:1)*k,Math.cos(z*14+i))}
+  r+=g(`translate(540 650) scale(${spr((t-EC)/.45)}) translate(-540 -650)`,rc(50,470,980,370,'#fff',56,`stroke="${GOLD}" stroke-width="12"`)+tx(540,560,'총 번 돈',62,'#5a2a2a')+tx(540,745,`+${won(TOT)}원`,156,RED)+tx(540,806,'판 주식에서 번 돈 · 못 판 주식은 뺌',34,'#6b7690'))
+   +g('',[0,1,2,3,4,5,6,7].map(i=>{const q=Math.floor(i/2),x=540+(i%2?1:-1)*(355+(q%2)*105),n=11-q*2;let m='';for(let j=0;j<n;j++)m+=g(`translate(${x} ${1500+Math.floor(q/2)*60-j*24}) scale(1.2 1.7)`,el(0,7,40,11,'#c98500')+rc(-40,0,80,7,'#c98500')+el(0,0,40,11,'#ffd54a')+el(0,0,29,7,'#ffc02e'));return m}).join(''),k)+g('',chagok(540,1570-Math.abs(Math.sin(t*5))*24,3.8,{t,n:5,face:'joy'}),k)}
  r+=tx(540,1862,'실제 계좌 5개 합계(국내) · 못 판 주식은 뺀 숫자 · 종목 추천 아님 · 미래 수익 보장 아님',27,'#c3cdf0','style="font-weight:700"');
  return r}

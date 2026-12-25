@@ -38,7 +38,7 @@ elif NAME == 'vs':
 elif NAME == 'day':
     # 실제 하루(국내 5계좌 매도 기록)를 줄여서 돌린다: 시계 4 : 매도 6 비율로 섞어, 판 게 없는 시간은 빨리 감는다
     R = json.load(open(H + '/day1106.json')); T['j1'] = .15; T['j2'] = T['j1'] + D['j1'] + .3; T['GO'] = T['j2'] + D['j2'] * .55; RUN = 22.0; T['FIN'] = T['GO'] + RUN
-    T['j3'] = T['j2'] + D['j2'] + 1.2; T['j4'] = T['j3'] + D['j3'] + .5; T['j5'] = T['j4'] + D['j4'] + 1.6; T['j6'] = T['FIN'] + .1; T['j7'] = T['j6'] + D['j6'] + .5; END = T['j7'] + D['j7'] + 1.4
+    T['j3'] = T['j2'] + D['j2'] + 1.2; T['j4'] = T['j3'] + D['j3'] + .5; T['j5'] = T['j4'] + D['j4'] + 1.6; T['j6'] = T['FIN'] + .1; END = T['j6'] + D['j6'] + 1.8
     assert T['j5'] + D['j5'] < T['FIN'], (T, D)
     NM = []; [NM.append(r[1]) for r in R if r[1] not in NM]; T['NM'] = NM
     P0 = [(32400, 0)] + [(r[0], i + 1) for i, r in enumerate(R)] + [(55800, len(R))]
