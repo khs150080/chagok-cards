@@ -1,0 +1,35 @@
+// 11/6 하루 돌려보기: 실제 매도 기록(T.S = [영상시각, 종목번호, 금액, 하루초]) · 종목 35칸에서 동전이 튀어나온다
+const {j1,j2,j3,j4,j5,j6,j7,S:SL,NM,GO,FIN,MAP}=T,won=n=>Math.round(n).toLocaleString('en-US'),GOLD='#ffd54a',RED='#e8423a',BLUE='#5aa7ff';
+const coin=(x,y,s=1,sx=1)=>g(`translate(${x} ${y}) scale(${s*sx} ${s})`,el(0,0,40,40,'#e79a00')+el(0,-3,40,40,'#ffd54a')+el(0,-3,30,30,'#ffbf1f')+tx(0,10,'원',34,'#7a4d00'));
+const flat=(x,y,o)=>g(`translate(${x} ${y})`,el(0,7,40,11,o?'#b87600':'#eda900')+rc(-40,0,80,7,o?'#b87600':'#eda900')+el(0,0,40,11,'#ffd54a')+el(0,0,29,7,'#ffc02e'));
+const CW=196,CH=128,CX=i=>50+(i%5)*CW+CW/2,CY=i=>478+Math.floor(i/5)*CH+CH/2;
+const TOT=SL.reduce((a,s)=>a+s[2],0);
+function clock(t){if(t<=MAP[0][0])return 32400;for(let i=1;i<MAP.length;i++)if(t<MAP[i][0])return lp(MAP[i-1][1],MAP[i][1],(t-MAP[i-1][0])/(MAP[i][0]-MAP[i-1][0]));return 55800}
+const wid=(s,z)=>[...s].reduce((a,c)=>a+(/[가-힣]/.test(c)?.88:.62),0)*z;
+function tile(i,t){const h=SL.filter(s=>s[1]===i&&s[0]<=t),n=h.length,sum=h.reduce((a,s)=>a+s[2],0),q=n?t-h[n-1][0]:9,hot=cl(1-q/.7),x=CX(i),y=CY(i),z=Math.min(32,32*166/wid(NM[i],32)),k=1+.07*Math.sin(cl(q/.3)*Math.PI);
+ return g(`translate(${x} ${y}) scale(${k})`,rc(-CW/2+5,-CH/2+5,CW-10,CH-10,mix(n?'#22356d':'#16224c',GOLD,hot*.85),18,`stroke="${mix(n?'#4c67b4':'#2a3a70','#fff3b0',hot)}" stroke-width="3"`)+tx(0,-14,NM[i],z,hot>.5?'#16203f':n?'#fff':'#93a2d0')+(n?tx(0,30,'+'+won(sum),33,hot>.5?'#8a2a00':GOLD):tx(0,30,'기다리는 중',24,'#6f80b4')))}
+const PILE=i=>[96+(i%10)*92,1700-Math.floor(i/10)*6.5];
+function draw(t){const c=clock(t),run=t>=GO,done=SL.filter(s=>s[0]<=t),sum=done.reduce((a,s)=>a+s[2]*eo((t-s[0])/.35),0),land=SL.filter(s=>s[0]+.75<=t).length;
+ let r=rc(0,0,1080,1920,'url(#bg6)');
+ // 위: 고정 문구 + 제목
+ r+=rc(410,92,260,74,RED,37)+tx(540,146,'차곡이는?',50);
+ r+=t<j2-.1?tx(540,262,'2026년 11월 6일',58,'#cdd8ff')+tx(540,392,'코스피 −6.02%',128,BLUE,out('#08122e',14))
+  :t<FIN?tx(540,250,'폭락한 날, 실제 기록 그대로',58,'#fff')+rc(270,290,540,128,'#08122e',30,`stroke="#4c67b4" stroke-width="4"`)+tx(540,390,`${c<43200?'오전':'오후'} ${(h=>h>12?h-12:h)(Math.floor(c/3600))}:${String(Math.floor(c%3600/60)).padStart(2,'0')}`,92,GOLD)
+  :tx(540,250,'오후 3:30 장 마감',58,'#cdd8ff')+tx(540,392,'114번 팔았다',118,GOLD,out('#08122e',14));
+ for(let i=0;i<35;i++)r+=tile(i,t);
+ // 아래: 합계
+ const last=done.length?t-done[done.length-1][0]:9,b=1+.05*Math.sin(cl(last/.25)*Math.PI);
+ r+=rc(40,1396,1000,330,'#08122e',36,'stroke="#4c67b4" stroke-width="4"')+tx(382,1462,'판 주식에서 번 돈 (못 판 주식은 뺌)',38,'#cdd8ff')+tx(890,1462,`${done.length}번 팜`,44,'#fff');
+ r+=g(`translate(540 1560) scale(${b})`,tx(0,14,`${sum>0?'+':''}${won(sum)}원`,108,GOLD));
+ for(let i=0;i<land;i++){const p=PILE(i);r+=flat(p[0]+30,p[1],Math.floor(i/10)%2)}
+ // 하루 막대
+ const pr=(c-32400)/23400;r+=rc(60,1752,960,16,'#0c1738',8)+rc(60,1752,Math.max(16,960*pr),16,RED,8)+tx(96,1806,'9:00',30,'#a9b6e0')+tx(976,1806,'15:30',30,'#a9b6e0')+el(60+960*pr,1760,18,18,'#fff');
+ // 날아가는 동전
+ SL.forEach((s,i)=>{const u=(t-s[0])/.75;if(u<=0||u>=1)return;const p=PILE(i),x0=CX(s[1]),y0=CY(s[1]),x=lp(x0,p[0]+30,u),y=lp(y0,p[1],ei(u))-Math.sin(Math.min(1,u*1.6)*Math.PI)*130;r+=coin(x,y,1.05,Math.cos(u*16));if(u<.85)r+=tx(cl(x0,140,940),y0-62-u*56,'+'+won(s[2]),50,'#fff',out('#a8241e',12))});
+ // 차곡이
+ const face=t<j2?'worry':t>FIN?'joy':'smile',hop=last<.3?Math.sin(last/.3*Math.PI)*14:0;
+ if(t>=FIN+.3){for(let i=0;i<16;i++){const z=((t-FIN)*.55+i*.137)%1;r+=coin(60+(i*173)%960,-60+z*1500,.8,Math.cos(z*14+i))}}
+ const big=t<GO-.05;r+=big?rc(0,430,1080,970,'#0a1433',0,`opacity="${.72*(1-sg(t,GO-.5,GO-.05))}"`)+g(`translate(0 ${eio(sg(t,GO-.5,GO))*900})`,chagok(540,1330,4.2,{t,n:4,face,lx:Math.sin(t*2)})+(t<j2+.1?bub(560,720,540,570,['와… 다 파랗다'],(t-.5)/.3,{z:76}):bub(560,720,540,570,['그래도 출근!'],(t-j2-.2)/.3,{z:84}))):'';
+ if(t>=j7-.05){r+=rc(0,470,1080,920,'#0a1433',0,`opacity="${.78*eo((t-j7)/.4)}"`)+chagok(540,1330,3.6,{t,n:5,face:'joy'})+bub(560,770,540,590,['못 판 칸은 기다리고,','여러분은 뭐 하셨어요?'],(t-j7-.2)/.35,{z:66})}
+ r+=tx(540,1862,'실제 계좌 2개 합계 · 못 판 주식은 뺀 숫자 · 종목 추천 아님 · 미래 수익 보장 아님',27,'#c3cdf0','style="font-weight:700"');
+ return r}
