@@ -74,7 +74,8 @@ window.render=t=>{const H=$('#ms').clientHeight;let y=0;
 html = html.replace('file://F/', f'file://{FONT}/').replace('ROWS', rows).replace('CHAR', C).replace('CTA</div>', cta + '</div>').replace('MJ', json.dumps(M, ensure_ascii=False)).replace('EJ', str(END)).replace('BJ', str(BACK))
 PG = WORK + '/page.html'; open(PG, 'w').write(html); env = dict(os.environ, NODE_PATH=os.path.join(VID, 'node_modules')); SH = os.path.join(HERE, 'sshot.cjs')
 if os.environ.get('CHECK'): subprocess.check_call(['rm', '-rf', WORK + '/k']); subprocess.check_call(['node', SH, PG, WORK + '/k', '0', os.environ['CHECK']], env=env); raise SystemExit
-FR = WORK + '/fr'; subprocess.check_call(['rm', '-rf', FR]); subprocess.check_call(['node', SH, PG, FR, str(END)], stdin=subprocess.DEVNULL, env=env)
+FR = WORK + '/fr'
+if not os.environ.get('NOFILM'): subprocess.check_call(['rm', '-rf', FR]); subprocess.check_call(['node', SH, PG, FR, str(END)], stdin=subprocess.DEVNULL, env=env)
 N = int(SR * END); mus = np.zeros(N); sfx = np.zeros(N); rng = np.random.default_rng(3)
 def add(b, s, t, g=1.0):
     i = int(t * SR); j = min(N, i + len(s))
@@ -90,7 +91,9 @@ def groove(a, b, g):
         if k % 8 in (0, 3, 6): add(mus, ton(nt(c[0] - 24), .3, .12), t, 1.1 * g)
         if k % 2 or k % 8 == 4: add(mus, ton(nt(c[k % 3] + 12), .2, .05), t, .6 * g)
         t += q; k += 1
-groove(0, STOP, 1); groove(BACK, END, 1)
+import sys; sys.path.insert(0, HERE + '/music'); from bed import bed, duck
+tt = lambda w: next(m['t'] for m in M if m['s'].startswith(w))
+BG = bed('happy', END, [(0, STOP, 1, '테이프'), (tt('더 올랐'), tt('떨어졌'), 1.15, '테이프'), (tt('하루에'), END, 1.1, '페이드')])   # 12/25 형님: 경쾌한 음악
 def sweep(a, b, d, dec): n = int(d * SR); x = np.arange(n) / SR; return np.sin(2 * np.pi * np.cumsum(np.linspace(a, b, n)) / SR) * np.exp(-x / dec)
 for m in M:
     if m['s'].startswith('......') and len(m['s']) < 8: add(sfx, sweep(120, 42, .7, .3), m['t'], 2.2)
@@ -107,7 +110,7 @@ for m in M:
     for a, b, x, k in m.get('typ', []):
         q = a
         while q < b: click(q, .28 if k > 0 else .2); q += .085 + rng.random() * .05 if k > 0 else .08
-dk = 1 - .45 * np.minimum(1, np.convolve(np.abs(voc), np.ones(4410) / 4410, 'same') / .04); mix = np.tanh(mus / np.max(np.abs(mus)) * .2 * dk + sfx * .22 + voc * 1.6); mix = mix / np.max(np.abs(mix)) * .85
-w = wave.open(WORK + '/a.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes()); w.close()
+dk = 1 - .45 * np.minimum(1, np.convolve(np.abs(voc), np.ones(4410) / 4410, 'same') / .04); BG = BG[:, :N]; mix = np.tanh(BG * .34 * duck(voc) + sfx * .2 + voc * 1.7); mix = mix / np.max(np.abs(mix)) * .92
+w = wave.open(WORK + '/a.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix.T * 32767).astype('<i2').tobytes()); w.close()
 MP4 = os.path.join(OUT, f'chagok_{"reel_" if VER == "rl" else ""}{EP}.mp4')
 subprocess.check_call(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-framerate', '30', '-i', FR + '/%05d.jpg', '-i', WORK + '/a.wav', '-vf', 'scale=out_range=tv,format=yuv420p', '-color_range', 'tv', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-g', '30', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', MP4]); print('완성', MP4)
