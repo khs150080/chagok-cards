@@ -24,12 +24,12 @@ for i, x in enumerate(SC):
         d['t'] = round(t, 3); d['v'] = x[2]; d['len'] = len(VO[x[2]]) / SR; t = d['t'] + d['len'] + (.12 if len(x) < 5 else .3)
         if len(x) > 4: d['g'] = x[4]
     M.append(d)
-STOP = next(m['t'] for m in M if m.get('g') == 'u1'); BACK = next(m['t'] for m in M if m['s'].startswith('옆집')); END = round(M[-1]['t'] + 1.7, 2); print('길이', END, [(m['t'], m['s'][:6]) for m in M])
+STOP = next(m['t'] for m in M if m.get('g') == 'u1'); BACK = next(m['t'] for m in M if m['s'].startswith('옆집')); END = round(M[-1]['t'] + 2.5, 2); print('길이', END, [(m['t'], m['s'][:6]) for m in M])
 GR = {'u1': 'M10 92 L70 84 L120 96 L190 70 L250 76 L330 34', 'u2': 'M10 100 L90 92 L150 98 L210 60 L260 66 L330 12', 'u3': 'M10 108 L150 104 L200 96 L240 60 L262 70 L275 -60 L292 -40 L330 -330', 'd1': 'M10 14 L80 20 L130 8 L190 34 L220 28 L250 96 L330 112'}
 def graph(k): c = '#e8323c' if k[0] == 'u' else '#2468e8'; return f'<svg class="gr" width="420" height="150" viewBox="0 -14 340 134"><path d="{GR[k]}" pathLength="1" fill="none" stroke="{c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>'
 FONT = os.path.join(VID, 'node_modules/pretendard/dist/web/static/woff2')
 C = open(os.path.join(VID, 'charC.svg')).read().replace('width="240" height="240"', 'width="190" height="190"')
-cta = '댓글에 <b>차곡</b> 남겨 주세요' if VER == 'rl' else '웃겼으면 <b>구독</b> · 좋아요'
+cta = '댓글에 <b>차곡</b> 남겨 주세요' if VER == 'rl' else '차곡이가 궁금하면<br><b>구독 · 좋아요</b>'
 rows = ''; prev = None
 for i, m in enumerate(M):
     first = m['w'] != prev; prev = m['w']; h = f'<em>{m["h"]}</em>' if m.get('h') else ''
@@ -53,7 +53,7 @@ h1{position:absolute;top:146px;width:100%;text-align:center;font-size:92px;font-
 .m u{text-decoration:none;font-size:27px;color:#a5aec6;font-weight:500;line-height:1.25;white-space:nowrap;padding-bottom:4px}.m em{font-style:normal;display:block}.me u{text-align:right}.m q{quotes:none;display:block;color:#ffe14a;font-weight:600}
 .inp{position:absolute;left:0;right:0;bottom:0;height:122px;background:#f7f8fa;display:flex;align-items:center;padding:0 26px;gap:20px}.inp div{flex:1;height:82px;border-radius:41px;background:#e9ebf0;color:#15171d;font-size:46px;font-weight:500;line-height:82px;padding:0 32px;letter-spacing:-1px;white-space:nowrap}
 .inp i{display:inline-block;width:4px;height:48px;background:#3b6cff;vertical-align:-9px;margin-left:3px}.inp s{width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-#ch .blink{transform-box:fill-box;transform-origin:center}#ch{position:absolute;left:150px;top:1552px}#cta{position:absolute;left:350px;top:1612px;font-size:54px;font-weight:900;letter-spacing:-2px;opacity:0}#cta b{color:#ffd83d}
+#ch .blink{transform-box:fill-box;transform-origin:center}#ch{position:absolute;left:150px;top:1552px}#cta{position:absolute;left:360px;top:1578px;font-size:62px;line-height:1.25;font-weight:900;letter-spacing:-2px;opacity:0}#cta b{color:#ffd83d}
 </style></head><body><div id="v"><div class="chip">차곡이는?</div><h1><b>증권앱</b>이<br>말을 한다면</h1><div class="cr">웃자고 만든 가상 대화 · 설명용</div>
 <div class="ph"><div class="bar"><s></s>증권앱</div><div class="ms" id="ms"><div id="in">ROWS</div></div><div class="inp"><div id="ty"></div><s id="sd"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 34V8M8 19 20 7l12 12" fill="none" stroke="#15171d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></s></div></div>
 <div id="ch">CHAR</div><div id="cta">CTA</div></div><script>
