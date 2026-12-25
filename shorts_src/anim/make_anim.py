@@ -2,7 +2,7 @@
 import os, json, subprocess, wave
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); VID = os.path.join(H, '..', '..', 'video'); NAME = os.environ['NAME']; W = os.path.join(H, 'work_' + NAME + ('_rl' if os.environ.get('VER') == 'rl' else '')); os.makedirs(W, exist_ok=True); SR = 44100
-P = {'dad': 'b', 'floor': 'c', 'vs': 'e', 'day': 'j'}[NAME]; V = {k: v for k, v in json.load(open(H + '/voice.json')).items() if k[0] == P}; D = {}
+P = {'dad': 'b', 'floor': 'c', 'vs': 'e', 'day': 'j', 'day2': 'q'}[NAME]; V = {k: v for k, v in json.load(open(H + '/voice.json')).items() if k[0] == P}; D = {}
 for k in V:
     f = f'{H}/voice/{k}.mp3'
     if os.path.exists(f):
@@ -40,6 +40,16 @@ elif NAME == 'day':
     R = json.load(open(H + '/day1106.json')); T['j1'] = .15; T['j2'] = T['j1'] + D['j1'] + .3; T['GO'] = T['j2'] + D['j2'] * .55; RUN = 22.0; T['FIN'] = T['GO'] + RUN
     T['j3'] = T['j2'] + D['j2'] + 1.2; T['j4'] = T['j3'] + D['j3'] + .5; T['j5'] = T['j4'] + D['j4'] + 1.6; T['j6'] = T['FIN'] + .1; END = T['j6'] + D['j6'] + 1.8
     assert T['j5'] + D['j5'] < T['FIN'], (T, D)
+    NM = []; [NM.append(r[1]) for r in R if r[1] not in NM]; T['NM'] = NM
+    P0 = [(32400, 0)] + [(r[0], i + 1) for i, r in enumerate(R)] + [(55800, len(R))]
+    vt = lambda s, i: T['GO'] + (RUN - .9) * (.4 * (s - 32400) / 23400 + .6 * i / len(R))
+    T['MAP'] = [[round(vt(s, i), 3), s] for s, i in P0]; T['MAP'][-1][0] = T['FIN'] - .3
+    T['S'] = [[round(vt(r[0], i + 1), 3), NM.index(r[1]), r[2], r[0]] for i, r in enumerate(R)]; print('합계', sum(r[2] for r in R), len(R), '종목', len(NM))
+elif NAME == 'day2':
+    # 실제 하루(국내 5계좌 매도 기록)를 줄여서 돌린다: 시계 4 : 매도 6 비율로 섞어, 판 게 없는 시간은 빨리 감는다
+    R = json.load(open(H + '/day1124.json')); T['q1'] = .05; T['GO'] = T['q1'] + D['q1'] + .15; RUN = 13.5; T['FIN'] = T['GO'] + RUN
+    T['q2'] = T['GO'] + .5; T['q3'] = T['q2'] + D['q2'] + .5; T['q4'] = T['FIN'] - .3; END = T['q4'] + D['q4'] + 1.0
+    assert T['q3'] + D['q3'] < T['q4'], (T, D)
     NM = []; [NM.append(r[1]) for r in R if r[1] not in NM]; T['NM'] = NM
     P0 = [(32400, 0)] + [(r[0], i + 1) for i, r in enumerate(R)] + [(55800, len(R))]
     vt = lambda s, i: T['GO'] + (RUN - .9) * (.4 * (s - 32400) / 23400 + .6 * i / len(R))
@@ -95,7 +105,7 @@ elif NAME == 'vs':
         if e[1] == 'b': add(sfx, tone(nt(64 - e[2]), .2, .07, .4), e[0], .35)
         else: f = nt(83 + [0, 2, 4, 5, 7, 9, 11, 12][ns % 8]); ns += 1; add(sfx, tone(f, .4, .12, .3), e[0], .3); add(sfx, tone(f * 1.335, .5, .16, .3), e[0] + .07, .32); add(sfx, tone(2600, .1, .02, .5), e[0] + .55, .3)
     add(sfx, sweep(330, 180, .5, .25), T['e2'] + 1.6, .5); [add(sfx, tone(f, .6, .22, .2), T['e6'] + i * .08, .3) for i, f in enumerate((523, 659, 784, 1047))]
-elif NAME == 'day':
+elif NAME in ('day', 'day2'):
     song(0, T['GO'], 84, [[57, 60, 64], [53, 57, 60]], [0, 1, 2, 1, 0, 1, 2, 1], .3, .5, .1); song(T['GO'], END, 124, [[60, 64, 67], [57, 60, 64], [65, 69, 72], [67, 71, 74]], [0, 2, 1, 2, 3, 2, 1, 2], .3, .16, .2)
     add(sfx, sweep(420, 150, .7, .35), .25, .5); [add(sfx, tone(f, .5, .2, .3), T['GO'] - .1 + i * .12, .3) for i, f in enumerate((784, 1047))]
     for i, e in enumerate(T['S']): f = nt(79 + [0, 2, 4, 7, 9, 12, 9, 7][i % 8]); add(sfx, tone(f, .3, .08, .3), e[0], .17); add(sfx, tone(f * 1.335, .35, .1, .3), e[0] + .06, .15)
