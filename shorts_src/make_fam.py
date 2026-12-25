@@ -12,7 +12,7 @@ SC = [('m','형 나 주식 물렸어','.9','오후 6:12',dict(rd=[1.75,2.35,2.95
  ('딸','아빠 여기 가족방인데','.75','오후 6:13'),('m','아 해킹당했나 봐','1.35',''),('엄마','해킹범이 우리 집 사정을 잘 아네','1.0',''),
  ('m','친구 얘기야 친구!!!','1.45',''),('딸','아빠 친구 없잖아','.95','오후 6:14',dict(hit=1)),('엄마','통장 들고 거실로 나와','1.5','',dict(hit=1)),
  ('m','여보 이건 장기투자야','1.5',''),('엄마','당신도 오늘부터 거실에 장기투숙이야','1.2','오후 6:15',dict(hit=1)),
- ('딸','옆집 차곡이는 11월에 <mark>4,977,296원</mark> 벌었대','1.9',''),('엄마','뭘 해서??','1.7',''),('딸','82종목을 조금씩 사고팔았대. 그것도 알아서','1.1','오후 6:16'),
+ ('딸','옆집 차곡이는 11월에 <mark>5,636,368원</mark> 벌었대','1.9',''),('엄마','뭘 해서??','1.7',''),('딸','94종목을 조금씩 사고팔았대. 그것도 알아서','1.1','오후 6:16'),
  ('엄마','차곡이는 안방 쓰라 그래','2.2','',dict(hit=1)),('m','......','1.5','')]
 M = [dict(w='엄마', s='저녁 뭐 먹을까?', h='오후 6:10', t=-3), dict(w='딸', s='떡볶이!!', h='오후 6:11', t=-2)]; t = 0.0
 for x in SC:
@@ -51,7 +51,7 @@ h1{position:absolute;top:146px;width:100%;text-align:center;font-size:92px;font-
 .inp i{display:inline-block;width:4px;height:48px;background:#3b6cff;vertical-align:-9px;margin-left:3px}.inp s{width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 #c2{position:absolute;left:24px;right:24px;top:118px;z-index:4;background:#fff;color:#333a4d;border-radius:24px;padding:18px 28px;font-size:36px;line-height:1.4;font-weight:600;letter-spacing:-1px;opacity:0;box-shadow:0 8px 24px #0006}#c2 b{color:#e8323c}mark{background:none;color:#e8323c;font-weight:700}#ch .blink{transform-box:fill-box;transform-origin:center}#ch{position:absolute;left:150px;top:1552px}#cta{position:absolute;left:360px;top:1578px;font-size:62px;line-height:1.25;font-weight:900;letter-spacing:-2px;opacity:0}#cta b{color:#ffd83d}
 .m.rd q{font-size:52px;line-height:1;font-weight:900}.bar small{font-size:34px;color:#93a0c4;margin-left:-8px}.m p b{max-width:720px}</style></head><body><div id="v"><div class="chip">차곡이는?</div><h1><b>가족 단톡방</b>에<br>잘못 보냈다</h1><div class="cr" id="c1">웃자고 만든 가상 대화 · 설명용</div>
-<div class="ph"><div class="bar"><s></s>우리 가족 ❤️<small>4</small></div><div id="c2">📌 <b>실제 기록</b> · 11월 국내 계좌 5개 합계<br>판 주식에서 번 돈 (세금·수수료 뺌)<br>못 판 주식은 빠져 있어요 · 과거 결과</div><div class="ms" id="ms"><div id="in">ROWS</div></div><div class="inp"><div id="ty"></div><s id="sd"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 34V8M8 19 20 7l12 12" fill="none" stroke="#15171d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></s></div></div>
+<div class="ph"><div class="bar"><s></s>우리 가족 ❤️<small>4</small></div><div id="c2">📌 <b>실제 기록</b> · 11월 계좌 6개 합계 (미국 포함)<br>판 주식에서 번 돈 · 미국은 12/25 환율<br>못 판 주식은 빠져 있어요 · 과거 결과</div><div class="ms" id="ms"><div id="in">ROWS</div></div><div class="inp"><div id="ty"></div><s id="sd"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 34V8M8 19 20 7l12 12" fill="none" stroke="#15171d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></s></div></div>
 <div id="ch">CHAR</div><div id="cta">CTA</div></div><script>
 const M=MJ,END=EJ,BACK=BJ,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3),$=s=>document.querySelector(s),R=[...document.querySelectorAll('.m')];
 const CHO=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
