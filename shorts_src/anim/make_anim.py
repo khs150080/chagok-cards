@@ -2,17 +2,34 @@
 import os, json, subprocess, wave
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); VID = os.path.join(H, '..', '..', 'video'); NAME = os.environ['NAME']; W = os.path.join(H, 'work_' + NAME + ('_rl' if os.environ.get('VER') == 'rl' else '')); os.makedirs(W, exist_ok=True); SR = 44100
-P = {'dad': 'b', 'floor': 'c', 'vs': 'e', 'day': 'j', 'day2': 'q'}[NAME]; V = {k: v for k, v in json.load(open(H + '/voice.json')).items() if k[0] == P}; D = {}
+P = {'dad': 'b', 'floor': 'c', 'vs': 'e', 'day': 'j', 'day2': 'q', 'elev': 'u'}[NAME]; V = {k: v for k, v in json.load(open(H + '/voice.json')).items() if k[0] == P}; D = {}
 for k in V:
     f = f'{H}/voice/{k}.mp3'
     if os.path.exists(f):
-        subprocess.check_call(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', f, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ar', str(SR), '-ac', '1', f'{W}/{k}.wav'])
+        subprocess.check_call(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', f, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse' + (',atempo=1.13' if NAME == 'elev' else ''), '-ar', str(SR), '-ac', '1', f'{W}/{k}.wav'])
         D[k] = round(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{W}/{k}.wav'])), 3)
     else: D[k] = len(V[k][1]) * .13
 T = {}
 if NAME == 'dad':
     T['b0'] = .1; T['b1'] = T['b0'] + D['b0'] + .1; T['b2'] = T['b1'] + D['b1'] + .25; T['b3'] = T['b2'] + D['b2'] + 1.6; T['b4'] = T['b3'] + D['b3'] + .2; T['tr'] = T['b4'] + D['b4'] + .5; T['ba'] = T['tr'] + .35; T['n1'] = T['ba'] + D['ba'] + .35
     T['bb'] = T['n1'] + 1.0; T['swp'] = T['bb'] + D['bb'] + .1; T['m1'] = T['swp'] + 1.5; T['bc'] = T['m1'] + .3; ml = max(2.3, (D['bc'] + .5) / 2); T['m2'] = T['m1'] + ml; T['m3'] = T['m2'] + ml; T['bd'] = T['m3'] + .4; T['s6'] = T['m3'] + max(2.6, D['bd'] + 1.0); T['b8'] = T['s6'] + .4; END = T['b8'] + D['b8'] + 2.0
+elif NAME == 'elev':
+    # 10층(산 값)에서만 내리는 남자 vs 한 층(2%)만 올라도 내리는 차곡이. 한 층 = 2%. 내려가며 층에 닿으면 타고(매수), 한 층 오르면 내린다(매도)
+    t = .05
+    for k, gap in [('u1', .3), ('u2', .55), ('u3', .5), ('u4', .3), ('u5', .45), ('u6', 1.0), ('u7', .25), ('u8', 1.25), ('u9', 2.9)]: T[k] = round(t, 3); t += D[k] + gap
+    END = t; K = [[0, 10], [T['u1'] + D['u1'] - .35, 10], [T['u2'] + 1.5, 7]]; E = []
+    K += [[T['u3'] - .1, 9], [T['u3'] + D['u3'] + .15, 9], [T['u4'] + .75, 7]]
+    a, b = T['u4'] + .75, T['u6'] - .25; seq = [6, 7, 6, 5, 6, 7, 6, 7, 6, 7, 8, 7, 8]; step = (b - a) / len(seq); f = 7; on = []
+    for i, q in enumerate(seq):
+        x = a + step * (i + 1); K += [[round(x - step * .32, 3), q], [round(x, 3), q]]; x -= step * .32
+        if q < f: slot = 0 if not any(o[2] == 0 for o in on) else 1; on.append([x, q, slot])
+        else:
+            o = [o for o in on if o[1] == q - 1]
+            if o: on.remove(o[0]); E.append([round(o[0][0], 3), o[0][1], round(x, 3), o[0][2]])
+        f = q
+    E += [[round(o[0], 3), o[1], 1e9, o[2]] for o in on]
+    K += [[T['u6'] + 1.6, 6], [T['u7'] - .45, 7], [T['u7'] + D['u7'] * .45, 10], [T['u9'] + D['u9'] + .1, 10], [T['u9'] + D['u9'] + 1.0, 2.5], [END, 1.5]]
+    T.update(K=[[round(x, 3), y] for x, y in K], E=E); print('탄 층·내린 때', E)
 elif NAME == 'vs':
     # 위(평단가) vs 아래(차곡): 같은 값 · 같은 매수. 산 값 ×0.98 에 다음 칸, 산 값 ×1.02 에 그 칸만 매도 (칸마다 10주)
     t = .15
@@ -105,6 +122,18 @@ elif NAME == 'vs':
         if e[1] == 'b': add(sfx, tone(nt(64 - e[2]), .2, .07, .4), e[0], .35)
         else: f = nt(83 + [0, 2, 4, 5, 7, 9, 11, 12][ns % 8]); ns += 1; add(sfx, tone(f, .4, .12, .3), e[0], .3); add(sfx, tone(f * 1.335, .5, .16, .3), e[0] + .07, .32); add(sfx, tone(2600, .1, .02, .5), e[0] + .55, .3)
     add(sfx, sweep(330, 180, .5, .25), T['e2'] + 1.6, .5); [add(sfx, tone(f, .6, .22, .2), T['e6'] + i * .08, .3) for i, f in enumerate((523, 659, 784, 1047))]
+elif NAME == 'elev':
+    ding = lambda t, g=.4: (add(sfx, tone(1319, .7, .25, .2), t, g), add(sfx, tone(1047, .9, .35, .2), t + .22, g))
+    ding(0); ding(T['u3'] - .1); ding(T['u7'] + D['u7'] * .45, .6); K = T['K']
+    for (t0, a), (t1, b) in zip(K, K[1:]):
+        if b < a - 1: add(sfx, sweep(300, 120, min(.9, t1 - t0), .6), t0, .4)
+    add(sfx, sweep(900, 90, 1.3, 1.0), T['u9'] + D['u9'] + .1, .9); add(sfx, thud(), T['u9'] + D['u9'] + .05, 1.2)
+    for i, e in enumerate(T['E']):
+        add(sfx, sweep(420, 620, .14, .08), e[0], .35)
+        if e[2] < 1e8: f = nt(83 + [0, 2, 4, 5, 7, 9, 11, 12][i % 8]); add(sfx, tone(f, .4, .12, .3), e[2], .4); add(sfx, tone(f * 1.335, .5, .16, .3), e[2] + .07, .42)
+    for i, f in enumerate((523, 659, 784, 1047, 1319)): add(sfx, tone(f, .7, .25, .2), T['u7'] + D['u7'] * .45 + .3 + i * .07, .3)
+    import sys; sys.path.insert(0, H + '/../music'); from bed import bed
+    mus = bed('happy', END, [(0, T['u3'] - .1, .75, '테이프'), (T['u4'] - .15, T['u6'] - .2, 1.15, '테이프'), (T['u7'] - .4, T['u8'] - .1, 1.2, '테이프'), (T['u9'] + D['u9'] + .15, END, 1.2, '페이드')]).mean(0)[:N] * 1.7
 elif NAME in ('day', 'day2'):
     song(0, T['GO'], 84, [[57, 60, 64], [53, 57, 60]], [0, 1, 2, 1, 0, 1, 2, 1], .3, .5, .1); song(T['GO'], END, 124, [[60, 64, 67], [57, 60, 64], [65, 69, 72], [67, 71, 74]], [0, 2, 1, 2, 3, 2, 1, 2], .3, .16, .2)
     add(sfx, sweep(420, 150, .7, .35), .25, .5); [add(sfx, tone(f, .5, .2, .3), T['GO'] - .1 + i * .12, .3) for i, f in enumerate((784, 1047))]
