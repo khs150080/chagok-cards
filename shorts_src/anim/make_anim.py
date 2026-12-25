@@ -36,8 +36,8 @@ elif NAME == 'vs':
         x += dt
     T.update(K=K, E=E, PT=PT, L=L); print('판 횟수', sum(e[1] == 's' for e in E), '번 돈', sum(e[3] for e in E), '평단가', AV, '남은 칸', [n + 1 for n in hold]); print(E)
 elif NAME == 'day':
-    # 실제 하루(차곡1+2 매도 기록)를 줄여서 돌린다: 시계 4 : 매도 6 비율로 섞어, 판 게 없는 시간은 빨리 감는다
-    R = json.load(open(H + '/day1106.json')); T['j1'] = .15; T['j2'] = T['j1'] + D['j1'] + .3; T['GO'] = T['j2'] + D['j2'] * .55; RUN = 20.0; T['FIN'] = T['GO'] + RUN
+    # 실제 하루(국내 5계좌 매도 기록)를 줄여서 돌린다: 시계 4 : 매도 6 비율로 섞어, 판 게 없는 시간은 빨리 감는다
+    R = json.load(open(H + '/day1106.json')); T['j1'] = .15; T['j2'] = T['j1'] + D['j1'] + .3; T['GO'] = T['j2'] + D['j2'] * .55; RUN = 22.0; T['FIN'] = T['GO'] + RUN
     T['j3'] = T['j2'] + D['j2'] + 1.2; T['j4'] = T['j3'] + D['j3'] + .5; T['j5'] = T['j4'] + D['j4'] + 1.6; T['j6'] = T['FIN'] + .1; T['j7'] = T['j6'] + D['j6'] + .5; END = T['j7'] + D['j7'] + 1.4
     assert T['j5'] + D['j5'] < T['FIN'], (T, D)
     NM = []; [NM.append(r[1]) for r in R if r[1] not in NM]; T['NM'] = NM
@@ -98,7 +98,7 @@ elif NAME == 'vs':
 elif NAME == 'day':
     song(0, T['GO'], 84, [[57, 60, 64], [53, 57, 60]], [0, 1, 2, 1, 0, 1, 2, 1], .3, .5, .1); song(T['GO'], END, 124, [[60, 64, 67], [57, 60, 64], [65, 69, 72], [67, 71, 74]], [0, 2, 1, 2, 3, 2, 1, 2], .3, .16, .2)
     add(sfx, sweep(420, 150, .7, .35), .25, .5); [add(sfx, tone(f, .5, .2, .3), T['GO'] - .1 + i * .12, .3) for i, f in enumerate((784, 1047))]
-    for i, e in enumerate(T['S']): f = nt(79 + [0, 2, 4, 7, 9, 12, 9, 7][i % 8]); add(sfx, tone(f, .3, .08, .3), e[0], .22); add(sfx, tone(f * 1.335, .35, .1, .3), e[0] + .06, .2)
+    for i, e in enumerate(T['S']): f = nt(79 + [0, 2, 4, 7, 9, 12, 9, 7][i % 8]); add(sfx, tone(f, .3, .08, .3), e[0], .17); add(sfx, tone(f * 1.335, .35, .1, .3), e[0] + .06, .15)
     [add(sfx, tone(f, .8, .3, .2), T['FIN'] + i * .08, .32) for i, f in enumerate((523, 659, 784, 1047))]
 else:
     song(0, END, 116, [[60, 64, 67], [57, 60, 64], [65, 69, 72], [67, 71, 74]], [0, 2, 1, 2, 3, 2, 1, 2], .32, .16, .2)
