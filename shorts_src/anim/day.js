@@ -29,10 +29,10 @@ function draw(t){const c=clock(t),run=t>=GO,done=SL.filter(s=>s[0]<=t),sum=done.
  // 차곡이
  const face=t<j2?'worry':t>FIN?'joy':'smile',hop=last<.3?Math.sin(last/.3*Math.PI)*14:0;
  if(t>=FIN+.3){for(let i=0;i<16;i++){const z=((t-FIN)*.55+i*.137)%1;r+=coin(60+(i*173)%960,-60+z*1500,.8,Math.cos(z*14+i))}}
- const big=t<GO-.05;if(big){const o=1-sg(t,GO-.5,GO-.05),dn=eio(sg(t,GO-.5,GO))*900,hk=t<j2-.1;r+=rc(0,430,1080,1330,'#0a1433',0,`opacity="${.9*o}"`)+g(`translate(0 ${dn})`,
+ const big=t<GO-.05;if(big){const o=1-sg(t,GO-.5,GO-.05),dn=eio(sg(t,GO-.5,GO))*900,hk=t<j2-.1;r+=rc(0,430,1080,1330,'#0a1433',0,`opacity="${.9*o}"`);if(hk)for(let i=0;i<12;i++){const z=(t*.5+i*.137+.3)%1;r+=coin(60+(i*173)%960,440+z*1250,.8*(z<.05?z*20:1),Math.cos(z*14+i))}r+=g(`translate(0 ${dn})`,
   (hk?rc(60,470,960,360,'#fff',56,`stroke="${GOLD}" stroke-width="12"`)+tx(540,560,'그날 차곡이가 번 돈',58,'#5a2a2a')+g(`translate(540 740) scale(${1+.03*Math.sin(t*6)})`,tx(0,0,`+${won(TOT)}원`,152,RED))+tx(540,802,'판 주식에서 번 돈 · 못 판 주식은 뺌',34,'#6b7690'):bub(560,850,540,650,['9시부터','돌려 볼게요!'],(t-j2-.05)/.3,{z:84}))
   +[0,1,2,3,4,5,6,7].map(i=>{const q=Math.floor(i/2),x=540+(i%2?1:-1)*(355+(q%2)*105),n=9-q*2;let k='';for(let m=0;m<n;m++)k+=g(`translate(${x} ${1500+Math.floor(q/2)*60-m*24}) scale(1.2 1.7)`,el(0,7,40,11,'#c98500')+rc(-40,0,80,7,'#c98500')+el(0,0,40,11,'#ffd54a')+el(0,0,29,7,'#ffc02e'));return k}).join('')
-  +chagok(540,1560-(hk?Math.abs(Math.sin(t*5))*22:0),3.9,{t,n:4,face:hk?'joy':'smile',lx:Math.sin(t*2)}));if(hk)for(let i=0;i<12;i++){const z=(t*.5+i*.137+.3)%1;r+=coin(60+(i*173)%960,440+z*1250,.8*(z<.05?z*20:1),Math.cos(z*14+i))}}
+  +chagok(540,1560-(hk?Math.abs(Math.sin(t*5))*22:0),3.9,{t,n:4,face:hk?'joy':'smile',lx:Math.sin(t*2)}));}
  if(t>=j7-.05){r+=rc(0,470,1080,920,'#0a1433',0,`opacity="${.78*eo((t-j7)/.4)}"`)+chagok(540,1330,3.6,{t,n:5,face:'joy'})+bub(560,770,540,590,['못 판 칸은 기다리고,','여러분은 뭐 하셨어요?'],(t-j7-.2)/.35,{z:66})}
  r+=tx(540,1862,'실제 계좌 5개 합계(국내) · 못 판 주식은 뺀 숫자 · 종목 추천 아님 · 미래 수익 보장 아님',27,'#c3cdf0','style="font-weight:700"');
  return r}
