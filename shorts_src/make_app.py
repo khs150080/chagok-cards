@@ -110,7 +110,7 @@ for m in M:
     for a, b, x, k in m.get('typ', []):
         q = a
         while q < b: click(q, .28 if k > 0 else .2); q += .085 + rng.random() * .05 if k > 0 else .08
-dk = 1 - .45 * np.minimum(1, np.convolve(np.abs(voc), np.ones(4410) / 4410, 'same') / .04); BG = BG[:, :N]; mix = np.tanh(BG * .34 * duck(voc) + sfx * .2 + voc * 1.7); mix = mix / np.max(np.abs(mix)) * .92
+dk = 1 - .45 * np.minimum(1, np.convolve(np.abs(voc), np.ones(4410) / 4410, 'same') / .04); BG = BG[:, :N]; mix = np.tanh(BG * .5 * duck(voc) + sfx * .2 + voc * 1.7); mix = mix / np.max(np.abs(mix)) * .92
 w = wave.open(WORK + '/a.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix.T * 32767).astype('<i2').tobytes()); w.close()
 MP4 = os.path.join(OUT, f'chagok_{"reel_" if VER == "rl" else ""}{EP}.mp4')
 subprocess.check_call(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-framerate', '30', '-i', FR + '/%05d.jpg', '-i', WORK + '/a.wav', '-vf', 'scale=out_range=tv,format=yuv420p', '-color_range', 'tv', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-g', '30', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', MP4]); print('완성', MP4)
