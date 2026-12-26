@@ -1,0 +1,60 @@
+# 새 쇼츠 묶음 · NAME=cliff|king|oly|trans [VER=rl] [CHECK=0,1,..] [AUDIO=1] python make_mix.py
+import os, sys, json, subprocess, wave
+import numpy as np
+H = os.path.dirname(os.path.abspath(__file__)); VID = os.path.join(H, '..', '..', 'video'); NAME = os.environ['NAME']; W = os.path.join(H, 'work_' + NAME + ('_rl' if os.environ.get('VER') == 'rl' else '')); os.makedirs(W, exist_ok=True); SR = 44100
+P = {'cliff': 'G', 'king': 'K', 'oly': 'O', 'trans': 'R'}[NAME]; V = {k: v for k, v in json.load(open(H + '/voice.json')).items() if k[0] == P and k != 'R1'}; D = {}; SP = {'oly': 1.24, 'trans': 1.16}.get(NAME, 1.15)
+for k in V:
+    subprocess.check_call(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', f'{H}/voice/{k}.mp3', '-af', f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo={SP}', '-ar', str(SR), '-ac', '1', f'{W}/{k}.wav'])
+    D[k] = round(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{W}/{k}.wav'])), 3)
+GAP = {'cliff': [.15, .45, .15, .3, .15, .45, .5, 2.4], 'king': [.45, .5, .5, .15, .8, .35, .5, .35, .7, 2.6], 'oly': [.2, .25, .3, .35, .25, .5, .4, .3, 2.5], 'trans': [.1, .4, .1, .4, .1, .5, .1, .45, .15, .45, .1, 2.4]}[NAME]
+T = {}; t = .05
+for k, gp in zip(V, GAP): T[k] = round(t, 3); t += D[k] + gp
+END = t
+if NAME == 'cliff':
+    h = [x for x in json.load(open(H + '/journey_1224.json')) if x[0] >= '2026-09-23']; b = 100 + h[0][3]; T['H'] = [[x[0], round(((100 + x[3]) / b - 1) * 100, 2), x[1]] for x in h]; T['LOW'] = min(range(len(h)), key=lambda i: h[i][3])
+F = os.path.join(VID, 'node_modules/pretendard/dist/web/static/woff2')
+defs = '<linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2f6b"/><stop offset="1" stop-color="#0b1533"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#ffe9b0"/></linearGradient>'
+html = f'''<!doctype html><meta charset="utf-8"><style>@font-face{{font-family:P;src:url(file://{F}/Pretendard-Black.woff2);font-weight:900}}@font-face{{font-family:P;src:url(file://{F}/Pretendard-Bold.woff2);font-weight:700}}body{{margin:0}}svg{{display:block}}text{{font-family:P,"Noto Color Emoji",sans-serif;white-space:pre}}</style><body><div style="font-family:P;font-weight:900;position:absolute;opacity:0">가<b style="font-weight:700">나</b></div><svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs>{defs}</defs><g id="s"></g></svg><script>const T={json.dumps(T)},D={json.dumps(D)},END={END},VER={json.dumps(os.environ.get('VER','yt'))};</script><script>{open(H + '/lib.js').read()}{open(H + '/lib2.js').read()}{open(f'{H}/{NAME}.js').read()}render(0)</script>'''
+PG = W + '/page.html'; open(PG, 'w').write(html); print(NAME, '길이', round(END, 2), {k: v for k, v in T.items() if isinstance(v, float)})
+env = dict(os.environ, NODE_PATH=VID + '/node_modules'); ck = os.environ.get('CHECK')
+if ck: subprocess.check_call(['node', H + '/../sshot.cjs', PG, W + '/s', '0', ck], env=env); raise SystemExit
+sys.path.insert(0, H + '/../music'); from bed import bed
+N = int(SR * END); sfx = np.zeros(N); voc = np.zeros(N); rng = np.random.default_rng(3); e = lambda k, f=1: T[k] + D[k] * f
+def add(b, s, t, g=1.0):
+    i = max(0, int(t * SR)); j = min(N, i + len(s))
+    if i < N and j > i: b[i:j] += s[:j - i] * g
+def tone(f, d, dec, h=.0): x = np.arange(int(d * SR)) / SR; return (np.sin(2 * np.pi * f * x) + h * np.sin(4 * np.pi * f * x)) * np.minimum(1, x / .006) * np.exp(-x / dec)
+def sweep(a, b, d, dec): n = int(d * SR); x = np.arange(n) / SR; return np.sin(2 * np.pi * np.cumsum(np.linspace(a, b, n)) / SR) * np.exp(-x / dec)
+def whoosh(d): n = int(d * SR); x = np.convolve(rng.standard_normal(n), np.ones(24) / 24, 'same'); return x * np.sin(np.linspace(0, np.pi, n)) ** 2
+def crowd(d): n = int(d * SR); x = np.convolve(rng.standard_normal(n), np.ones(9) / 9, 'same'); return x * np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / (SR * .25))
+thud = lambda: sweep(150, 45, .4, .12) * 1.3
+nt = lambda m: 440 * 2 ** ((m - 69) / 12)
+def cash(t, i=0, g=.4): f = nt(83 + [0, 2, 4, 5, 7, 9, 11, 12][i % 8]); add(sfx, tone(f, .4, .12, .3), t, g); add(sfx, tone(f * 1.335, .5, .16, .3), t + .07, g)
+def fan(t, g=.32): [add(sfx, tone(f, .7, .25, .2), t + i * .07, g) for i, f in enumerate((523, 659, 784, 1047, 1319))]
+def sad(t): [add(sfx, tone(nt(m), .5, .3, .3), t + i * .26, .38) for i, m in enumerate((62, 61, 60, 59))]
+if NAME == 'cliff':
+    add(sfx, sweep(1100, 120, T['G2'] + .3, 2.0), 0, .4); [add(sfx, thud(), T['G2'] + .25 + i * .09, .8) for i in range(6)]; add(sfx, sweep(300, 900, .5, .4), T['G3'] + .15, .3); fan(T['G4'], .3)
+    a, b = T['G3'] + .2, e('G6', .55); n = len(T['H']); [cash(a + (b - a) * i / (n - 1), i // 5, .22) for i in range(4, n, 5) if a + (b - a) * i / (n - 1) > T['G4']]; fan(b); fan(e('G8') + .35)
+    S = [(0, T['G2'] + .2, .9, '테이프'), (T['G4'], T['G8'] - .1, 1.2, '테이프'), (e('G8') + .35, END, 1.2, '페이드')]; M = 'happy'
+elif NAME == 'king':
+    add(sfx, thud(), .5, 1.2); add(sfx, thud(), e('K1', .75), .9); [add(sfx, whoosh(.18), e('K2', .35) + i * .28, 2.2) for i in range(4)]; fan(T['K3'] + .5, .3); add(sfx, sweep(300, 900, .7, .5), T['K4'], .3); add(sfx, sweep(900, 90, 1.0, .8), T['K5'] - .1, .6); sad(T['K5'] + .15)
+    a, b = T['K6'] + D['K6'] * .3, T['K7'] - .1; [cash(a + (b - a) * (i + .9) / 4, i) for i in range(4)]; fan(e('K7', .6)); add(sfx, tone(880, .3, .1), T['K8'], .3)
+    [add(sfx, whoosh(.14), T['K10'] + i * .13, 2.4) for i in range(int((D['K10'] + .3) / .13))]; fan(e('K10') + .55)
+    S = [(0, T['K5'] - .1, .75, '테이프'), (T['K6'], T['K9'] - .1, 1.15, '테이프'), (T['K10'] - .1, END, 1.2, '페이드')]; M = 'funky'
+elif NAME == 'oly':
+    add(sfx, crowd(END - .1), 0, .16); add(sfx, crowd(1.8), 0, .35); add(sfx, thud(), e('O3', .55), 1.3); [add(sfx, tone(2600, .5, .3, .4), e('O4', .5) + i * .16, .3) for i in (0, 1)]
+    a, b = T['O5'] + D['O5'] * .3, T['O7'] - .3; [cash(a + (b - a) * (i + .5) / 9, i, .35) for i in range(9)]; fan(e('O6', .45)); fan(T['O7'] + .2); add(sfx, crowd(2.4), T['O7'], .4); sad(e('O9') + .02); fan(e('O9') + .75)
+    S = [(0, T['O8'] - .1, 1.05, '테이프'), (e('O9') + .6, END, 1.2, '페이드')]; M = 'funky'
+else:
+    for k in ('R3', 'R5', 'R7', 'R9', 'R13'): add(sfx, thud(), T[k] - .02, 1.1); add(sfx, tone(1568, .4, .1, .3), T[k] + .02, .25)
+    for k in ('R2', 'R4', 'R6', 'R8', 'R10', 'R12'): add(sfx, whoosh(.25), T[k] - .14, 1.8)
+    add(sfx, sweep(200, 60, .8, .5), e('R7', .5), .8); [cash(T['R10'] + D['R10'] * i / 6, i, .3) for i in range(6)]; [add(sfx, tone(700, .16, .1, .5), T['R11'] + i * .2, .3) for i in range(3)]; fan(e('R11', .6)); fan(e('R13') + .5)
+    S = [(0, T['R7'] - .05, 1.0, '컷'), (T['R8'] - .15, T['R11'] - .1, 1.1, '테이프'), (T['R12'] - .15, END, 1.15, '페이드')]; M = 'happy'
+mus = bed(M, END, S).mean(0)[:N] * 1.7
+for k in V: w = wave.open(f'{W}/{k}.wav'); x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float) / 32767; add(voc, x / max(.05, np.sqrt(np.mean(x ** 2))) * .13, T[k])
+en = np.convolve(np.abs(voc), np.ones(4410) / 4410, 'same'); du = 1 - .5 * np.minimum(1, en / .04); fade = np.minimum(1, (END - np.arange(N) / SR) / .7)
+m = np.tanh((mus * .42 * du + sfx * .45) * fade + voc * 1.5); m = m / np.max(np.abs(m)) * .95
+w = wave.open(W + '/a.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32767).astype('<i2').tobytes()); w.close()
+if os.environ.get('AUDIO'): raise SystemExit
+subprocess.check_call(['node', H + '/film.cjs', PG, W + '/v.mp4', str(END)], env=env)
+OUT = os.environ.get('OUT', W + f'/chagok_{NAME}.mp4'); subprocess.check_call(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-i', W + '/v.mp4', '-i', W + '/a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', OUT]); print('완성', OUT)
