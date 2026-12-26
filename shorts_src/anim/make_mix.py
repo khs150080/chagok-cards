@@ -2,11 +2,11 @@
 import os, sys, json, subprocess, wave
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); VID = os.path.join(H, '..', '..', 'video'); NAME = os.environ['NAME']; W = os.path.join(H, 'work_' + NAME + ('_rl' if os.environ.get('VER') == 'rl' else '')); os.makedirs(W, exist_ok=True); SR = 44100
-P = {'cliff': 'G', 'king': 'K', 'oly': 'O', 'trans': 'R'}[NAME]; V = {k: v for k, v in json.load(open(H + '/voice.json')).items() if k[0] == P and k != 'R1'}; D = {}; SP = {'oly': 1.24, 'trans': 1.16}.get(NAME, 1.15)
+P = {'cliff': 'G', 'king': 'K', 'oly': 'O', 'trans': 'R', 'sub': 'S', 'box': 'X'}[NAME]; V = {k: v for k, v in json.load(open(H + '/voice.json')).items() if k[0] == P and k != 'R1'}; D = {}; SP = {'oly': 1.24, 'trans': 1.16, 'box': 1.24, 'sub': 1.24}.get(NAME, 1.15)
 for k in V:
     subprocess.check_call(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', f'{H}/voice/{k}.mp3', '-af', f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo={SP}', '-ar', str(SR), '-ac', '1', f'{W}/{k}.wav'])
     D[k] = round(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{W}/{k}.wav'])), 3)
-GAP = {'cliff': [.15, .45, .15, .3, .15, .45, .5, 2.4], 'king': [.45, .5, .5, .15, .8, .35, .5, .35, .7, 2.6], 'oly': [.2, .25, .3, .35, .25, .5, .4, .3, 2.5], 'trans': [.1, .4, .1, .4, .1, .5, .1, .45, .15, .45, .1, 2.4]}[NAME]
+GAP = {'cliff': [.15, .45, .15, .3, .15, .45, .5, 2.4], 'king': [.45, .5, .5, .15, .8, .35, .5, .35, .7, 2.6], 'oly': [.2, .25, .3, .35, .25, .5, .4, .3, 2.5], 'trans': [.1, .4, .1, .4, .1, .5, .1, .45, .15, .45, .1, 2.4], 'sub': [.15, .5, .35, .3, .5, .75, .5, .3, .5, 2.5], 'box': [.35, .55, .4, .55, .45, .3, .6, .3, .5, 2.5]}[NAME]
 T = {}; t = .05
 for k, gp in zip(V, GAP): T[k] = round(t, 3); t += D[k] + gp
 END = t
@@ -45,6 +45,19 @@ elif NAME == 'oly':
     add(sfx, crowd(END - .1), 0, .16); add(sfx, crowd(1.8), 0, .35); add(sfx, thud(), e('O3', .55), 1.3); [add(sfx, tone(2600, .5, .3, .4), e('O4', .5) + i * .16, .3) for i in (0, 1)]
     a, b = T['O5'] + D['O5'] * .3, T['O7'] - .3; [cash(a + (b - a) * (i + .5) / 9, i, .35) for i in range(9)]; fan(e('O6', .45)); fan(T['O7'] + .2); add(sfx, crowd(2.4), T['O7'], .4); sad(e('O9') + .02); fan(e('O9') + .75)
     S = [(0, T['O8'] - .1, 1.05, '테이프'), (e('O9') + .6, END, 1.2, '페이드')]; M = 'funky'
+elif NAME == 'sub':
+    ding = lambda t: [add(sfx, tone(f, .6, .3, .2), t + i * .2, .3) for i, f in enumerate((784, 988, 1175))]
+    for k in ('S1', 'S3', 'S6', 'S10'): ding(max(0, T[k] - .35))
+    add(sfx, thud(), e('S2', .35), 1.1); add(sfx, whoosh(.7), T['S3'] - .6, 1.6); add(sfx, sweep(500, 110, 2.2, 1.6), T['S5'], .4); fan(T['S6'] + .2); sad(T['S7'] - .1)
+    a, b = T['S8'] + D['S8'] * .22, T['S9'] - .05; [cash(a + (b - a) * (i + .65) / 5, i, .42) for i in range(5)]; fan(e('S9', .6)); [add(sfx, whoosh(.2), T['S10'] + i * .3, 1.0) for i in range(8)]; fan(e('S10') + .5)
+    S = [(0, T['S7'] - .15, .9, '테이프'), (T['S8'] - .1, T['S10'] - .4, 1.2, '테이프'), (T['S10'], END, 1.1, '페이드')]; M = 'happy'
+elif NAME == 'box':
+    bell = lambda t: [add(sfx, tone(1760, .9, .3, .6), t + i * .16, .3) for i in range(3)]
+    H_ = [e('X4', .18)] + [e('X5', f) for f in (.12, .45, .78)] + [e('X6', f) for f in (.18, .32, .46, .6, .74, .88)]
+    add(sfx, thud(), .42, 1.6); add(sfx, whoosh(.3), .15, 2); add(sfx, crowd(END - .1), 0, .14); bell(T['X3'] - .05)
+    for i, h in enumerate(H_): add(sfx, thud(), h, 1.2); add(sfx, whoosh(.16), h - .14, 1.8); cash(h + .1, i, .4)
+    fan(T['X7'] + .1, .4); fan(e('X10') + .5)
+    S = [(0, T['X2'] + .1, 1.0, '테이프'), (T['X3'], T['X8'] - .15, 1.2, '테이프'), (e('X9') + .1, END, 1.1, '페이드')]; M = 'funky'
 else:
     for k in ('R3', 'R5', 'R7', 'R9', 'R13'): add(sfx, thud(), T[k] - .02, 1.1); add(sfx, tone(1568, .4, .1, .3), T[k] + .02, .25)
     for k in ('R2', 'R4', 'R6', 'R8', 'R10', 'R12'): add(sfx, whoosh(.25), T[k] - .14, 1.8)
