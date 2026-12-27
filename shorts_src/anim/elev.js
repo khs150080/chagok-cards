@@ -49,7 +49,7 @@ function draw(t){const f=fl(t),fall=t>u9+D.u9+.1,z=1+.05*sg(t,u6,u6+2)*(1-sg(t,u
  let s=SUB[0];for(const q of SUB)if(t>=ST(q[0])-.05)s=q;const big=s[0]==='u5b',k=eo((t-ST(s[0])+.05)/.2);
  r+=rc(0,1452,1080,468,'#0f1833');
  if(!fall)r+=g(`translate(540 ${1560+(1-k)*16})`,tx(0,0,s[1],62)+tx(0,big?96:84,s[2],big?100:74,'#ffe14a'),t<.1?1:k);
- if(t>u5-.05&&t<u6-.05)r+=tx(540,1728,'실제 기록 · 11월 계좌 6개 합계(미국 포함 · 12/25 환율)',32,'#c9d4f2','style="font-weight:700"')+tx(540,1774,'못 판 주식은 빠져 있어요 · 과거 결과이며 미래 수익을 보장하지 않아요',32,'#c9d4f2','style="font-weight:700"');
+ if(t>u5-.05&&t<u6-.05)r+=tx(540,1728,'실제 기록 · 11월 실제 계좌 합계(미국 포함 · 12/25 환율)',32,'#c9d4f2','style="font-weight:700"')+tx(540,1774,'못 판 주식은 빠져 있어요 · 과거 결과이며 미래 수익을 보장하지 않아요',32,'#c9d4f2','style="font-weight:700"');
  else r+=tx(540,1774,'웃자고 만든 이야기 · 한 층 = 2% · 차곡이도 못 판 주식은 들고 있어요',30,'#aebbe0','style="font-weight:700"');
  if(fall){const q=spr((t-u9-D.u9-.5)/.4);r+=chagok(230,1690,.95*q,{t,n:3,face:'joy'})+g(`translate(620 1570) scale(${q})`,VER==='rl'?tx(0,0,'모의계좌가 궁금하면',60)+tx(0,84,"댓글에 '차곡'",80,'#ffe14a'):tx(0,0,'차곡이가 궁금하면',60)+tx(0,84,'구독 · 좋아요',80,'#ffe14a'))}
  return r}
