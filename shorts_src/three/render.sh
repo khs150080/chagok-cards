@@ -1,0 +1,2 @@
+cd /home/claude/t3; V=${1:-yt}; VER=$V python3 build.py; N=$(python3 -c "import json;print(round(json.load(open('tm.json'))['END']*30))"); M=$((N*52/100)); node film.cjs 0 $M w/p1.mp4 & node film.cjs $M $N w/p2.mp4 & wait
+printf "file p1.mp4\nfile p2.mp4\n" > w/l.txt; ffmpeg -nostdin -y -loglevel error -f concat -i w/l.txt -i w/a.wav -c:v copy -af loudnorm=I=-14:TP=-1.5 -ar 44100 -c:a aac -b:a 192k -shortest -movflags +faststart b01_$V.mp4 && echo DONE
