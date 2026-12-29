@@ -1,4 +1,4 @@
-// 차곡의 여정 그래프 (홈페이지와 같은 값 · 미국 계좌까지 더한 값, 글자로는 적지 않음: 형님 12/29) — 그 매매일지 날짜의 종가까지만 그린다. 12/29 형님 지시
+// 차곡의 여정 그래프 (홈페이지와 같은 값) — 그 매매일지 날짜의 종가까지만 그린다
 const RED = '#ff5a52', GRN = '#34d399', KOS = '#94a3b8';
 const API = 'https://chagok-6.lovable.app/chagok-journey';
 export async function journeyHist(day) {
