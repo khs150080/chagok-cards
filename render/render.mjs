@@ -2,6 +2,7 @@
 // 저장 위치: ig/<sid>/<n>.jpg  (이미 있으면 건너뜀)
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+import { journeyHist, journeyCardBody, journeyWide } from './journey.mjs';
 const API = 'https://script.google.com/macros/s/AKfycbyoSxeXz2-XHMzk4YYkIwPLAM_nZSqPbUYqLuSytScEZGNHgh3JUYdxL_wczSq2qv1b/exec?ch=insta';
 const D = fs.readFileSync(new URL('./wordmark.d', import.meta.url), 'utf8').trim();
 const RED = '#e01b24', BLUE = '#3f7be0';
@@ -75,6 +76,7 @@ function cardHtml(c, i, n, kicker) {
     const colsHtml = Array.from({ length: cols }, (_, k) => `<div style="flex:1;min-width:0">${all.slice(k * per, (k + 1) * per).map((r, i) => cell(r, c.total && k * per + i === n - 1)).join('')}</div>`).join('');
     return `<div class="c light">${top(c.label || '')}<h2>${esc(c.h)}</h2><div style="display:flex;gap:${cols > 1 ? 40 : 0}px">${colsHtml}</div>${c.note ? `<div class="foot">${esc(c.note)}</div>` : ''}${pg}</div>`;
   }
+  if (c.t === 'journey') return `<div class="c dark">${top(kicker)}${journeyCardBody(c.hist)}${pg}</div>`;   // 12/29 형님: 두 번째 카드 = 차곡의 여정
   if (c.t === 'bs') return bsCard(c, pg, top);
   if (c.t === 'text') return `<div class="c light">${top(c.label || '')}<h2>${esc(c.h)}</h2><div class="p">${color(c.p)}</div>${pg}</div>`;
   return `<div class="c dark" style="justify-content:center;align-items:center;text-align:center">${wm(120, RED)}<div style="font-size:48px;font-weight:800;margin-top:44px;line-height:1.5">차곡차곡 번 돈을,<br>차곡차곡 매일 쌓습니다</div><div style="display:inline-block;background:${RED};color:#fff;font-size:40px;font-weight:800;border-radius:999px;padding:22px 44px;margin-top:50px">프로필 링크에서 더 보기</div><div class="foot" style="position:absolute;bottom:120px;left:84px;right:84px;margin:0;padding:0">과거 결과이며 미래 수익을 보장하지 않습니다. 주식 투자는 원금 손실이 발생할 수 있습니다.</div>${pg}</div>`;
@@ -88,11 +90,18 @@ for (const it of items) {
   const spec = JSON.parse(it.html);
   const dir = `ig/${spec.sid}`;
   if (fs.existsSync(`${dir}/${spec.cards.length}.jpg`)) continue;
+  const jc = spec.cards.find(c => c.t === 'journey');
+  if (jc) { jc.hist = await journeyHist(jc.day).catch(() => null); if (!jc.hist) { console.log('여정 자료 아직 없음 — 다음에 다시', it.title); continue; } }
   fs.mkdirSync(dir, { recursive: true });
   for (let i = 0; i < spec.cards.length; i++) {
     await page.setContent(`<!doctype html><meta charset="utf-8"><style>${CSS}</style>${cardHtml(spec.cards[i], i + 1, spec.cards.length, spec.kicker || '')}`);
     await page.evaluate(() => document.fonts.ready);
     await page.locator('.c').screenshot({ path: `${dir}/${i + 1}.jpg`, type: 'jpeg', quality: 90 });
+  }
+  if (jc) {   // 네이버 원고 맨 위에 넣을 가로 그림
+    const wide = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+    await wide.setContent(`<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}</style>${journeyWide(jc.hist)}`); await wide.evaluate(() => document.fonts.ready);
+    await wide.locator('.nv').screenshot({ path: `promo/journey_${jc.day.replace(/-/g, '')}.jpg`, type: 'jpeg', quality: 92 }); await wide.close();
   }
   fs.writeFileSync(`${dir}/meta.json`, JSON.stringify({ id: it.id, title: it.title, n: spec.cards.length, at: new Date().toISOString() }));
   console.log('그림', spec.sid, it.title, spec.cards.length + '장');
