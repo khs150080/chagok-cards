@@ -86,8 +86,8 @@ elif NAME == 'buy':
     add(sfx, tone(1500, .15, .05), e('YB1', .34), .5); add(sfx, sweep(1100, 100, 1.0, .9), e('YB1', .34) + .1, .6); add(sfx, thud(), e('YB1', .34) + 1.0, 1.2)
     [add(sfx, tone(300, .5, .4, .4), T['YB2'] + i * .55, .3) for i in range(3)]; [add(sfx, tone(1800, .06, .03), t_, .25) for t_ in np.arange(T['YB2'], T['YB3'] - .1, .35)]; [add(sfx, sweep(500, 90, .4, .2), T['YB3'] + i * .14, .45) for i in range(2)]; add(sfx, thud(), e('YB3', .46), 1.3)
     add(sfx, sweep(200, 900, D['YB4'] * .7, 3), T['YB4'], .28); add(sfx, crowd(D['YB4']), T['YB4'], .22); fan(e('YB4', .7), .3); add(sfx, sweep(1000, 90, .8, .7), e('YB4', .9), .6); add(sfx, sweep(520, 110, D['YB5'] * .7, 3), T['YB5'] + .4, .3); add(sfx, thud(), e('YB5', .78), 1.4); sad(e('YB5', .8))
-    [cash(T['YB6'] + i * .05, i, .16) for i in range(10)]; add(sfx, tone(784, .4, .2, .3), e('YB6', .5), .35); a, b = e('YB7', .3), e('YB7', .97); [add(sfx, tone(330 - 28 * i, .2, .08), a + (b - a) * (i + .62) / 3.55, .6) for i in range(3)]
-    a, b = T['YB8'] - .05, e('YB8'); [cash(a + (b - a) * (j - .38 - 3.55) / 5.4, i * 2, .5) for i, j in enumerate((4, 5, 7, 8))]; add(sfx, thud(), T['YB9'] - .05, .9); fan(e('YB9', .5), .3); fan(e('YB10') + .4)
+    [cash(T['YB6'] + i * .05, i, .16) for i in range(10)]; add(sfx, tone(784, .4, .2, .3), e('YB6', .5), .35); a, b = e('YB7', .3), e('YB7', .97); [add(sfx, tone(330 - 28 * i, .2, .08), a + (b - a) * (i + .62) / 3, .6) for i in range(3)]
+    a, b = T['YB8'] - .05, e('YB8'); [cash(a + (b - a) * (j - .38 - 3) / 5.95, i * 2, .5) for i, j in enumerate((4, 5, 7, 8))]; add(sfx, thud(), T['YB9'] - .05, .9); fan(e('YB9', .5), .3); fan(e('YB10') + .4)
     S = [(0, T['YB2'] - .1, .9, '테이프'), (T['YB3'] + .3, T['YB5'] - .1, 1.1, '테이프'), (T['YB6'] - .1, T['YB10'] - .15, 1.2, '테이프'), (e('YB10') + .2, END, 1.1, '페이드')]; M = 'funky'
 elif NAME == 'box':
     bell = lambda t: [add(sfx, tone(1760, .9, .3, .6), t + i * .16, .3) for i in range(3)]
