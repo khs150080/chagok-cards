@@ -28,7 +28,7 @@ function draw(t){let r='';const B=T.N7-.12,C=T.N11-.12;
   let v='';for(let k=0;k<K;k++)v+=rc(sx(k)-85,sy(k),k===K-1?1600:171,4200,k%2?'#e8423a':'#d93a33')+rc(sx(k)-85,sy(k),k===K-1?1600:171,20,'#ffd43b')+(k>p+.4&&k>0?coin(sx(k),sy(k)-60+Math.sin(t*5+k)*8,1,Math.cos(t*4+k*.7)||.1):'');
   v+=rc(-1500,sy(0),1716,4200,'#c9322b');
   v+=g(`translate(${sx(K-1)+150} ${sy(K-1)})`,rc(-8,-330,16,336,'#6b4a34')+ph(`M8 -330 L${200+Math.sin(t*6)*16} -270 L8 -210Z`,'#ffe14a'));
-  v+=chagok(x,y-Math.max(0,hop)*70+4,lp(1.7,3.4,zo),{t,n:4,face:'joy'})+(u>.6&&p<K-1?pop2(x+110,y-270,(u-.6)/.4):'');
+  v+=chagok(x-40,y-Math.max(0,hop)*70+4,lp(1.7,3.4,zo),{t,n:4,face:'joy'})+(u>.6&&p<K-1?pop2(x+110,y-270,(u-.6)/.4):'');
   r+=g(`translate(540 ${lp(1100,1080,zo)}) scale(${s}) translate(${-cx} ${-cy})`,v);
   if(t<T.N9-.05){r+=g(`translate(250 530) scale(${spr((t-B)/.4)})`,rc(-200,-74,400,140,'#e8423a',30)+tx(0,-14,'차곡산',50,'#ffe3df')+tx(0,46,'같은 날 출발',44))}
   else r+=g(`translate(420 600) scale(${spr((t-T.N9+.05)/.4)})`,rc(-370,-110,740,214,'#e8423a',44)+tx(0,-32,'차곡이가 번 돈',52,'#ffe3df')+tx(0,64,'+'+won(12277941*eo(sg(t,T.N9,Tn('N9',.75)))),96));

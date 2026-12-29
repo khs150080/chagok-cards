@@ -18,7 +18,7 @@ function draw(t){const f1=LOW*(.3+.7*eio(sg(t,-.7,T.G2+.3))),fr=(n-1)*sg(t,T.G3+
  if(done){w+=ph(path(fr,yr,2),'none',st('#ff5a4e',34)+' opacity=".25"')+ph(path(fr,yr,2),'none',st('#ff5a4e',15));
   const tx0=xi(fr),ty=yr(at(fr,2)),k=spr((t-T.G4+.1)/.45);
   if(t<T.G4-.1)w+=g(`translate(${tx0} ${ty}) scale(${1+.25*Math.sin(t*14)})`,el(0,0,26,26,'#fff')+el(0,0,17,17,'#ff5a4e'))+tx(tx0+6,ty-70,'?',120,'#ffe14a',out('#13204a',14));
-  else w+=chagok(tx0,ty-12,.86*k,{t,n:3,face:fr<n-1?'joy':t>T.G8?'smile':'joy',rot:fr<n-1?Math.sin(t*9)*5:0});
+  else w+=chagok(Math.min(tx0,962),ty-12,.86*k,{t,n:3,face:fr<n-1?'joy':t>T.G8?'smile':'joy',rot:fr<n-1?Math.sin(t*9)*5:0});
   for(let i=4;i<n;i+=5)if(fr>i){const a=T.G3+.2+(T.G6+D.G6*.55-T.G3-.2)*i/(n-1),u=(t-a)/.9;if(u<1)w+=g('',coin(xi(i),yr(H0[i][2])-40-eo(u)*120,.62,Math.cos(u*12)||.1),1-sg(u,.7,1))}}
  const z=1+.62*(1-eio(sg(t,T.G1+D.G1*.7,T.G2+.5)))+.0*t,lead=cl(f1,0,LOW),cx=lp(540,cl(xi(lead)+40,340,740),z>1.01?1:0),cy=lp(960,ys(lead)+20,cl((z-1)*1.7));
  r+=cam(w,z,lp(540,cx,cl((z-1)*1.7)),cy,0,0);
