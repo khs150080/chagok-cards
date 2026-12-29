@@ -23,7 +23,7 @@ M = [
 ]
 STOP = 16.55; END = 24.0
 FONT = os.path.join(VID, 'node_modules/pretendard/dist/web/static/woff2')
-C = open(os.path.join(VID, 'charC.svg')).read().replace('width="240" height="240"', 'width="190" height="190"')
+C = open(os.path.join(VID, 'chagoki.svg')).read().replace('width="240" height="240"', 'width="190" height="190"')
 cta = '댓글에 <b>차곡</b> 남겨 주세요' if VER == 'rl' else '웃겼으면 <b>구독</b> · 좋아요'
 rows = ''; prev = None
 for i, m in enumerate(M):

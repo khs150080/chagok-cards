@@ -10,17 +10,16 @@ const out=(c,w)=>`stroke="${c}" stroke-width="${w}" stroke-linejoin="round" pain
 // 말풍선: 꼬리 끝(x,y) · 가운데 bx,by
 function bub(x,y,bx,by,lines,k,o={}){if(k<=0)return'';const z=o.z||66,h=lines.length*z*1.22+54,w=Math.max(...lines.map(l=>[...l].reduce((a,c)=>a+(/[가-힣]/.test(c)?.9:c===' '?.26:.42),0)))*z+84,f=o.f||'#fff';
  return g(`translate(${x} ${y}) scale(${spr(k)}) translate(${-x} ${-y})`,ph(`M${bx-30} ${by+(y>by?h/2-20:-h/2+20)} L${x} ${y} L${bx+34} ${by+(y>by?h/2-20:-h/2+20)}Z`,f)+rc(bx-w/2,by-h/2,w,h,f,44)+lines.map((l,i)=>tx(bx,by-h/2+27+z*(.93+i*1.22),l,z,o.c||'#16181d')).join(''))}
-// 차곡이: (x,y)=바닥 가운데 · n=몸 칸 수
-const LC=[['#e8423a','#a8241e'],['#ff5a4e','#b52b24']];
-function chagok(x,y,s,o={}){const n=o.n??4,rot=o.rot||0,sx=o.sx||1,sy=o.sy||1,H=24;let b='';
- for(let i=0;i<n;i++){const pp=o.pop,k=1,rx=76-Math.min(i,4)*3.5,yy=pp!=null&&i>0?-(i-1+cl(pp))*H-Math.sin(cl(pp)*Math.PI)*46:-i*H,sl=pp!=null&&i===0?-(1-cl(pp))*430:0,wob=(o.wob||0)*Math.sin(i*.7+(o.t||0)*5)*i,c=LC[i%2];
-  b+=g(`translate(${wob+sl} ${yy})`,el(0,0,rx,16,c[1])+rc(-rx,-13,rx*2,13,c[1])+el(0,-13,rx,16,c[0]),cl(k*4))}
- const hx=(o.wob||0)*Math.sin(n*.7+(o.t||0)*5)*n,nn=(o.pop!=null)?n-1+cl(o.pop):n,hy=-nn*H-30-(o.pop!=null?Math.sin(cl(o.pop)*Math.PI)*46:0),lx=(o.lx||0)*9,ly=(o.ly||0)*6,f=o.face||'smile',bl=((o.t||0)%2.9)>2.75&&f!=='joy';
- let e=f==='joy'?ph(`M${-29+lx} -2 q10 -13 20 0 M${9+lx} -2 q10 -13 20 0`,'none',st('#1a1a1a',5.5)):g(`translate(${lx} ${ly}) ${bl?'translate(0 -4) scale(1 .12) translate(0 4)':''}`,el(-18,-4,8,11,'#1a1a1a')+el(18,-4,8,11,'#1a1a1a')+el(-15,-8,3,3,'#fff')+el(21,-8,3,3,'#fff'));
- let m=f==='worry'?ph(`M${-9+lx} 20 q9 -8 18 0`,'none',st('#1a1a1a',4)):f==='joy'||f==='talk'?ph(`M${-12+lx} 12 q12 ${f==='talk'?6+10*Math.abs(Math.sin((o.t||0)*13)):18} 24 0z`,'#5a120d',st('#1a1a1a',3)):ph(`M${-10+lx} 14 q10 8 20 0`,'none',st('#1a1a1a',4));
- const sw=f==='worry'?ph(`M48 ${-24+((o.t||0)*50)%26} q-10 16 0 20 q10 -4 0 -20z`,'#7fd0ff'):'';
- b+=g(`translate(${hx} ${hy})`,ph('M0 -42 L0 -56','none',st('#fde047',5))+el(0,-60,7,7,'#fde047')+el(0,0,62,44,'#ff6b5f')+el(0,0,50,34,'#ff8276')+el(-36,12,10,6,'#ff9a8a')+el(36,12,10,6,'#ff9a8a')+e+m+sw);
- return g(`translate(${x} ${y}) rotate(${rot}) scale(${s*sx} ${s*sy})`,(o.sh===false?'':el(0,18,84,9,'#000','opacity=".25"'))+b)}
+// 차곡이: (x,y)=바닥 가운데 · 12/29 형님 결정으로 동전탑 → 다람쥐 (원본 video/chagoki.py 와 같은 좌표) · n 은 예전 몸 칸 수 자리라 크기만 조금 키운다
+const CGE='<path d="M67 122 C54 96 58 76 71 76 C84 76 97 86 102 110Z" fill="#e8423a"/><path d="M69 109 C64 96 67 87 73 87 C80 87 86 94 88 103Z" fill="#ffb3a9"/>';
+function chagok(x,y,s,o={}){const t=o.t||0,k=1.12+(Math.min(o.n??3,8)-3)*.09,rot=o.rot||0,sx=o.sx||1,sy=o.sy||1,lx=(o.lx||0)*7,ly=(o.ly||0)*5,f=o.face||'smile',bl=(t%2.9)>2.75&&f!=='joy',pp=o.pop!=null?cl(o.pop):null,hop=pp!=null?Math.sin(pp*Math.PI)*40:0,wb=(o.wob||0)*Math.sin(t*5)*.8;
+ const e=f==='joy'?ph('M85 144 q10 -13 20 0 M119 144 q10 -13 20 0','none',st('#1a1a1a',5.5)):g(`translate(${lx} ${ly}) ${bl?'translate(0 140) scale(1 .12) translate(0 -140)':''}`,[95,129].map(v=>el(v,140,8,11,'#1a1a1a')+el(v+3,136,3,3,'#fff')).join(''));
+ const m=f==='worry'?ph('M103 168 q9 -8 18 0','none',st('#1a1a1a',4)):f==='joy'?ph('M102 161 q10 15 20 0z','#5a120d',st('#1a1a1a',3)):f==='talk'?ph(`M102 161 q10 ${5+13*Math.abs(Math.sin(t*13))} 20 0z`,'#5a120d',st('#1a1a1a',3)):'';
+ const sw=f==='worry'?ph(`M164 ${108+(t*50)%26} q-10 16 0 20 q10 -4 0 -20z`,'#7fd0ff'):'',tl=Math.sin(t*3.2)*4,et=Math.sin(t*2.3)>.93?Math.sin(t*40)*5:0;
+ const b=g(`rotate(${tl} 160 190)`,ph('M168 200 C230 190 236 110 196 82 C176 68 158 86 172 104 C190 128 176 160 150 170 Z','#c62f28')+ph('M178 96 C192 108 194 130 182 148','none',st('#ff8a7d',6)+' opacity=".7"'))
+  +g(`rotate(${et} 84 112)`,CGE)+g(`translate(224 0) scale(-1 1) rotate(${et} 84 112)`,CGE)+el(112,158,64,62,'#e8423a')+el(112,176,38,34,'#ffd9d3')+e+el(77,158,10,6,'#ff9a8a','opacity=".8"')+el(147,158,10,6,'#ff9a8a','opacity=".8"')+el(112+lx*.5,154+ly*.5,6,4,'#1a1a1a')+m
+  +'<circle cx="112" cy="196" r="20" fill="#f5b700" stroke="#c98f00" stroke-width="4"/>'+ph('M103 196H121M112 187V205','none',st('#8a5a00',5))+el(90,200,12,9,'#e8423a')+el(134,200,12,9,'#e8423a')+sw;
+ return g(`translate(${x} ${y}) rotate(${rot+wb}) scale(${s*sx*k} ${s*sy*k})`,(o.sh===false?'':el(8,16,78,9,'#000','opacity=".25"'))+g(`translate(-122 ${-206-hop})`,b))}
 // 사람 머리
 function head(who,o={}){const S='#f3c6a0',D='#e2a77d',t=o.t||0,lx=(o.lx||0)*8,ly=(o.ly||0)*6,f=o.face||'flat',bl=(t%3.3)>3.18;let r='';
  const eyes=(dx,y,z)=>f==='joy'?ph(`M${-dx-12} ${y} q12 -16 24 0 M${dx-12} ${y} q12 -16 24 0`,'none',st('#231a15',6.5)):bl?ph(`M${-dx-9} ${y} h18 M${dx-9} ${y} h18`,'none',st('#231a15',6)):el(-dx+lx,y+ly,z,z*1.2,'#231a15')+el(dx+lx,y+ly,z,z*1.2,'#231a15')+el(-dx+lx+3,y+ly-4,z*.35,z*.35,'#fff')+el(dx+lx+3,y+ly-4,z*.35,z*.35,'#fff');

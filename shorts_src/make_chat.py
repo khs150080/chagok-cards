@@ -30,7 +30,7 @@ for i, m in enumerate(M):   # 읽을 시간 확보(짧은 대사도 글자 수�
     t += m.get('wait', 0.15 if i else 0) + (0.35 if i == len(M) - 1 else 0); T.append(round(t, 3)); t += max(D[i], 0.5 + 0.07 * len(clean(m['t'])))
 END = round(t + max(SP.get('tail', 1.2), 1.0), 2)
 FONT = os.path.join(VID, 'node_modules/pretendard/dist/web/static/woff2')
-C = open(os.path.join(VID, 'charC.svg')).read().replace('width="240" height="240"', 'width="330" height="330"')
+C = open(os.path.join(VID, 'chagoki.svg')).read().replace('width="240" height="240"', 'width="330" height="330"')
 css = open(os.path.join(VID, 'style.css')).read().replace('FONT', FONT) + open(os.path.join(HERE, 'chat.css')).read()
 rows = ''
 for i, m in enumerate(M[:-1] if M[-1]['who'] == '차곡이' else M):

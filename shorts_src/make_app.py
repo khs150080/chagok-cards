@@ -28,7 +28,7 @@ STOP = next(m['t'] for m in M if m.get('g') == 'u1'); BACK = next(m['t'] for m i
 GR = {'u1': 'M10 92 L70 84 L120 96 L190 70 L250 76 L330 34', 'u2': 'M10 100 L90 92 L150 98 L210 60 L260 66 L330 12', 'u3': 'M10 108 L150 104 L200 96 L240 60 L262 70 L275 -60 L292 -40 L330 -330', 'd1': 'M10 14 L80 20 L130 8 L190 34 L220 28 L250 96 L330 112'}
 def graph(k): c = '#e8323c' if k[0] == 'u' else '#2468e8'; return f'<svg class="gr" width="420" height="150" viewBox="0 -14 340 134"><path d="{GR[k]}" pathLength="1" fill="none" stroke="{c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>'
 FONT = os.path.join(VID, 'node_modules/pretendard/dist/web/static/woff2')
-C = open(os.path.join(VID, 'charC.svg')).read().replace('width="240" height="240"', 'width="190" height="190"')
+C = open(os.path.join(VID, 'chagoki.svg')).read().replace('width="240" height="240"', 'width="190" height="190"')
 cta = '댓글에 <b>차곡</b> 남겨 주세요' if VER == 'rl' else '차곡이가 궁금하면<br><b>구독 · 좋아요</b>'
 rows = ''; prev = None
 for i, m in enumerate(M):

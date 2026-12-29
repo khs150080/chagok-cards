@@ -8,7 +8,7 @@ OUT=os.environ.get('OUT',f'index_{VER}.html')
 TL=json.load(open('tl.json'))
 ENDCHIP={'yt':'구독 · 좋아요','rl':'댓글에 차곡','pr':'아래 버튼 누르기','nv':'글 아래 링크'}[VER]
 FONT=os.environ.get('FONT',os.path.abspath('node_modules/pretendard/dist/web/static/woff2'))
-C=open('charC.svg').read().replace('width="240" height="240"','width="320" height="320"')
+C=open('chagoki.svg').read().replace('width="240" height="240"','width="320" height="320"')
 D='과거 기록 · 미래 수익 보장 아님 · 종목은 조건 검색 결과 · 매수 권유 아님'
 def cap(lines):  # [(t,[words])] ; *word = 강조
     out=[]

@@ -23,7 +23,7 @@ M[2]['typ'] = [(-.5, .84, SC[0][1], 1)]; STOP = next(m['t'] for m in M if m['s']
 GR = {'u1': 'M10 92 L70 84 L120 96 L190 70 L250 76 L330 34', 'u2': 'M10 100 L90 92 L150 98 L210 60 L260 66 L330 12', 'u3': 'M10 108 L150 104 L200 96 L240 60 L262 70 L275 -60 L292 -40 L330 -330', 'd1': 'M10 14 L80 20 L130 8 L190 34 L220 28 L250 96 L330 112'}
 def graph(k): c = '#e8323c' if k[0] == 'u' else '#2468e8'; return f'<svg class="gr" width="420" height="150" viewBox="0 -14 340 134"><path d="{GR[k]}" pathLength="1" fill="none" stroke="{c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>'
 FONT = os.path.join(VID, 'node_modules/pretendard/dist/web/static/woff2')
-C = open(os.path.join(VID, 'charC.svg')).read().replace('width="240" height="240"', 'width="190" height="190"')
+C = open(os.path.join(VID, 'chagoki.svg')).read().replace('width="240" height="240"', 'width="190" height="190"')
 cta = '댓글에 <b>차곡</b> 남겨 주세요' if VER == 'rl' else '차곡이가 궁금하면<br><b>구독 · 좋아요</b>'
 def face(bg, hair, extra=''): return f'<i class="av"><svg viewBox="0 0 96 96"><rect width="96" height="96" rx="36" fill="{bg}"/>{hair}<circle cx="48" cy="52" r="25" fill="#ffd9b8"/>{extra}<circle cx="39" cy="52" r="3.6" fill="#33261f"/><circle cx="57" cy="52" r="3.6" fill="#33261f"/><path d="M41 63 q7 5 14 0" fill="none" stroke="#33261f" stroke-width="3.4" stroke-linecap="round"/><circle cx="33" cy="59" r="4" fill="#ff9f8f" opacity=".6"/><circle cx="63" cy="59" r="4" fill="#ff9f8f" opacity=".6"/></svg></i>'
 AV = {'엄마': face('#ff9db5', '<path d="M18 62 Q14 20 48 19 Q82 20 78 62 Q66 74 48 74 Q30 74 18 62" fill="#5b3a2c"/>', '<path d="M24 46 Q30 28 48 29 Q66 28 72 46 Q58 36 48 38 Q38 36 24 46" fill="#5b3a2c"/>'),

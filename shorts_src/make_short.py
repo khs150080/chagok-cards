@@ -42,7 +42,7 @@ if END > 59.5: print('경고: 길이', END)
 
 # 3) 화면
 FONT = os.environ.get('FONT', os.path.join(VID, 'node_modules/pretendard/dist/web/static/woff2'))
-C = open(os.path.join(VID, 'charC.svg')).read().replace('width="240" height="240"', 'width="320" height="320"')
+C = open(os.path.join(VID, 'chagoki.svg')).read().replace('width="240" height="240"', 'width="320" height="320"')
 css = open(os.path.join(VID, 'style.css')).read().replace('FONT', FONT) + open(os.path.join(HERE, 'sstyle.css')).read()
 def cap(t0, ws):
     o = []
