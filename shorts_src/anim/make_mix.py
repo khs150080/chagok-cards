@@ -91,6 +91,16 @@ elif NAME == 'gap4':
     for i, (a, b) in enumerate(P): add(sfx, sweep(300, 900, b - a + .3, 1), a - .2, .3); cash(a, i * 2, .5); cash(b, i * 2 + 1, .5); buzz(b + .12); add(sfx, thud(), b + .1, .9 + i * .2)
     slide(e('YC6') + .1, .6); slide(e('YC7') + .1, .5); slide(e('YC8') + .1, .8); sad(e('YC9', .12)); [cash(e('YC9', .62) + i * .13, i, .36) for i in range(6)]; fan(e('YC9', .95)); add(sfx, thud(), T['YC10'], .8); fan(e('YC10', .42), .28); add(sfx, tone(1500, .3, .12), T['YC11'], .35); fan(e('YC11') + .4)
     S = [(0, T['YC2'] + .1, .95, '테이프'), (T['YC3'] - .1, e('YC8', .6) + .1, 1.15, '컷'), (T['YC9'] - .1, T['YC11'] - .15, 1.2, '테이프'), (T['YC11'], END, 1.1, '페이드')]; M = 'funky'
+elif NAME == 'oneday':
+    KY = [(T['YD2'] + .1, 540), (e('YD2', .72), 545.5), (T['YD3'] - .05, 549), (e('YD3', .5), 571), (e('YD3', .82), 583), (T['YD4'] - .1, 632), (e('YD4', .3), 668), (e('YD4', .62), 726), (e('YD4', .95), 745), (T['YD5'] - .1, 784), (e('YD5', .35), 793), (e('YD5', .7), 824), (T['YD6'] - .2, 850), (e('YD6', .55), 863.5), (T['YD7'] - .35, 868), (e('YD7', .12), 916), (e('YD7', .3), 930)]   # oneday.js 의 KEY 와 같게
+    fan(0, .3); add(sfx, whoosh(.5), T['YD2'] - .35, 1.6); add(sfx, tone(880, .5, .2, .3), T['YD2'], .3); si = 0
+    for m, b, p in T['EV']:
+        t_ = float(np.interp(m + .6, [q[1] for q in KY], [q[0] for q in KY]))
+        if b: add(sfx, tone(330, .2, .07), t_, .55); add(sfx, tone(440, .2, .07), t_ + .07, .45)
+        else: cash(t_, si, .5); si += 1
+    [add(sfx, tone(1700 if i % 2 else 1400, .06, .02), t_, .12) for i, t_ in enumerate(np.arange(T['YD2'], e('YD7', .3), .25))]; add(sfx, sweep(700, 220, D['YD3'] * .5, 2), T['YD3'], .22); add(sfx, sweep(260, 900, T['YD6'] - T['YD5'], 4), T['YD5'], .22)
+    fan(e('YD6', .6), .3); [add(sfx, tone(1568, .7, .35, .4), e('YD7', .3) + i * .2, .3) for i in range(2)]; [cash(e('YD7', .4) + i * .1, i, .25) for i in range(12)]; fan(e('YD7', .8)); add(sfx, thud(), T['YD8'] - .05, .9); fan(e('YD8', .7), .28); add(sfx, tone(1500, .3, .12), T['YD9'], .35); fan(e('YD9') + .4)
+    S = [(0, T['YD2'] - .1, .9, '테이프'), (T['YD2'], T['YD5'] - .15, 1.05, '컷'), (T['YD5'] - .1, T['YD8'] - .1, 1.25, '테이프'), (T['YD8'], END, 1.1, '페이드')]; M = 'happy'
 elif NAME == 'buy':
     add(sfx, tone(1500, .15, .05), e('YB1', .34), .5); add(sfx, sweep(1100, 100, 1.0, .9), e('YB1', .34) + .1, .6); add(sfx, thud(), e('YB1', .34) + 1.0, 1.2)
     [add(sfx, tone(300, .5, .4, .4), T['YB2'] + i * .55, .3) for i in range(3)]; [add(sfx, tone(1800, .06, .03), t_, .25) for t_ in np.arange(T['YB2'], T['YB3'] - .1, .35)]; [add(sfx, sweep(500, 90, .4, .2), T['YB3'] + i * .14, .45) for i in range(2)]; add(sfx, thud(), e('YB3', .46), 1.3)
