@@ -2,7 +2,7 @@
 // 저장 위치: ig/<sid>/<n>.jpg  (이미 있으면 건너뜀)
 import { chromium } from 'playwright';
 import fs from 'node:fs';
-import { journeyHist, journeyCardBody, journeyWide } from './journey.mjs';
+import { journeyHist, journeyCardBody, journeyWide, journeyLower } from './journey.mjs';
 const API = 'https://script.google.com/macros/s/AKfycbyoSxeXz2-XHMzk4YYkIwPLAM_nZSqPbUYqLuSytScEZGNHgh3JUYdxL_wczSq2qv1b/exec?ch=insta';
 const D = fs.readFileSync(new URL('./wordmark.d', import.meta.url), 'utf8').trim();
 const RED = '#e01b24', BLUE = '#3f7be0';
@@ -65,6 +65,8 @@ function bsCard(c, pg, top) {
 function cardHtml(c, i, n, kicker) {
   const pg = `<div class="pg">${i}/${n}</div>`;
   const top = (label, dark) => `<div class="top">${wm(40, RED)}<span>${esc(label)}</span></div>`;
+  // 12/30 형님: 첫 카드 2단 — 위 오늘 번 돈 · 아래 여정 그래프 (표지에 journey 날짜가 있을 때)
+  if (c.t === 'cover' && c.hist) return `<div class="c dark" style="padding:64px 84px 50px">${top(kicker)}<h1 style="font-size:64px;line-height:1.25;margin-top:40px">${color(c.headline)}</h1><div class="big" style="color:${RED};font-size:${Math.min(138, bigSize(c.big))}px;margin-top:14px;line-height:1.2">${esc(c.big)}</div><div class="sub" style="font-size:32px;margin-top:6px">${esc(c.sub || '')}</div>${journeyLower(c.hist, c.days)}<div class="pg" style="bottom:52px">${i}/${n}</div></div>`;
   if (c.t === 'cover') return `<div class="c dark">${top(kicker)}<h1>${color(c.headline)}</h1>${c.big ? `<div class="big" style="color:${RED};font-size:${bigSize(c.big)}px">${esc(c.big)}</div>` : ''}${c.sub ? `<div class="sub">${esc(c.sub)}</div>` : ''}${c.cum != null ? `<div style="border-top:2px solid #333;margin-top:56px;padding-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:24px"><div><div style="font-size:30px;color:#9a9a9a;font-weight:700">누적 실현</div><div style="font-size:58px;font-weight:900;letter-spacing:-1px;margin-top:6px;white-space:nowrap">${esc((c.cum >= 0 ? '+' : '−') + Math.abs(c.cum).toLocaleString('ko-KR') + '원')}</div></div>${c.acct != null ? `<div><div style="font-size:30px;color:#9a9a9a;font-weight:700">누적 계좌손익</div><div style="font-size:58px;font-weight:900;letter-spacing:-1px;margin-top:6px;white-space:nowrap;color:${c.acct >= 0 ? RED : BLUE}">${esc((c.acct >= 0 ? '+' : '−') + Math.abs(c.acct).toLocaleString('ko-KR') + '원')}</div></div><div style="grid-column:1 / span 2"><div style="font-size:30px;color:#9a9a9a;font-weight:700">차곡 운영 <span style="font-size:26px">· ${esc(c.since || '7월 31일 시작')}</span> <span style="color:#fff;font-weight:900;font-size:40px;margin-left:10px">${esc(c.days)}일째</span></div></div>` : `<div><div style="font-size:30px;color:#9a9a9a;font-weight:700">차곡 운영 <span style="font-size:26px">· ${esc(c.since || '7월 31일 시작')}</span></div><div style="font-size:58px;font-weight:900;letter-spacing:-1px;margin-top:6px">${esc(c.days)}일째</div></div>`}</div>` : ''}<div class="foot">${esc(c.foot ?? '실제 운영 계좌 기록입니다')}</div>${pg}</div>`;
   if (c.t === 'table') {
     // 줄이 많으면 글씨를 줄이고 2~3단으로 — 목록은 빠짐없이 전부 보여 준다
@@ -90,8 +92,8 @@ for (const it of items) {
   const spec = JSON.parse(it.html);
   const dir = `ig/${spec.sid}`;
   if (fs.existsSync(`${dir}/${spec.cards.length}.jpg`)) continue;
-  const jc = spec.cards.find(c => c.t === 'journey');
-  if (jc) { jc.hist = await journeyHist(jc.day).catch(() => null); if (!jc.hist) { console.log('여정 자료 아직 없음 — 다음에 다시', it.title); continue; } }
+  const jc = spec.cards.find(c => c.t === 'journey' || c.journey);   // journey 카드(옛 모양) 또는 표지 2단
+  if (jc) { jc.day = jc.day || jc.journey; jc.hist = await journeyHist(jc.day).catch(() => null); if (!jc.hist) { console.log('여정 자료 아직 없음 — 다음에 다시', it.title); continue; } }
   fs.mkdirSync(dir, { recursive: true });
   for (let i = 0; i < spec.cards.length; i++) {
     await page.setContent(`<!doctype html><meta charset="utf-8"><style>${CSS}</style>${cardHtml(spec.cards[i], i + 1, spec.cards.length, spec.kicker || '')}`);
