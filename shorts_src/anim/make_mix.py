@@ -13,7 +13,7 @@ END = t
 if NAME in ('cliff', 'mount'):
     h = [x for x in json.load(open(H + '/journey_1224.json')) if x[0] >= '2026-09-23']; b = 100 + h[0][3]; T['H'] = [[x[0], round(((100 + x[3]) / b - 1) * 100, 2), x[1]] for x in h]; T['LOW'] = min(range(len(h)), key=lambda i: h[i][3])
 if NAME == 'oneday': T['BR'] = (dd := json.load(open(H + '/day_1104_one.json')))['b']; T['EV'] = dd['e']
-if NAME == 'fill': T['SL'] = [[x[0], x[1], x[2]] for x in json.load(open(H + '/day1124.json'))]
+if NAME == 'fill': T['SL'] = [[x[0], x[1], x[2]] for x in json.load(open(H + '/day1124.json'))]; T['KP'] = json.load(open(H + '/kospi_1124.json'))
 F = os.path.join(VID, 'node_modules/pretendard/dist/web/static/woff2')
 defs = '<linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2f6b"/><stop offset="1" stop-color="#0b1533"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#ffe9b0"/></linearGradient>'
 html = f'''<!doctype html><meta charset="utf-8"><style>@font-face{{font-family:P;src:url(file://{F}/Pretendard-Black.woff2);font-weight:900}}@font-face{{font-family:P;src:url(file://{F}/Pretendard-Bold.woff2);font-weight:700}}body{{margin:0}}svg{{display:block}}text{{font-family:P,"Noto Color Emoji",sans-serif;white-space:pre}}</style><body><div style="font-family:P;font-weight:900;position:absolute;opacity:0">가<b style="font-weight:700">나</b></div><svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs>{defs}</defs><g id="s"></g></svg><script>const T={json.dumps(T)},D={json.dumps(D)},END={END},VER={json.dumps(os.environ.get('VER','yt'))};</script><script>{open(H + '/lib.js').read()}{open(H + '/lib2.js').read()}{open(f'{H}/{NAME}.js').read()}render(0)</script>'''
@@ -92,6 +92,18 @@ elif NAME == 'gap4':
     for i, (a, b) in enumerate(P): add(sfx, sweep(300, 900, b - a + .3, 1), a - .2, .3); cash(a, i * 2, .5); cash(b, i * 2 + 1, .5); buzz(b + .12); add(sfx, thud(), b + .1, .9 + i * .2)
     slide(e('YC6') + .1, .6); slide(e('YC7') + .1, .5); slide(e('YC8') + .1, .8); sad(e('YC9', .12)); [cash(e('YC9', .62) + i * .13, i, .36) for i in range(6)]; fan(e('YC9', .95)); add(sfx, thud(), T['YC10'], .8); fan(e('YC10', .42), .28); add(sfx, tone(1500, .3, .12), T['YC11'], .35); fan(e('YC11') + .4)
     S = [(0, T['YC2'] + .1, .95, '테이프'), (T['YC3'] - .1, e('YC8', .6) + .1, 1.15, '컷'), (T['YC9'] - .1, T['YC11'] - .15, 1.2, '테이프'), (T['YC11'], END, 1.1, '페이드')]; M = 'funky'
+elif NAME == 'fill':
+    R0, R1 = T['YE2'] - .05, e('YE2', .55)
+    KY = [(T['YE3'] - .15, 32400), (e('YE3', .42), 32475), (e('YE3', .7), 33300), (e('YE3', 1), 37500), (T['YE4'] - .1, 39600), (e('YE4', .35), 42600), (e('YE4', .8), 47500), (T['YE5'] - .15, 52000), (e('YE5', .12), 55800)]   # fill.js 의 KEY 와 같게
+    add(sfx, thud(), 0, 1.5); add(sfx, sweep(260, 1500, 2.1, 3), 0, .3); [cash(i * .075, i, .3) for i in range(27)]; add(sfx, thud(), 2.05, 1.4); fan(2.05, .36)
+    add(sfx, sweep(1600, 200, R1 - R0, 2), R0, .45); [add(sfx, tone(1900 if i % 2 else 1500, .05, .02), R0 + i * .06, .3) for i in range(int((R1 - R0) / .06))]; add(sfx, thud(), R1 + .1, 1.4)
+    last = -9; j = 0
+    for c_, _, a_ in sorted(T['SL']):
+        t_ = float(np.interp(c_, [q[1] for q in KY], [q[0] for q in KY]))
+        if t_ - last > .055 or a_ > 60000: cash(t_, j, .5 if a_ > 60000 else .3); j += 1; last = t_
+        if a_ > 60000: add(sfx, thud(), t_, 1.0)
+    add(sfx, tone(1568, .7, .35, .4), T['YE5'] - .05, .3); fan(e('YE5', .32), .32); add(sfx, thud(), e('YE5', .3), 1.4); fan(e('YE5', .95), .36); sad(e('YE6', .55)); add(sfx, sweep(900, 110, 1.0, .8), T['YE7'] + .1, .35); fan(e('YE7', .6), .3); add(sfx, tone(1500, .3, .12), T['YE8'], .35); fan(e('YE8') + .35)
+    S = [(0, R0, 1.2, '컷'), (T['YE3'] - .15, T['YE6'] - .1, 1.3, '테이프'), (T['YE7'] - .1, END, 1.1, '페이드')]; M = 'happy'
 elif NAME == 'oneday':
     KY = [(T['YD2'] + .1, 540), (e('YD2', .72), 545.5), (T['YD3'] - .05, 549), (e('YD3', .5), 571), (e('YD3', .82), 583), (T['YD4'] - .1, 632), (e('YD4', .3), 668), (e('YD4', .62), 726), (e('YD4', .95), 745), (T['YD5'] - .1, 784), (e('YD5', .35), 793), (e('YD5', .7), 824), (T['YD6'] - .2, 850), (e('YD6', .55), 863.5), (T['YD7'] - .35, 868), (e('YD7', .12), 916), (e('YD7', .3), 930)]   # oneday.js 의 KEY 와 같게
     fan(0, .3); add(sfx, whoosh(.5), T['YD2'] - .35, 1.6); add(sfx, tone(880, .5, .2, .3), T['YD2'], .3); si = 0
