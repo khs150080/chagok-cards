@@ -1,0 +1,20 @@
+# 담백한 시리즈 · python3 build.py 2d|3d → /home/claude/t4 에 p2d.html / p3d.html + tm.json
+import json,subprocess,os,sys
+H='/home/claude/t4';S=os.path.dirname(os.path.abspath(__file__));A=S+'/../anim';FT=S+'/../../video/node_modules/pretendard/dist/web/static/woff2';FT=os.path.realpath(FT)
+os.makedirs(H+'/w',exist_ok=True);SP=1.18;T={};D={};t=.25;GAP=[.45,.55,.6,.5,.7,.7,2.0]
+for i in range(1,8):
+    k=f'YH{i}';subprocess.check_call(['ffmpeg','-nostdin','-loglevel','error','-y','-i',f'{A}/voice/{k}.mp3','-af',f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo={SP}','-ar','44100','-ac','1',f'{H}/w/{k}.wav'])
+    D[k]=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'{H}/w/{k}.wav']));T[k]=t;t+=D[k]+GAP[i-1]
+END=t;cut=[0]+[T[f'YH{i}']-.25 for i in range(2,8)];e=lambda k,f:T[k]+D[k]*f
+CAP=[[0,'“이 종목 사세요”'],[e('YH1',.5),'이런 문자, 받아 보셨죠'],[T['YH2'],'사라는 말은 있는데'],[e('YH2',.46),'언제 팔라는 말은 없습니다'],[T['YH3'],'오르면, 더 오를까 봐 못 팔고'],[e('YH3',.52),'내리면, 본전 생각에 못 팝니다'],[T['YH4'],'차곡은 살 때<br>팔 값을 같이 정해 둡니다'],[T['YH5'],'9,600원에 산 건 9,800원에'],[e('YH5',.5),'9,800원에 산 건 10,000원에'],[T['YH6'],'아직 안 오른 건 기다립니다'],[T['YH7'],'팔 값, 정해 두셨나요?']]
+NOTE=['','','','','이해를 돕는 예시 · 간격은 설정에 따라 달라요','원금 손실이 날 수 있어요','']
+json.dump(dict(T=T,D=D,END=END,cut=cut),open(H+'/tm.json','w'));V=sys.argv[1]
+dk=V=='3d'
+css=f'''@font-face{{font-family:P;src:url(file://{FT}/Pretendard-Bold.woff2);font-weight:700}}@font-face{{font-family:P;src:url(file://{FT}/Pretendard-Black.woff2);font-weight:900}}@font-face{{font-family:P;src:url(file://{FT}/Pretendard-SemiBold.woff2);font-weight:600}}@font-face{{font-family:P;src:url(file://{FT}/Pretendard-Medium.woff2);font-weight:500}}
+body{{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:P;background:{'#0a0c11' if dk else '#f3efe6'};color:{'#f2f0ea' if dk else '#23262e'}}}#gl,#sv{{position:absolute;inset:0}}text{{font-family:P;white-space:pre}}
+#cap{{position:absolute;left:50px;right:50px;top:{250 if not dk else 260}px;text-align:center;font-weight:700;font-size:76px;line-height:1.3;letter-spacing:-.035em{';text-shadow:0 2px 24px #000a' if dk else ''}}}#note{{position:absolute;left:0;right:0;bottom:{'350' if dk else '420'}px;text-align:center;font-size:32px;font-weight:500;opacity:.62}}#end{{position:absolute;left:0;right:0;bottom:{'316' if dk else '392'}px;text-align:center;font-weight:600;font-size:40px;opacity:0;letter-spacing:-.02em}}#fade{{position:absolute;inset:0;background:#000;opacity:0}}'''
+head=f'<!doctype html><meta charset=utf-8><style>{css}</style>';tail=f'''<div id=fade></div><div id=cap></div><div id=note></div><div id=end>차곡 · 정해 둔 값에 사고파는 자동매매</div><script>window.TM={json.dumps(T)};window.DR={json.dumps(D)};window.END={END};window.CUT={json.dumps(cut)};window.CAP={json.dumps(CAP,ensure_ascii=False)};window.NOTE={json.dumps(NOTE,ensure_ascii=False)};
+window.words=t=>{{const cl=x=>Math.min(1,Math.max(0,x)),E=x=>1-Math.pow(1-x,3);let q=CAP[0];for(const x of CAP)if(t>=x[0])q=x;const a=q===CAP[0]?1:cl((t-q[0])/.35),el=document.getElementById('cap'),c=CUT.findLastIndex(x=>t>=x);el.innerHTML=q[1];el.style.opacity=a;el.style.transform=`translateY(${{(1-E(a))*14}}px)`;document.getElementById('note').textContent=NOTE[c];document.getElementById('end').style.opacity=cl((t-(END-1.7))/.5)*.8;return c}}</script>'''
+if dk: open(H+'/p3d.html','w').write(head+'<div id=gl></div>'+tail+"<script>Promise.all([500,600,700,900].map(w=>document.fonts.load(w+' 40px P','가A1'))).then(()=>{const s=document.createElement('script');s.src='b3d.js';document.body.append(s)})</script>")
+else: open(H+'/p2d.html','w').write(head+'<svg id=sv width=1080 height=1920 viewBox="0 0 1080 1920"><g id=s></g></svg>'+tail+f"<script>{open(A+'/lib.js').read()}{open(S+'/lead2d.js').read()}\nPromise.all([500,600,700,900].map(w=>document.fonts.load(w+' 40px P','가A1'))).then(()=>{{render(0);window.ready=1}})</script>")
+print(round(END,2),[round(c,2) for c in cut])
