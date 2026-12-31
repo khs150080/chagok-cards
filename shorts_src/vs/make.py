@@ -1,7 +1,7 @@
 # 비교 화면 쇼츠 · python3 make.py <편 번호> [CHECK=초,초] → /home/claude/t5/s0N.mp4   (그림은 chagok-pixel-replay 의 비교 그림 그대로)
 import json,os,re,subprocess,sys,wave,numpy as np
 H='/home/claude/t5';S=os.path.dirname(os.path.abspath(__file__));PR='/home/claude/chagok-pixel-replay';FT=os.path.realpath(S+'/../../video/node_modules/pretendard/dist/web/static/woff2');SR=44100
-EPS={'1':dict(comp='LeadVs',v=['VA1','VA2','VA6','VA8','VA7','VA9','VA3','VA5'],start=.75,note='원금 100만 원을 10만 원씩 나눠 들어가는 설명용 예시 · 리딩방 손익도 예시\n종목 추천 아님 · 원금 손실이 날 수 있어요'),'2':dict(comp='VsMotion',v=['VB1','VB7','VB8','VB5','VB6'],start=.3,note='설명용 예시 · 판 주식만 더한 값(수수료·세금 빼기 전)\n못 판 주식은 둘 다 아직 들고 있어요 · 원금 손실이 날 수 있어요')}
+EPS={'3':dict(comp='RuleVs',v=['VR1','VR2','VR3','VR4','VR5','VR6'],start=.4,note='설명용 예시 · 판 주식만 더한 값(수수료·세금 빼기 전)\n못 판 주식은 둘 다 들고 있고, 계속 내리면 차곡도 손실이 커져요'),'1':dict(comp='LeadVs',v=['VA1','VA2','VA6','VA8','VA7','VA9','VA3','VA5'],start=.75,note='원금 100만 원을 10만 원씩 나눠 들어가는 설명용 예시 · 리딩방 손익도 예시\n종목 추천 아님 · 원금 손실이 날 수 있어요'),'2':dict(comp='VsMotion',v=['VB1','VB7','VB8','VB5','VB6'],start=.3,note='설명용 예시 · 판 주식만 더한 값(수수료·세금 빼기 전)\n못 판 주식은 둘 다 아직 들고 있어요 · 원금 손실이 날 수 있어요')}
 n=sys.argv[1];E=EPS[n];os.makedirs(H+'/w',exist_ok=True)
 env=dict(os.environ,NODE_PATH=PR+'/node_modules');subprocess.check_call(['/home/claude/t3/node_modules/.bin/esbuild',S+'/entry.jsx','--bundle','--minify','--jsx=automatic','--alias:@c='+PR+'/src/components/chagok','--alias:@='+PR+'/src','--define:process.env.NODE_ENV="production"','--outfile='+H+'/b.js','--log-level=error'],env=env)
 b=open(H+'/b.js').read().replace('"/v2/','"v2/');open(H+'/b.js','w').write(b)
